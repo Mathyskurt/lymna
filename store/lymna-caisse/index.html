@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lymna Caisse · Logiciel de caisse pour restaurants | Lymna.fr</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<meta name="description" content="Lymna Caisse : la caisse tactile pour restaurants, bars et brasseries. Commandes, cuisine, partage d’addition, clôture Z, exports comptables. Fonctionne sans internet, attestation anti-fraude TVA fournie.">
+<meta property="og:title" content="Lymna Caisse · la caisse tactile pour restaurants">
+<meta property="og:description" content="Commandes, cuisine, encaissement, clôture Z et comptabilité sur une simple tablette. Conforme anti-fraude TVA.">
+<meta property="og:image" content="img/partage.jpg">
+<meta name="theme-color" content="#050810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE : B2B clair et sûr de lui, phrases courtes, preuves plutôt que slogans
+   IDEA : la tablette posée sur le comptoir, éclairée comme dans la salle le soir
+   PICTURE : vraies captures de la caisse dans une tablette et un téléphone, halo bioluminescent
+   COLOUR and TYPE : charte Lymna — fond #050810, dégradé #00F2FE → #00C6FF, #4FACFE ; Space Grotesk / Inter
+   LAYOUT : héros titre + appareil, visite guidée à onglets, grille de fonctions, conformité, mise en service, FAQ */
+:root{--disp:"Space Grotesk",Inter,system-ui,sans-serif;--bg:#050810;--bg2:#0A1020;--ink:#FFFFFF;--muted:#94A3B8;--line:rgba(148,163,184,.16);--glass:rgba(255,255,255,.045);--c1:#00F2FE;--c2:#00C6FF;--c3:#4FACFE;--grad:linear-gradient(90deg,#00F2FE,#00C6FF);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn-main{background:var(--grad);color:#041018;box-shadow:0 8px 30px rgba(0,198,255,.28)}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(0,198,255,.4)}
+.btn-ghost{border-color:rgba(0,198,255,.45);color:#E6FBFF;background:rgba(0,198,255,.06)}
+.btn-ghost:hover{background:rgba(0,198,255,.14)}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px;border-radius:8px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--c2);margin-bottom:14px;display:block}
+.sub{color:var(--muted);font-size:18px;max-width:640px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(5,8,16,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;min-height:70px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-weight:700;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .logo-mark{height:54px;width:auto;flex:none}.logo .ai{color:#00E5FF}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:#CBD5E1}
+.links a:hover{color:#fff}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto;min-height:42px;padding:0 16px}}
+</style>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Lymna.fr, accueil">
+      <img src="img/lymna-fr-logo.webp" width="690" height="335" alt="Lymna.fr" class="logo-mark">
+    </a>
+    <nav class="links" aria-label="Sections de la page"><a href="#visite">Visite guidée</a><a href="#fonctions">Fonctionnalités</a><a href="#conformite">Conformité</a><a href="#demarrer">Mise en service</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></nav>
+    <a class="btn btn-main" href="mailto:contact@lymna.fr?subject=D%C3%A9mo%20Lymna%20Caisse">Demander une démo</a>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{position:relative;padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,80px);overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(10px)}
+.hero::before{width:780px;height:780px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(0,242,254,.22),transparent 62%)}
+.hero::after{width:680px;height:680px;left:-260px;bottom:-320px;background:radial-gradient(circle,rgba(79,172,254,.16),transparent 62%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,64px)}
+.hero .sub{margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.reassure{margin-top:22px;font-size:14px;color:var(--muted)}
+.device{position:relative;padding:14px;border-radius:30px;background:linear-gradient(160deg,#1A2233,#0B101B);border:1px solid #2A3448;box-shadow:0 0 0 6px #070B13,0 40px 90px rgba(0,0,0,.55),0 0 120px rgba(0,198,255,.22)}
+.device img{border-radius:18px;width:100%;height:auto}
+.phone{position:absolute;right:-22px;bottom:-56px;width:21%;padding:8px;border-radius:30px;background:#0B101B;border:1px solid #2A3448;box-shadow:0 0 0 5px #070B13,0 30px 60px rgba(0,0,0,.6)}
+.phone img{border-radius:22px}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.phone{right:6px;width:24%}}
+@media(max-width:600px){.phone{display:none}}
+</style>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <a href="/store/restauration/" style="display:inline-block;margin-bottom:14px;font-size:14px;color:#00F2FE;text-decoration:none">← Restauration &amp; commerce</a><br>
+      <span class="eyebrow">Logiciel de caisse · restaurants, bars, brasseries</span>
+      <h1>La caisse qui suit le rythme <span class="grad">de votre service</span></h1>
+      <p class="sub">Lymna Caisse réunit la prise de commande, l’écran cuisine, le partage d’addition, la clôture Z et les exports pour le comptable sur une simple tablette. Elle continue de fonctionner quand internet coupe.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="mailto:contact@lymna.fr?subject=D%C3%A9mo%20Lymna%20Caisse">Demander une démo</a>
+        <a class="btn btn-ghost" href="demo/" target="_blank" rel="noopener">Essayer la caisse en ligne</a>
+      </div>
+      <p class="reassure">Démo libre : code Manager 1234. Conforme anti-fraude TVA, attestation de l’éditeur fournie.</p>
+    </div>
+    <div style="position:relative">
+      <div class="device float"><img src="img/02b_caisse_propre.webp" width="1600" height="1000" alt="Écran Caisse de Lymna Caisse : sections de la carte, tables, articles colorés et ticket de la table T4 à 66,50 €"></div>
+      <div class="phone"><img src="img/24_tel_ticket.webp" width="520" height="1125" alt="La même commande sur un téléphone" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(10,16,32,.6),rgba(5,8,16,0))}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.proof div{padding:26px 22px;border-left:1px solid var(--line)}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font-family:var(--disp);font-size:19px;margin-bottom:4px}
+.proof span{color:var(--muted);font-size:14.5px}
+@media(max-width:860px){.proof .wrap{grid-template-columns:1fr 1fr}.proof div:nth-child(3){border-left:0}.proof div{border-top:1px solid var(--line)}}
+@media(max-width:520px){.proof .wrap{grid-template-columns:1fr}.proof div{border-left:0}}
+</style>
+<section class="proof" aria-label="Points clés">
+  <div class="wrap">
+    <div><b>Sans internet</b><span>Une fois installée, la caisse encaisse même si la box tombe en panne.</span></div>
+    <div><b>Votre matériel</b><span>iPad, tablette Android ou ordinateur. Votre TPE actuel convient.</span></div>
+    <div><b>Votre carte en 2 minutes</b><span>Import depuis un PDF, une photo ou un simple copier-coller.</span></div>
+    <div><b>Aux normes</b><span>Données inaltérables, clôtures, attestation individuelle de l’éditeur.</span></div>
+  </div>
+</section>
+
+<style>
+.head{max-width:760px;margin-bottom:38px}
+.head h2{font-size:clamp(30px,3.6vw,46px)}
+.head p{color:var(--muted);font-size:18px;margin:16px 0 0}
+.tour{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{all:unset;cursor:pointer;display:block;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--glass);transition:background .2s,border-color .2s}
+.tab b{display:block;font-family:var(--disp);font-size:17px}
+.tab span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.tab[aria-selected=true]{border-color:rgba(0,198,255,.7);background:rgba(0,198,255,.09);box-shadow:inset 3px 0 0 var(--c2)}
+.tab:focus-visible{outline:3px solid var(--c1)}
+.panel{padding:16px}
+.panel img{border-radius:14px;border:1px solid var(--line);width:100%;height:auto}
+.panel ul{margin:18px 6px 6px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.panel li{position:relative;padding-left:24px;color:#DCE7F3;font-size:15.5px}
+.panel li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px rgba(0,198,255,.7)}
+@media(max-width:960px){.tour{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tab{flex:0 0 auto;scroll-snap-align:start}.tab span{display:none}}
+@media(max-width:600px){.panel ul{grid-template-columns:1fr}}
+</style>
+<section class="band" id="visite">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Visite guidée</span><h2>Du premier couvert à la clôture du soir</h2><p>Chaque écran a été pensé pour être compris en quelques secondes, pendant le coup de feu.</p></div>
+    <div class="tour">
+      <div class="tabs" role="tablist" aria-label="Écrans de la caisse" id="tabs"></div>
+      <div class="glass panel" role="tabpanel" id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{padding:26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.card svg{width:40px;height:40px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+@media(max-width:960px){.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="fonctions" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Fonctionnalités</span><h2>Tout ce qu’un restaurant attend d’une caisse</h2><p>Sans module en option ni matériel imposé.</p></div>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.law{padding:22px 24px;border-radius:18px;border:1px solid rgba(0,198,255,.35);background:rgba(0,198,255,.06);margin:22px 0}
+.law p{margin:0;color:#DCE7F3;font-size:15.5px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;color:#DCE7F3}
+.list svg{flex:none;width:22px;height:22px;margin-top:2px}
+.shot{border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 80px rgba(0,198,255,.12)}
+@media(max-width:960px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band" id="conformite">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Conformité anti-fraude TVA</span>
+      <h2 style="font-size:clamp(30px,3.6vw,46px)">Une caisse inaltérable, et la preuve qui va avec</h2>
+      <div class="law"><p>Les commerçants assujettis à la TVA doivent utiliser une caisse qui garantit l’inaltérabilité, la sécurisation, la conservation et l’archivage des données (article 286 du code général des impôts), et pouvoir le justifier, sous peine d’une amende de 7 500 € par caisse. Depuis février 2026, l’attestation individuelle de l’éditeur est de nouveau acceptée comme justificatif.</p></div>
+      <ul class="list" id="law-list"></ul>
+    </div>
+    <img class="shot" src="img/20_conformite.webp" width="1400" height="656" alt="Écran Conformité : grands totaux perpétuels et vérification d’intégrité des quatre registres" loading="lazy">
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;padding:28px 24px 24px;border-radius:20px;border:1px solid var(--line);background:var(--glass)}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:var(--grad);color:#041018;font-family:var(--disp);font-weight:700;font-size:20px;margin-bottom:16px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.guide{margin-top:26px;display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(0,242,254,.08),rgba(79,172,254,.03));flex-wrap:wrap}
+.guide b{font-family:var(--disp);font-size:20px;display:block}
+.guide span{color:var(--muted);font-size:15px}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="demarrer" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Mise en service</span><h2>Prêt pour le service en une demi-heure</h2><p>Pas d’installation compliquée : une adresse internet, une icône sur la tablette, et c’est parti.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Installer</h3><p>Ouvrez l’adresse de votre caisse sur la tablette, puis « Sur l’écran d’accueil ».</p></div>
+      <div class="step"><h3>Importer la carte</h3><p>PDF, photo ou copier-coller : articles, prix, sections et TVA sont proposés automatiquement.</p></div>
+      <div class="step"><h3>Créer l’équipe</h3><p>Un code personnel par employé, des droits limités pour les serveurs.</p></div>
+      <div class="step"><h3>Servir</h3><p>Premier service, première clôture Z, première sauvegarde. Le guide vous accompagne à chaque étape.</p></div>
+    </div>
+    <div class="guide">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="url(#gs)" stroke-width="1.6" aria-hidden="true"><defs><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#00F2FE"/><stop offset="1" stop-color="#4FACFE"/></linearGradient></defs><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>
+      <div style="flex:1;min-width:220px"><b>Guide de mise en service et d’utilisation</b><span>28 pages illustrées : installation, service, encaissement, clôtures, comptabilité, conformité. PDF.</span></div>
+      <a class="btn btn-ghost" href="guide-lymna-caisse.pdf" download>Télécharger le guide</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{max-width:880px;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--glass);padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 32px 20px 0;font-family:var(--disp);font-size:18px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;color:var(--c2)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 20px;color:var(--muted)}
+</style>
+<section class="band" id="tarifs">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Tarifs</span><h2>Un prix simple, tout compris</h2><p>Écran cuisine, mises à jour et assistance inclus. Sans matériel imposé ni location longue durée.</p></div>
+    <div class="prices">
+      <div class="glass price main-price">
+        <span class="badge-p">Abonnement</span>
+        <div class="amount"><b>39 €</b><span>/ mois par caisse</span></div>
+        <p class="alt">ou <b>390 € / an</b>, soit 2 mois offerts</p>
+        <ul class="incl">
+          <li>Caisse complète : tables, cuisine, encaissement, clôtures</li>
+          <li>Écran cuisine sur une 2<sup>e</sup> tablette, avec sonnette</li>
+          <li>Titres-restaurant, partage d’addition, factures et devis</li>
+          <li>Sauvegarde en ligne chiffrée, chaque jour</li>
+          <li>Attestation de conformité anti-fraude TVA</li>
+          <li>Mises à jour et assistance par téléphone incluses</li>
+        </ul>
+        <p class="small">Abonnement d’un an, reconduit tacitement. Résiliation depuis la caisse, au plus tard 15 jours avant l’échéance.</p>
+      </div>
+      <div class="price-side">
+        <div class="glass price">
+          <span class="badge-p">Mise en service</span>
+          <div class="amount"><b>190 €</b><span>une seule fois</span></div>
+          <p>Installation sur place, import de votre carte, formation de l’équipe et remise de l’attestation.</p>
+        </div>
+        <div class="glass price">
+          <span class="badge-p">Caisse supplémentaire</span>
+          <div class="amount"><b>+19 €</b><span>/ mois</span></div>
+          <p>Une 2<sup>e</sup> tablette d’encaissement dans le même établissement.</p>
+        </div>
+      </div>
+    </div>
+    <p class="vat">TVA non applicable, art. 293 B du CGI. Matériel (tablette, imprimante, terminal de paiement) non compris.</p>
+  </div>
+</section>
+<style>
+.prices{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:stretch}
+.price{padding:28px;border-radius:22px;border:1px solid var(--line)}
+.main-price{border-color:rgba(0,242,254,.45);box-shadow:0 20px 50px -25px rgba(0,242,254,.45)}
+.price-side{display:grid;gap:18px}
+.badge-p{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c1);margin-bottom:10px}
+.amount{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.amount b{font-family:var(--disp);font-size:clamp(40px,5vw,56px);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.amount span{color:var(--muted);font-weight:600}
+.price p{color:var(--muted);margin:12px 0 0}.price p.alt{color:var(--ink)}
+.incl{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.incl li{position:relative;padding-left:28px}
+.incl li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border-left:2.5px solid var(--c1);border-bottom:2.5px solid var(--c1);transform:rotate(-45deg)}
+.price .small{font-size:13.5px}
+.vat{color:var(--muted);font-size:13.5px;text-align:center;margin:22px 0 0}
+@media(max-width:860px){.prices{grid-template-columns:1fr}}
+</style>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Questions</span><h2>Ce que les restaurateurs nous demandent</h2></div>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+<style>
+.final{position:relative;overflow:hidden;text-align:center;padding:clamp(56px,8vw,100px) 24px;border-radius:28px;border:1px solid rgba(0,198,255,.3);background:radial-gradient(ellipse at 50% 0%,rgba(0,242,254,.2),transparent 60%),#070C18}
+.final h2{font-size:clamp(30px,4vw,50px);max-width:760px;margin:0 auto}
+.final p{color:var(--muted);font-size:18px;max-width:600px;margin:18px auto 30px}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:18px 32px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none;color:#CBD5E1}
+.foot-brand{display:inline-flex;align-items:center;gap:8px}.foot-brand img{height:44px;width:auto;flex:none}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Voyons ensemble si Lymna Caisse convient à <span class="grad">votre établissement</span></h2>
+      <p>Une démonstration sur votre propre carte, en visio ou dans votre salle en Dordogne. Sans engagement.</p>
+      <div class="cta"><a class="btn btn-main" href="mailto:contact@lymna.fr?subject=D%C3%A9mo%20Lymna%20Caisse">Demander une démo</a><a class="btn btn-ghost" href="demo/" target="_blank" rel="noopener">Essayer la caisse en ligne</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-brand"><img src="img/lymna-fr-logo.webp" width="690" height="335" alt="Lymna.fr"> · 24240 Thénac (Dordogne)</span>
+    <a href="mailto:contact@lymna.fr">contact@lymna.fr</a>
+    <a href="/">Retour à l’accueil</a>
+    <a href="/store/">Store</a>
+    <a href="/mentions-legales/">Mentions légales</a>
+    <a href="/cgv/">CGV</a>
+    <a href="/confidentialite/">Confidentialité</a>
+    <a href="/remboursement/">Remboursement</a>
+    <a href="/store/retractation/">Renoncer au contrat ici</a>
+    <span style="margin-left:auto">Lymna Caisse · captures réalisées avec un restaurant de démonstration</span>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const TOUR = [
+    { t: 'Prendre la commande', s: 'Tables, carte en couleurs, notes cuisine', img: '02_caisse', alt: 'Écran Caisse avec la commande de la table T4', pts: ['Une touche par article, total TTC et TVA en direct', 'Notes pour la cuisine : cuisson, allergies, sans oignon…', 'État des tables d’un coup d’œil : libre, en cours, réservée', 'Transfert de table, article libre, addition provisoire'] },
+    { t: 'Encaisser', s: 'CB, espèces, titres, paiement mixte', img: '04_encaissement', alt: 'Fenêtre d’encaissement avec un titre-restaurant et des espèces', pts: ['Plusieurs moyens de paiement sur une même note', 'Titres-restaurant par émetteur (Edenred, Pluxee, Swile, Up), plafond contrôlé', 'Monnaie à rendre affichée en grand', 'Pourboire enregistré à part du chiffre d’affaires'] },
+    { t: 'Partager l’addition', s: 'Parts égales, par articles, plat ou bouteille', img: '05_partage', alt: 'Partage de l’addition en trois parts égales', pts: ['Un ticket par convive, chacun avec son moyen de paiement', 'Une bouteille ou un plat partagé en 2, 3, 4 parts au centime près', 'Paiement par articles : chacun règle ce qu’il a consommé', 'TVA juste à 10 % et 20 % sur chaque part'] },
+    { t: 'Écran cuisine', s: 'Bons par étape, sonnette, plats prêts', img: '08_cuisine', alt: 'Écran cuisine avec quatre bons en cours', pts: ['Plats rangés dans l’ordre du service : tapas, entrées, plats, desserts', 'Sur une 2e tablette en cuisine, avec une sonnette à chaque bon', 'Toucher = plat prêt (rouge), glisser = effacer la ligne', 'La salle est prévenue quand le bon est terminé'] },
+    { t: 'Réservations', s: 'Calendrier et tables libres', img: '09_reservations', alt: 'Calendrier des réservations et formulaire de nouvelle réservation', pts: ['Calendrier du mois avec le nombre de réservations', 'Seules les tables libres au créneau sont proposées', '« Installer » ouvre la table avec le nom et les couverts', 'Plan de salle modifiable : salle, terrasse, bar…'] },
+    { t: 'Fin de journée', s: 'Tiroir, écart, clôture Z', img: '10b_journee_tiroir', alt: 'Comptage du tiroir et rapprochement des espèces', pts: ['Comptage billet par billet, attendu calculé tout seul', 'Écart expliqué : ticket mal saisi, dépense oubliée…', 'Dépenses avec photo du justificatif', 'Clôture Z scellée et sauvegarde automatique'] },
+    { t: 'Rapports et comptabilité', s: 'TVA, ventes, exports', img: '17_rapports', alt: 'Rapport mensuel avec graphique du chiffre d’affaires', pts: ['Jour, semaine, mois, année, avec comparaison à l’an dernier', 'TVA collectée par taux, prête pour la déclaration', 'Top et flop des ventes', 'Exports tableur pour le comptable, factures et devis'] }
+  ];
+  const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+  tabs.innerHTML = TOUR.map((x, i) => `<button class="tab" role="tab" id="tab-${i}" aria-controls="panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></button>`).join('');
+  const show = i => {
+    const x = TOUR[i];
+    tabs.querySelectorAll('.tab').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', 'tab-' + i);
+    panel.innerHTML = `<img src="img/${x.img}.webp" alt="${esc(x.alt)}" width="1400" height="875" loading="lazy"><ul>${x.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) show([...tabs.children].indexOf(b)); });
+  tabs.addEventListener('keydown', e => {
+    const cur = [...tabs.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
+    let n = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (cur + 1) % TOUR.length;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (cur - 1 + TOUR.length) % TOUR.length;
+    if (n !== null) { e.preventDefault(); show(n); tabs.children[n].focus(); tabs.children[n].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  });
+  show(0);
+
+  const ICON = d => `<svg viewBox="0 0 40 40" fill="none" stroke="url(#gi)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="gi" x1="0" x2="1"><stop offset="0" stop-color="#00F2FE"/><stop offset="1" stop-color="#4FACFE"/></linearGradient></defs>${d}</svg>`;
+  const FEAT = [
+    ['<rect x="7" y="5" width="26" height="30" rx="4"/><path d="M13 13h14M13 19h14M13 25h8"/>', 'Import de la carte', 'Envoyez le PDF ou la photo de votre carte : articles, prix, sections et TVA sont reconnus, vous n’avez qu’à vérifier.'],
+    ['<path d="M8 30c4-10 20-10 24 0"/><circle cx="20" cy="14" r="6"/><path d="M5 34h30"/>', 'Écran cuisine', 'Tablette en cuisine avec sonnette, plats dans l’ordre du service, alertes de temps d’attente.'],
+    ['<circle cx="14" cy="16" r="5"/><circle cx="27" cy="16" r="5"/><path d="M5 32c1-6 6-9 9-9s8 3 9 9M18 32c1-6 6-9 9-9s8 3 8 9"/>', 'Partage d’addition', 'Parts égales, par articles, ou un plat et une bouteille partagés, au centime près.'],
+    ['<rect x="5" y="10" width="30" height="20" rx="3"/><path d="M5 16h30M10 24h6"/>', 'Tous les paiements', 'CB, espèces, titres-restaurant suivis par émetteur avec accès à votre espace commerçant, chèques, chèques-vacances, et leurs mélanges.'],
+    ['<rect x="6" y="8" width="28" height="26" rx="3"/><path d="M6 15h28M13 5v6M27 5v6M12 22h4M18 22h4M24 22h4M12 28h4"/>', 'Réservations', 'Calendrier, contrôle des créneaux, installation des clients en un appui.'],
+    ['<path d="M8 32V20M16 32V12M24 32V22M32 32V8"/>', 'Rapports clairs', 'Chiffre d’affaires, couverts, panier moyen, TVA par taux, meilleures ventes, comparaison à l’an dernier.'],
+    ['<path d="M11 5h13l7 7v23H11z"/><path d="M24 5v7h7M16 20h10M16 26h10"/>', 'Factures et devis', 'Devis de groupe avec acompte, facture depuis un ticket, numérotation continue, mentions légales.'],
+    ['<path d="M5 22a15 15 0 0 1 30 0"/><path d="M11 22a9 9 0 0 1 18 0"/><circle cx="20" cy="27" r="3"/><path d="M6 6l28 28"/>', 'Hors connexion', 'La caisse vit dans la tablette : elle encaisse même sans internet. Sauvegarde en ligne chiffrée après chaque clôture.'],
+    ['<path d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/><path d="M14 20l4 4 8-8"/>', 'Codes et droits', 'Un code par employé ; remises, avoirs et réglages réservés au responsable ; tout est tracé.']
+  ];
+  document.getElementById('feat').innerHTML = FEAT.map(([d, t, p]) => `<div class="card">${ICON(d)}<h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
+
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+  document.getElementById('law-list').innerHTML = [
+    'Tickets et avoirs numérotés sans interruption, jamais modifiables',
+    'Chaque ticket, clôture et événement signé et chaîné (SHA-256)',
+    'Grands totaux perpétuels, clôtures journalière, mensuelle et annuelle',
+    'Journal des événements : annulations, remises, changements de prix',
+    'Archives fiscales scellées exportables et vérification d’intégrité intégrée',
+    'Attestation individuelle de l’éditeur remise à l’installation'
+  ].map(t => `<li>${CHECK}<span>${esc(t)}</span></li>`).join('');
+
+  const FAQ = [
+    ['Faut-il acheter du matériel ?', 'Non. Lymna Caisse fonctionne sur un iPad, une tablette Android ou un ordinateur, dans le navigateur. Une imprimante reconnue par la tablette (AirPrint sur iPad) est conseillée pour les notes clients et les clôtures.'],
+    ['Et si internet coupe pendant le service ?', 'La caisse continue d’encaisser : une fois installée, elle fonctionne entièrement sur la tablette. Seul l’import de carte par intelligence artificielle demande une connexion.'],
+    ['Mon terminal de paiement est-il compatible ?', 'Oui. Vous tapez sur votre TPE le montant affiché par la caisse, puis vous validez. Avec SumUp, la caisse peut ouvrir directement l’application avec le montant pré-rempli.'],
+    ['Combien de tablettes puis-je utiliser ?', 'Une tablette encaisse, et une deuxième peut être placée en cuisine pour recevoir les bons avec une sonnette. Avec deux caisses (salle et terrasse), les deux envoient au même écran cuisine ; chaque caisse supplémentaire a son abonnement.'],
+    ['La caisse est-elle conforme à la loi anti-fraude TVA ?', 'Oui : données inaltérables, signées et chaînées, clôtures, archives et journal des événements. Lymna.fr vous remet l’attestation individuelle de l’éditeur prévue par l’administration fiscale.'],
+    ['Que reçoit mon comptable ?', 'Des fichiers tableur prêts à l’emploi : tous les tickets de la période, et une synthèse jour par jour avec les bases HT et la TVA par taux, ainsi que le total par moyen de paiement.'],
+    ['Et si la tablette est perdue ou cassée ?', 'Après chaque clôture, une copie chiffrée de toute la caisse part sur nos serveurs. Sur une nouvelle tablette, votre code de récupération suffit pour tout retrouver : ventes, clôtures, carte et équipe. Elle est chiffrée sur la tablette avant l’envoi : l’hébergeur ne peut pas la lire.'],
+    ['Puis-je l’essayer avant de me décider ?', 'Oui, la démo en ligne est libre (code Manager 1234). Pour une démonstration avec votre propre carte, écrivez-nous.']
+  ];
+  document.getElementById('faq-list').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+}
+</script>
+<script>(function(){try{var q=location.search;if(q.indexOf("nostat=1")>-1)localStorage.setItem("nostat","1");if(q.indexOf("nostat=0")>-1)localStorage.removeItem("nostat");if(localStorage.getItem("nostat")||navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;var d=new FormData();d.append("p",location.pathname);d.append("r",document.referrer);navigator.sendBeacon("/t.php",d)}catch(e){}})()</script>
+</body>
+</html>

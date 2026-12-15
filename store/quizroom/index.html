@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quizroom — Le jeu de quiz façon émission TV, avec buzzers sur téléphone</title>
+<meta name="description" content="Transformez votre salon en plateau télé : l'ordinateur affiche le show sur la TV, chaque joueur buzze avec son téléphone, en 4G, 5G ou Wi-Fi. Blind test, plus de 650 questions de culture générale, estimations et tableaux. 9,90 €, licence à vie.">
+<link rel="canonical" href="https://lymna.fr/store/quizroom/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Quizroom — Le grand show du quiz, chez vous">
+<meta property="og:description" content="Buzzers sur téléphone, blind test, 650+ questions, sons de plateau. 9,90 €, licence à vie.">
+<meta property="og:url" content="https://lymna.fr/store/quizroom/">
+<meta property="og:image" content="https://lymna.fr/store/quizroom/img/partage.jpg">
+<meta name="theme-color" content="#050810">
+<link rel="icon" href="img/icone-192.png">
+<style>
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #050810; --navy: #0A1547; --navy-2: #0F1D6B; --blue: #2448C9; --line: rgba(140, 165, 255, .18);
+  --gold: #F5C542; --gold-2: #FFD970; --gold-ink: #2A1D00; --red: #D7263D; --green: #23B26D;
+  --text: #F2F5FF; --soft: #C9D3F5; --muted: #8E9BC9;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif; --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--gold); }
+.wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; }
+
+/* nav */
+.top { position: sticky; top: 0; z-index: 50; background: rgba(5, 8, 16, .85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 66px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--display); font-size: 26px; letter-spacing: .02em; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.top nav { display: flex; gap: 22px; margin-left: auto; }
+.top nav a { color: var(--soft); text-decoration: none; font-weight: 600; font-size: 15px; }
+.top nav a:hover { color: var(--gold); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; padding: 14px 24px; font-weight: 800; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn.gold { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--gold-ink); box-shadow: 0 8px 30px rgba(245, 197, 66, .28); }
+.btn.gold:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(245, 197, 66, .4); }
+.btn.ghost { color: var(--text); border: 1px solid var(--line); background: rgba(255, 255, 255, .04); }
+.btn.sm { padding: 9px 16px; font-size: 14px; border-radius: 10px; }
+.crumb { font-size: 13px; color: var(--muted); padding: 18px 0 0; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--gold); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding: 30px 0 70px; background: radial-gradient(ellipse at 70% -10%, rgba(36, 72, 201, .55), transparent 60%), radial-gradient(ellipse at 10% 20%, rgba(15, 29, 107, .7), transparent 55%); }
+.beams { position: absolute; inset: 0; pointer-events: none; opacity: .35; }
+.beams i { position: absolute; top: -120px; width: 220px; height: 900px; background: linear-gradient(180deg, rgba(255, 236, 170, .25), transparent 75%); filter: blur(10px); transform-origin: 50% 0; animation: sweep 10s ease-in-out infinite alternate; }
+.beams i:nth-child(1) { left: 8%; } .beams i:nth-child(2) { left: 46%; animation-delay: -4s; } .beams i:nth-child(3) { right: 6%; animation-delay: -7s; animation-direction: alternate-reverse; }
+@keyframes sweep { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) { .beams i { animation: none; } html { scroll-behavior: auto; } }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; padding-top: 26px; }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(245, 197, 66, .12); border: 1px solid rgba(245, 197, 66, .4); color: var(--gold); font-weight: 700; font-size: 14px; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 70px); margin: 18px 0 16px; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero p.lead { font-size: 19px; color: var(--soft); margin: 0 0 26px; max-width: 34em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.small-note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+.hero-img { filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .5)); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 46px; position: relative; }
+.stat { background: rgba(10, 21, 71, .7); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 40px; color: var(--gold); line-height: 1; }
+.stat span { color: var(--soft); font-size: 15px; }
+
+/* sections */
+section { padding: 84px 0; }
+section.alt { background: linear-gradient(180deg, #070C1E, #050810); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kicker { color: var(--gold); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+h2.display { font-size: clamp(32px, 4vw, 50px); margin: 10px 0 14px; }
+.intro { color: var(--soft); max-width: 46em; margin: 0 0 40px; font-size: 18px; }
+h3 { font-size: 20px; margin: 0 0 8px; }
+
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mode { background: linear-gradient(180deg, rgba(36, 72, 201, .22), rgba(10, 21, 71, .5)); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+.mode .ico { font-size: 34px; }
+.mode h3 { font-family: var(--display); font-weight: 400; font-size: 30px; text-transform: uppercase; color: var(--gold); margin: 10px 0 8px; letter-spacing: .02em; }
+.mode p { color: var(--soft); margin: 0; }
+
+.feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; margin-bottom: 70px; }
+.feature:last-child { margin-bottom: 0; }
+.feature.rev .shot { order: 2; }
+.shot { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, .45); background: #071038; }
+.phones { display: flex; gap: 18px; justify-content: center; }
+.phones img { width: 46%; max-width: 250px; border-radius: 26px; border: 6px solid #0B0D14; box-shadow: 0 0 0 1px #3A4366, 0 24px 50px rgba(0, 0, 0, .5); }
+.feature ul { padding: 0; margin: 16px 0 0; list-style: none; }
+.feature li { padding-left: 30px; position: relative; margin: 10px 0; color: var(--soft); }
+.feature li::before { content: ""; position: absolute; left: 0; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, var(--red) 45%, var(--gold) 47%); }
+.feature li b { color: var(--text); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: rgba(10, 21, 71, .55); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.card .ico { font-size: 28px; margin-bottom: 8px; }
+.card p { color: var(--soft); margin: 0; font-size: 16px; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.gallery figure { margin: 0; }
+.gallery img { border-radius: 14px; border: 1px solid var(--line); }
+.gallery figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+.step { position: relative; background: rgba(10, 21, 71, .55); border: 1px solid var(--line); border-radius: 18px; padding: 28px 24px 24px; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; top: -20px; left: 22px; width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-family: var(--display); font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px #050810; }
+.step p { color: var(--soft); margin: 0; }
+.step code { background: rgba(255, 255, 255, .08); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+
+table.req { width: 100%; border-collapse: collapse; background: rgba(10, 21, 71, .45); border-radius: 16px; overflow: hidden; }
+.req th, .req td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.req th { width: 32%; color: var(--gold); font-weight: 700; }
+.req td { color: var(--soft); }
+.req tr:last-child th, .req tr:last-child td { border-bottom: 0; }
+
+.price-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.price-box { background: linear-gradient(180deg, #13246F, #0A1547); border: 2px solid var(--gold); border-radius: 24px; padding: 36px; box-shadow: 0 0 60px rgba(245, 197, 66, .18); }
+.price-box h3 { font-family: var(--display); font-weight: 400; font-size: 34px; text-transform: uppercase; margin: 0; letter-spacing: .02em; }
+.price { font-family: var(--display); font-size: 76px; color: var(--gold); line-height: 1; margin: 14px 0 4px; }
+.price small { font-family: var(--body); font-size: 18px; color: var(--soft); font-weight: 600; }
+.price-box ul { list-style: none; padding: 0; margin: 20px 0 26px; }
+.price-box li { padding: 7px 0 7px 30px; position: relative; color: var(--soft); }
+.price-box li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
+.price-box .btn { width: 100%; font-size: 18px; padding: 18px; }
+.pay-note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+.pay-note a { color: var(--soft); }
+
+details { background: rgba(10, 21, 71, .5); border: 1px solid var(--line); border-radius: 14px; padding: 0 22px; margin-bottom: 12px; }
+summary { cursor: pointer; font-weight: 700; padding: 18px 0; list-style: none; position: relative; padding-right: 30px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 24px; color: var(--gold); }
+details[open] summary::after { content: "–"; }
+details p { color: var(--soft); margin: 0 0 18px; }
+
+.final { text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(36, 72, 201, .5), transparent 65%); }
+.final p { color: var(--soft); font-size: 19px; margin: 0 auto 28px; max-width: 36em; }
+footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .top .btn { margin-left: auto; }
+  .hero-grid, .feature, .price-wrap { grid-template-columns: 1fr; }
+  .feature.rev .shot { order: 0; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .modes, .grid3, .steps, .gallery { grid-template-columns: 1fr; }
+  .steps { gap: 34px; }
+  section { padding: 64px 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icone-192.png" alt="">QUIZROOM</a>
+    <nav aria-label="Sections">
+      <a href="#modes">Modes</a>
+      <a href="#fonctions">Fonctionnalités</a>
+      <a href="#demarrer">Démarrer</a>
+      <a href="#prix">Prix</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn gold sm" href="#prix">Acheter — 9,90 €</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:0">
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="crumb"><a href="https://lymna.fr/store/">Store Lymna.fr</a> › <a href="https://lymna.fr/store/jeux/">Jeux</a> › Quizroom</div>
+    <div class="hero-grid">
+      <div>
+        <span class="tag">🎤 Le grand show du quiz, chez vous</span>
+        <h1 class="display">Votre salon devient un <em>plateau télé</em>.</h1>
+        <p class="lead">L’ordinateur affiche le jeu sur la TV, chaque joueur buzze avec son téléphone. Blind test, culture générale, estimations : jingles, chrono et podium compris. Les joueurs rejoignent en 4G, 5G ou Wi-Fi, sans rien installer.</p>
+        <div class="cta-row">
+          <a class="btn gold" href="#prix">Acheter Quizroom — 9,90 €</a>
+          <a class="btn ghost" href="#fonctions">Voir le jeu</a>
+        </div>
+        <p class="small-note">Windows, Mac et Linux · Licence à vie · Jusqu’à 40 joueurs</p>
+      </div>
+      <img class="hero-img" src="img/main.webp" width="1600" height="1000" alt="L'écran TV de Quizroom affiche « Karim a buzzé ! » pendant que son téléphone propose les quatre réponses">
+    </div>
+    <div class="stats">
+      <div class="stat"><b>650+</b><span>questions de culture générale</span></div>
+      <div class="stat"><b>236</b><span>tubes pour le blind test</span></div>
+      <div class="stat"><b>40</b><span>joueurs en même temps</span></div>
+      <div class="stat"><b>0</b><span>appli à installer sur les téléphones</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="modes" class="alt">
+  <div class="wrap">
+    <div class="kicker">Trois façons de jouer</div>
+    <h2 class="display">Un show pour toutes les soirées</h2>
+    <p class="intro">Anniversaire, soirée entre amis, repas de famille, team building ou animation d’association : choisissez le mode, le nombre de questions et le chrono, puis lancez le générique.</p>
+    <div class="modes">
+      <div class="mode"><div class="ico">🎵</div><h3>Blind test</h3><p>Un extrait musical démarre, le premier qui reconnaît buzze. 236 tubes des années 60 à aujourd’hui, votre playlist Deezer publique ou vos propres MP3.</p></div>
+      <div class="mode"><div class="ico">🧠</div><h3>Culture G</h3><p>Plus de 650 questions dans 15 catégories à cocher : QCM, vrai ou faux, questions difficiles avec bonus, estimations chiffrées et tableaux de maître.</p></div>
+      <div class="mode"><div class="ico">🔀</div><h3>Mixte</h3><p>Musique et culture générale s’alternent, dans la proportion que vous choisissez. Le format idéal pour tenir toute une soirée.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fonctions">
+  <div class="wrap">
+    <div class="kicker">Fonctionnalités</div>
+    <h2 class="display">Comme à la télé, en vrai</h2>
+    <p class="intro">Quizroom reprend tout ce qui fait le sel d’un jeu télévisé : le buzzer, la tension du chrono, la musique de suspense, la révélation et le classement.</p>
+
+    <div class="feature">
+      <div class="shot"><img src="img/tv-buzz.webp" width="1600" height="900" loading="lazy" alt="Écran TV : Karim a buzzé, avec les boutons +1 pt, +2 pts et Faux pour l'animateur"></div>
+      <div>
+        <h3>Le premier qui buzze prend la main</h3>
+        <p style="color:var(--soft)">Chaque téléphone devient un gros bouton rouge. Son de buzzer, nom du joueur en grand sur la TV, musique coupée : le joueur a quelques secondes pour répondre.</p>
+        <ul>
+          <li><b>Réponse sur le téléphone</b> : il touche la bonne case, le jeu valide tout seul.</li>
+          <li><b>Ou à voix haute</b> : l’animateur valide avec +1, +2 ou Faux, d’une touche.</li>
+          <li><b>La main passe</b> : en cas d’erreur, le joueur est bloqué et les autres peuvent buzzer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="phones">
+        <img src="img/tel-buzz.webp" width="540" height="1169" loading="lazy" alt="Téléphone d'un joueur avec le bouton BUZZ">
+        <img src="img/tel-reponses.webp" width="540" height="1169" loading="lazy" alt="Téléphone d'un joueur avec les quatre réponses proposées">
+      </div>
+      <div>
+        <h3>Un QR code, en 4G, en 5G ou en Wi-Fi</h3>
+        <p style="color:var(--soft)">Pas de compte, pas d’application, pas besoin du code Wi-Fi : les joueurs scannent le QR code avec leur forfait mobile et le navigateur du téléphone suffit. Un joueur qui perd la connexion revient dans la partie avec son score.</p>
+        <ul>
+          <li><b>iPhone et Android</b>, en 4G, 5G ou Wi-Fi. Sans internet, le jeu bascule tout seul sur le Wi-Fi de la maison.</li>
+          <li><b>Classement en direct</b> sur chaque téléphone.</li>
+          <li><b>Télécommande animateur</b> : un QR code secret affiche la bonne réponse sur votre téléphone.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="shot"><img src="img/tv-estimation-reveal.webp" width="1600" height="900" loading="lazy" alt="Révélation d'une question d'estimation : 11 000 mètres, avec les propositions de chaque joueur"></div>
+      <div>
+        <h3>Estimations : le plus proche gagne</h3>
+        <p style="color:var(--soft)">« Quelle est la profondeur de la fosse des Mariannes ? » Tout le monde tape un nombre sur son téléphone, la TV révèle la vraie valeur et les propositions de chacun. Le plus proche gagne 2 points, la valeur exacte 3.</p>
+        <ul>
+          <li><b>Tableaux de maître</b> : « Qui a peint ce tableau ? » avec l’œuvre à l’écran.</li>
+          <li><b>Questions difficiles</b> signalées par un badge rouge, avec un point de bonus.</li>
+          <li><b>Jamais deux fois la même question</b> pendant une soirée, même en enchaînant les parties.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:20px">
+      <div class="card"><div class="ico">📺</div><h3>Écran détaché Smart TV</h3><p>Ouvrez le jeu dans le navigateur de la TV. Votre ordinateur devient la régie et vous seul voyez la bonne réponse.</p></div>
+      <div class="card"><div class="ico">🔊</div><h3>Sons de plateau</h3><p>Générique, buzzer, bonne et mauvaise réponse, musique de suspense, fin du temps, fanfare et applaudissements.</p></div>
+      <div class="card"><div class="ico">🎧</div><h3>Deezer ou vos MP3</h3><p>Extraits Deezer sans compte, playlist publique de votre choix, ou vos fichiers MP3 glissés dans le salon, même sans internet.</p></div>
+      <div class="card"><div class="ico">⌨️</div><h3>Animation au clavier</h3><p>Espace pour avancer, 1 ou 2 pour valider, F pour faux, P pour la pause. Corrigez un score ou excluez un joueur depuis le menu.</p></div>
+      <div class="card"><div class="ico">✍️</div><h3>Vos propres questions</h3><p>Ajoutez vos catégories dans de simples fichiers texte : questions sur les mariés, le quartier, l’entreprise…</p></div>
+      <div class="card"><div class="ico">🏆</div><h3>Podium et confettis</h3><p>Classement intermédiaire toutes les 5 questions, puis podium final avec fanfare. Rejouez en un appui.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">En images</div>
+    <h2 class="display">Une partie de Quizroom</h2>
+    <p class="intro">Captures réelles du jeu, de l’accueil des joueurs jusqu’au podium.</p>
+    <div class="gallery">
+      <figure><img src="img/tv-salon.webp" width="1600" height="900" loading="lazy" alt="Salon d'accueil avec le QR code et les réglages du show"><figcaption>Le salon : QR code, joueurs connectés et réglages.</figcaption></figure>
+      <figure><img src="img/tv-question.webp" width="1600" height="900" loading="lazy" alt="Question à choix multiples avec chrono et classement"><figcaption>Une question, le chrono et le classement en direct.</figcaption></figure>
+      <figure><img src="img/tv-reveal.webp" width="1600" height="900" loading="lazy" alt="Bonne réponse révélée en vert, +1 pour Karim"><figcaption>La révélation : +1 pour le plus rapide.</figcaption></figure>
+      <figure><img src="img/tv-fin.webp" width="1600" height="900" loading="lazy" alt="Podium final avec confettis"><figcaption>Le podium final, fanfare et confettis.</figcaption></figure>
+      <figure><img src="img/tv-estimation-reveal.webp" width="1600" height="900" loading="lazy" alt="Résultat d'une estimation"><figcaption>Les estimations de chacun face à la vraie valeur.</figcaption></figure>
+      <figure><img src="img/tv-buzz.webp" width="1600" height="900" loading="lazy" alt="Un joueur a buzzé"><figcaption>Le buzz : le joueur a la main.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="demarrer">
+  <div class="wrap">
+    <div class="kicker">Démarrer</div>
+    <h2 class="display">Prêt à jouer en cinq minutes</h2>
+    <p class="intro">Un guide illustré en PDF vous accompagne pas à pas, de l’installation à votre première partie.</p>
+    <div class="steps">
+      <div class="step"><h3>Achetez et téléchargez</h3><p>Après le paiement, vous téléchargez Quizroom et son guide, et vous recevez votre clé de licence personnelle par e-mail.</p></div>
+      <div class="step"><h3>Installez Node.js, activez</h3><p>Le moteur gratuit qui fait tourner le jeu, depuis nodejs.org. Double-cliquez sur <code>Lancer-Quizroom</code> et saisissez votre clé, une seule fois.</p></div>
+      <div class="step"><h3>Branchez la TV, scannez, buzzez</h3><p>Affichez le jeu sur la TV, les joueurs scannent le QR code avec leur téléphone, en 4G, 5G ou Wi-Fi. Appuyez sur Espace : le show commence.</p></div>
+    </div>
+    <p style="margin-top:30px"><a href="guide-quizroom.pdf">📄 Télécharger le guide d’installation et de jeu (PDF)</a></p>
+  </div>
+</section>
+
+<section class="alt" id="config">
+  <div class="wrap">
+    <div class="kicker">Configuration</div>
+    <h2 class="display">Ce qu’il vous faut</h2>
+    <table class="req">
+      <tr><th>Ordinateur</th><td>PC Windows 10 ou 11, Mac (macOS récent) ou Linux, connecté à internet, avec Node.js 22 ou plus récent (gratuit).</td></tr>
+      <tr><th>Écran</th><td>Une TV ou un vidéoprojecteur branché en HDMI, ou le navigateur d’une Smart TV sur le même Wi-Fi. L’écran de l’ordinateur suffit aussi.</td></tr>
+      <tr><th>Joueurs</th><td>Un smartphone par joueur (iPhone ou Android) avec un navigateur, en 4G, 5G ou Wi-Fi. Jusqu’à 40 joueurs.</td></tr>
+      <tr><th>Internet</th><td>Sur l’ordinateur, pour que les joueurs rejoignent en 4G/5G et pour les extraits Deezer. Sans internet, le jeu fonctionne en Wi-Fi local avec la culture générale et vos MP3.</td></tr>
+      <tr><th>Navigateur conseillé</th><td>Chrome, Edge ou Firefox récents pour l’écran TV.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="prix">
+  <div class="wrap price-wrap">
+    <div>
+      <div class="kicker">Prix</div>
+      <h2 class="display">Un seul achat, des soirées à l’infini</h2>
+      <p class="intro" style="margin-bottom:0">Pas d’abonnement, pas de publicité. Vous achetez Quizroom une fois et vous l’utilisez autant que vous voulez, pour toutes vos soirées.</p>
+    </div>
+    <div class="price-box">
+      <h3>Quizroom</h3>
+      <div class="price">9,90 € <small>TTC</small></div>
+      <div style="color:var(--muted);font-size:14px">TVA non applicable, art. 293 B du CGI</div>
+      <ul>
+        <li>Licence à vie pour un usage privé, clé personnelle</li>
+        <li>3 modes : blind test, culture G, mixte</li>
+        <li>650+ questions, 236 tubes, estimations et tableaux</li>
+        <li>Buzzers sur téléphone en 4G, 5G ou Wi-Fi, jusqu’à 40 joueurs</li>
+        <li>Écran détaché Smart TV et télécommande animateur</li>
+        <li>Guide PDF illustré inclus</li>
+      </ul>
+      <!-- REMPLACEZ l'adresse ci-dessous par votre lien de paiement Stripe (Payment Link) -->
+      <a class="btn gold" id="buy" href="/quizroom-acheter.php">Acheter Quizroom</a>
+      <p class="pay-note">Paiement sécurisé par Stripe : carte bancaire, Apple Pay ou Google Pay. Téléchargement immédiat, clé de licence envoyée par e-mail. Remboursé sous 14 jours si Quizroom ne vous convient pas (<a href="https://lymna.fr/remboursement/">conditions</a>, <a href="https://lymna.fr/store/retractation/">renoncer au contrat ici</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="kicker">Questions</div>
+    <h2 class="display">Questions fréquentes</h2>
+    <details><summary>Les joueurs doivent-ils installer une application ?</summary><p>Non. Ils scannent le QR code affiché sur la TV et le jeu s’ouvre dans le navigateur de leur téléphone, en 4G, 5G ou Wi-Fi. Inutile de leur donner le code du Wi-Fi.</p></details>
+    <details><summary>Faut-il une connexion internet ?</summary><p>Oui sur l’ordinateur pour que les joueurs rejoignent en 4G/5G et pour les extraits Deezer. Sans internet, Quizroom bascule tout seul en Wi-Fi local : les joueurs se connectent au Wi-Fi de l’ordinateur et la culture générale et vos MP3 fonctionnent normalement.</p></details>
+    <details><summary>Le buzzer est-il aussi rapide en 4G ?</summary><p>Oui en pratique : la 4G ajoute quelques centièmes de seconde, imperceptibles pendant une partie. Un joueur qui capte très mal peut être un peu désavantagé ; il peut alors passer sur le Wi-Fi.</p></details>
+    <details><summary>Ça marche sur Mac ?</summary><p>Oui, sur Windows, Mac et Linux. Sur Mac, la première fois, faites un clic droit sur « Lancer-Quizroom.command » puis « Ouvrir ».</p></details>
+    <details><summary>C’est quoi Node.js, et est-ce que c’est sûr ?</summary><p>Node.js est un logiciel gratuit et très répandu qui permet à Quizroom de faire le lien entre l’ordinateur et les téléphones. Il s’installe en quelques clics depuis le site officiel nodejs.org, une seule fois.</p></details>
+    <details><summary>Faut-il un compte Deezer ou Spotify ?</summary><p>Aucun compte n’est nécessaire : Quizroom utilise les extraits publics de 30 secondes de Deezer. Spotify n’est pas pris en charge, car il ne fournit plus d’extraits aux applications. Vos MP3 fonctionnent sans rien d’autre.</p></details>
+    <details><summary>Puis-je jouer sur ma Smart TV sans câble ?</summary><p>Oui, avec l’écran détaché : ouvrez le navigateur de la TV et tapez l’adresse affichée par le jeu. Votre ordinateur devient la régie. Si le navigateur de la TV est trop ancien, un câble HDMI, un Chromecast ou une clé Fire TV font l’affaire.</p></details>
+    <details><summary>Combien de joueurs peuvent jouer ?</summary><p>Jusqu’à 40 joueurs en même temps, chacun avec son téléphone. Vous pouvez aussi jouer par équipes avec un téléphone par équipe.</p></details>
+    <details><summary>Puis-je ajouter mes propres questions ?</summary><p>Oui. Les questions sont rangées dans de simples fichiers, un par catégorie : ajoutez les vôtres en suivant le modèle expliqué dans le guide.</p></details>
+    <details><summary>Comment fonctionne la clé de licence ?</summary><p>Après l’achat, vous recevez par e-mail une clé personnelle liée à votre adresse. Au premier lancement, Quizroom vous la demande une seule fois, puis s’en souvient. Elle reste valable à vie, aussi sur un nouvel ordinateur.</p></details>
+    <details><summary>Je n’ai pas reçu ma clé ou mon lien de téléchargement.</summary><p>Regardez dans vos courriers indésirables. Sinon, écrivez à <a href="mailto:contact@lymna.fr">contact@lymna.fr</a> avec l’adresse e-mail utilisée lors de l’achat : nous vous renvoyons tout.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="display">Votre prochaine soirée commence ici</h2>
+    <p>Allumez la TV, distribuez les buzzers, lancez le générique. Le reste, c’est du spectacle.</p>
+    <a class="btn gold" href="#prix">Acheter Quizroom — 9,90 €</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Quizroom · une application <a href="https://lymna.fr/">Lymna.fr</a> · <a href="mailto:contact@lymna.fr">contact@lymna.fr</a></div>
+    <nav aria-label="Informations légales">
+      <a href="https://lymna.fr/mentions-legales/">Mentions légales</a>
+      <a href="https://lymna.fr/cgv/">Conditions de vente</a>
+      <a href="https://lymna.fr/confidentialite/">Confidentialité</a>
+      <a href="https://lymna.fr/remboursement/">Remboursement</a>
+      <a href="https://lymna.fr/store/retractation/">Renoncer au contrat ici</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

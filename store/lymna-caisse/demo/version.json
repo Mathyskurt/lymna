@@ -1,0 +1,111 @@
+{
+ "app": "lymna-caisse",
+ "version": "1.6.1",
+ "date": "2026-12-04",
+ "history": [
+  {
+   "v": "1.6.1",
+   "date": "2026-12-04",
+   "items": [
+    {
+     "t": "Nouvelle adresse : lymna.fr",
+     "d": "Lymna devient Lymna.fr (contact@lymna.fr). Si votre caisse s’ouvre encore à l’ancienne adresse, le bandeau « Transférer mes données » emmène toutes vos données vers la nouvelle adresse en un geste."
+    }
+   ]
+  },
+  {
+   "v": "1.6.0",
+   "date": "2026-12-04",
+   "items": [
+    {
+     "t": "Plats épuisés",
+     "d": "La cuisine déclare un plat épuisé (bouton « Épuisé ? » sur la ligne du bon, ou « Plats épuisés »). La caisse le grise et ne peut plus le vendre jusqu’à ce qu’il soit remis en vente. Tout est remis en vente à la clôture Z."
+    },
+    {
+     "t": "Abonnement et résiliation",
+     "d": "Gestion › Conformité › « Abonnement et résiliation » : échéance annuelle, date limite de résiliation, et résiliation en trois étapes avec accusé de réception. En cas de retard de paiement, 15 jours d’avertissement avant tout blocage."
+    }
+   ]
+  },
+  {
+   "v": "1.5.0",
+   "date": "2026-12-04",
+   "items": [
+    {
+     "t": "Sauvegarde en ligne automatique",
+     "d": "Gestion › Réglages : après chaque clôture et au moins une fois par jour, une copie chiffrée de toute la caisse est envoyée sur le site. Tablette perdue ou cassée ? Sur la nouvelle, touchez « Récupérer une sauvegarde » et tapez votre code de récupération."
+    },
+    {
+     "t": "Abonnement",
+     "d": "Gestion › Conformité affiche l’état de votre abonnement. Une coupure internet ne bloque jamais le service, et les tables en cours peuvent toujours être terminées."
+    }
+   ]
+  },
+  {
+   "v": "1.4.0",
+   "date": "2026-12-03",
+   "items": [
+    {
+     "t": "Deux caisses, un seul écran cuisine",
+     "d": "Gestion › Réglages › Écran cuisine : une deuxième caisse du même établissement peut « Rejoindre » l’écran cuisine déjà relié en tapant son code. La cuisine reçoit les bons des deux caisses, et chaque caisse est prévenue quand ses bons sont terminés."
+    }
+   ]
+  },
+  {
+   "v": "1.3.1",
+   "date": "2026-12-03",
+   "items": [
+    {
+     "t": "Bouton « + Avoir »",
+     "d": "Gestion › Factures & devis : un nouveau bouton « + Avoir » vous laisse choisir la facture ou le ticket de caisse à annuler, avec une recherche par numéro, table, client, date ou montant."
+    }
+   ]
+  },
+  {
+   "v": "1.3.0",
+   "date": "2026-12-03",
+   "items": [
+    {
+     "t": "Enregistrement auprès de Lymna.fr",
+     "d": "Gestion › Conformité : un bouton envoie à Lymna.fr, chiffrées sur la tablette, les informations nécessaires à votre assistance. Personne d’autre que Lymna.fr ne peut les lire."
+    }
+   ]
+  },
+  {
+   "v": "1.2.0",
+   "date": "2026-12-03",
+   "items": [
+    {
+     "t": "Titres-restaurant",
+     "d": "Choisissez les émetteurs que vous acceptez (Edenred, Pluxee, Swile, Up…), ouvrez votre espace commerçant chez chacun depuis la caisse et suivez, par émetteur, les montants encaissés, la commission estimée et le net attendu (Rapports)."
+    },
+    {
+     "t": "Mises à jour annoncées",
+     "d": "La caisse vous prévient quand une nouvelle version est disponible et vous montre ce qu’elle apporte."
+    }
+   ]
+  },
+  {
+   "v": "1.1.0",
+   "date": "2026-12-03",
+   "items": [
+    {
+     "t": "Écran cuisine avec sonnette",
+     "d": "Une 2e tablette en cuisine reçoit les bons dès leur envoi, avec une sonnette forte."
+    },
+    {
+     "t": "Bons dans l’ordre du service",
+     "d": "Tapas et pré-entrées, entrées, plats, fromages, desserts ; les boissons ne partent plus en cuisine."
+    },
+    {
+     "t": "Gestes du cuisinier",
+     "d": "Toucher une ligne la passe en rouge (prête), la glisser l’efface ; « Bon terminé » n’apparaît que lorsque tout est prêt."
+    },
+    {
+     "t": "Partager un plat ou une bouteille",
+     "d": "÷ 2, ÷ 3… sur une ligne, au centime près, et bouton « Partager » pour l’addition."
+    }
+   ]
+  }
+ ]
+}

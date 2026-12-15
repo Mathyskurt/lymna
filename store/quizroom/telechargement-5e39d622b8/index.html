@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Merci ! Téléchargez Quizroom</title>
+<link rel="icon" href="../img/icone-192.png">
+<style>
+@font-face { font-family: "Anton"; src: url("../fonts/anton.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% -10%, #2448C9 0%, #0F1D6B 38%, #071038 70%, #050810 100%) fixed; color: #F2F5FF; font-family: "Archivo", system-ui, sans-serif; line-height: 1.6; }
+.wrap { width: min(760px, 100% - 40px); margin: 0 auto; padding: 60px 0 80px; text-align: center; }
+h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 6vw, 58px); line-height: 1.05; margin: 18px 0 12px; }
+h1 em { font-style: normal; color: #F5C542; }
+p { color: #C9D3F5; font-size: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 14px; padding: 18px 28px; font-weight: 800; font-size: 19px; text-decoration: none; margin: 8px; }
+.gold { background: linear-gradient(180deg, #FFD970, #F5C542); color: #2A1D00; box-shadow: 0 10px 34px rgba(245, 197, 66, .35); }
+.ghost { color: #F2F5FF; border: 1px solid rgba(140, 165, 255, .3); background: rgba(255, 255, 255, .05); }
+.box { text-align: left; background: rgba(10, 21, 71, .75); border: 1px solid rgba(140, 165, 255, .2); border-radius: 18px; padding: 24px 28px; margin-top: 36px; }
+.box h2 { font-size: 19px; margin: 0 0 10px; color: #F5C542; }
+.box ol { margin: 0; padding-left: 22px; color: #C9D3F5; }
+.box li { margin: 8px 0; }
+.box a { color: #F5C542; }
+code { background: rgba(255, 255, 255, .08); padding: 1px 6px; border-radius: 6px; font-size: 15px; }
+.small { font-size: 14px; color: #8E9BC9; margin-top: 30px; }
+.small a { color: #C9D3F5; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img src="../img/icone-192.png" width="84" height="84" alt="" style="margin:0 auto;border-radius:20px">
+  <h1>🎉 Merci pour votre achat !<br><em>Quizroom</em> est à vous.</h1>
+  <p>Téléchargez le jeu et son guide ci-dessous. <b>Votre clé de licence personnelle vous est envoyée par e-mail</b> à l’adresse utilisée pour le paiement : pensez à regarder vos courriers indésirables.</p>
+  <div>
+    <a class="btn gold" href="quizroom-v1.4.1.zip" download>⬇ Télécharger Quizroom (2 Mo)</a>
+    <a class="btn ghost" href="../guide-quizroom.pdf" download>📄 Guide PDF</a>
+  </div>
+
+  <div class="box">
+    <h2>Pour démarrer</h2>
+    <ol>
+      <li><b>Décompressez</b> le fichier <code>quizroom-v1.4.1.zip</code> (Windows : clic droit › Extraire tout).</li>
+      <li><b>Installez Node.js</b>, une seule fois, depuis <a href="https://nodejs.org/fr" rel="noopener">nodejs.org</a> (version LTS, 22 ou plus récente).</li>
+      <li><b>Lancez le jeu</b> : double-clic sur <code>Lancer-Quizroom.bat</code> (Windows) ou clic droit › Ouvrir sur <code>Lancer-Quizroom.command</code> (Mac).</li>
+      <li>Au premier lancement, <b>saisissez votre e-mail et votre clé de licence</b> (copiez-collez la clé en entier).</li>
+      <li>Les joueurs <b>scannent le QR code</b> affiché, en 4G, 5G ou Wi-Fi. Appuyez sur Espace : le show commence !</li>
+    </ol>
+  </div>
+
+  <p class="small">Votre reçu de paiement vous a été envoyé par e-mail par Stripe. Un souci ? Écrivez à <a href="mailto:contact@lymna.fr">contact@lymna.fr</a>.<br>Licence d’utilisation privée : votre clé est personnelle, merci de ne pas la partager.</p>
+</main>
+</body>
+</html>
