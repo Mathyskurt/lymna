@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lymna Fêtes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Lymna Fêtes — concours, loto, buvette et écran TV pour associations.
+   Style D « Bioluminescent », charte Lymna.fr : nuit #050810, dégradé cyan #00F2FE → #00C6FF,
+   bleu #4FACFE, texte #FFFFFF / #94A3B8, cartes effet verre, Space Grotesk (titres) + Inter (texte).
+   Correspondance des classes de boutons : .red = action principale (dégradé cyan),
+   .dark = bleu plein, .yel = cyan lumineux, .ghost = discret. */
+:root{--bg:#050810;--ink:#FFFFFF;--mut:#94A3B8;--cy:#00F2FE;--cy2:#00C6FF;--bl:#4FACFE;--glass:rgba(255,255,255,.04);--line:rgba(148,163,184,.18);--cl:rgba(0,242,254,.28);--ok:#34D399;--warn:#FBBF24;--bad:#F87171;--grad:linear-gradient(90deg,#00F2FE,#00C6FF);--field:#0A1220;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html{background:var(--bg)}
+body{min-height:100vh;background:radial-gradient(900px 600px at 95% -10%,#0B2A3D 0%,rgba(5,8,16,0) 60%),radial-gradient(700px 520px at -10% 110%,#081C2B 0%,rgba(5,8,16,0) 60%),#050810;background-attachment:fixed}
+h1,h2,h3,.brand,.disp{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Structure : menu latéral + contenu */
+.shell{display:flex;flex-direction:column;min-height:100vh}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:rgba(5,8,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,242,254,.14)}
+.top .logo{flex-direction:row;align-items:center;gap:8px;padding:0}
+.top .brand{font-size:21px}
+.evt{display:flex;flex-direction:column;line-height:1.25;margin-right:auto}
+.evt b{font-size:15px;font-weight:600}
+.evt span{font-size:12px;color:var(--mut)}
+.postebtn{min-height:44px;border-radius:12px;border:1px solid var(--cl);background:rgba(0,242,254,.06);color:#fff;padding:0 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.postebtn small{color:var(--mut);font-weight:500}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:rgba(7,12,22,.96);backdrop-filter:blur(10px);border-top:1px solid rgba(0,242,254,.14);padding-bottom:env(safe-area-inset-bottom)}
+.bnav button{flex:1;min-height:62px;border:0;border-top:3px solid transparent;background:none;color:var(--mut);font-weight:600;font-size:14px;padding:0 4px}
+.bnav button:hover:not(.on){color:#fff}
+.bnav button.on{color:var(--cy);border-top-color:var(--cy);font-weight:700}
+.shell.hasnav main{padding-bottom:96px}
+.postes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:6px}
+.pchoice{text-align:left;min-height:120px;border-radius:20px;border:1px solid var(--line);background:var(--glass);color:#fff;padding:18px;display:flex;flex-direction:column;gap:6px}
+.pchoice b{font-size:22px;font-family:"Space Grotesk",Inter,sans-serif}
+.pchoice span{color:var(--mut);font-size:15px}
+.pchoice:hover{border-color:var(--cy);background:rgba(0,242,254,.07)}
+.pchoice.on{border-color:var(--cy);box-shadow:0 0 18px rgba(0,242,254,.18)}
+.pin{font-family:"Space Grotesk",Inter,sans-serif;font-size:34px;letter-spacing:.4em;text-align:center}
+.oldside{width:236px;flex:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:22px 14px;border-right:1px solid rgba(0,242,254,.12);background:rgba(255,255,255,.02);overflow:auto;z-index:20}
+.logo{display:flex;flex-direction:column;gap:2px;padding:0 10px 18px}
+.brand{font-weight:700;font-size:24px;line-height:1.1;white-space:nowrap}
+.brand em{font-style:normal;color:var(--cy)}
+.logo small{font-size:13px;color:var(--mut)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{background:none;border:0;color:var(--mut);padding:0 14px;min-height:46px;border-radius:12px;text-align:left;font-size:15px;font-weight:500}
+.nav button:hover:not(.on){background:rgba(255,255,255,.05);color:#fff}
+.nav button.on{background:var(--grad);color:#050810;font-weight:700;box-shadow:0 0 24px rgba(0,242,254,.35)}
+.evcard{margin-top:auto;border:1px solid var(--cl);background:var(--glass);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.evcard b{font-size:14px;font-weight:600}
+.evcard span{font-size:12px;color:var(--mut)}
+.syncst{display:flex;align-items:center;gap:8px;font-size:12px;color:#7DF9FF;line-height:1.3}
+.syncst i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);flex:none}
+.syncst.off{color:var(--warn)}.syncst.off i{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.syncst.bad{color:var(--bad)}.syncst.bad i{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.syncst.loc{color:var(--mut)}.syncst.loc i{background:var(--mut);box-shadow:none}
+.mst{display:none}
+main{flex:1;padding:22px 28px 48px;max-width:1440px;width:100%;margin:0 auto;min-width:0}
+
+/* Base */
+h1{font-size:34px;line-height:1.1;font-weight:700;margin:0;text-wrap:balance}
+h2{font-size:20px;font-weight:700;margin:0}
+h3{margin:0}
+p{margin:0}
+.sub{font-size:14px;color:var(--mut);font-weight:500}
+.hint{font-size:14px;color:var(--mut)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head>div:first-child{display:flex;flex-direction:column;gap:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row.end{justify-content:flex-end}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:14px}
+.grow{flex:1}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid rgba(0,242,254,.45);background:rgba(0,242,254,.06);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.15}
+.btn:hover:not(:disabled){background:rgba(0,242,254,.13)}
+.btn.red{background:var(--grad);border-color:transparent;color:#050810;font-weight:700;box-shadow:0 0 22px rgba(0,242,254,.22)}
+.btn.red:hover:not(:disabled){filter:brightness(1.08);background:var(--grad)}
+.btn.dark{background:var(--bl);border-color:var(--bl);color:#050810;font-weight:700}
+.btn.dark:hover:not(:disabled){background:#6CBBFF}
+.btn.yel{background:rgba(0,242,254,.16);border-color:var(--cy);color:#fff;font-weight:700;box-shadow:0 0 16px rgba(0,242,254,.18)}
+.btn.ghost{border-color:transparent;background:none;color:var(--mut)}
+.btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.06);color:#fff}
+.btn.sm{min-height:40px;padding:0 12px;border-radius:10px;font-size:14px}
+.btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.btn:not(:disabled):active{transform:translateY(1px)}
+.lnk{border:0;background:none;color:var(--cy);font-weight:700;text-decoration:underline;padding:0}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.field input,.field select,.field textarea,.inp{height:48px;border-radius:12px;border:1px solid rgba(148,163,184,.35);padding:0 12px;font-size:16px;color:#fff;background:var(--field);font-weight:500;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus,.inp-sm:focus,.prow input:focus,.sc:focus{border-color:var(--cy);outline:none;box-shadow:0 0 0 3px rgba(0,242,254,.18)}
+.field textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+.field select:disabled{opacity:.6}
+::placeholder{color:#64748B}
+.bad{border-color:var(--bad)!important;background:rgba(248,113,113,.08)!important}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;min-height:40px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--cy)}
+.big{font-size:32px;font-weight:700;line-height:1;font-family:"Space Grotesk",Inter,sans-serif}
+.redt{color:var(--cy)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.note{background:rgba(0,242,254,.07);border:1px solid var(--cl);color:#CFFAFE;border-radius:12px;padding:10px 12px;font-size:14px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{font-size:13px;color:var(--mut);font-weight:600}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.top td{font-weight:700}
+.tbl tr.top td:first-child{color:var(--cy)}
+.tbl tfoot td{font-weight:700;border-bottom:0}
+.nowrap{white-space:nowrap}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.steps button{border:1px solid rgba(148,163,184,.25);border-radius:999px;padding:0 16px;font-weight:600;background:none;color:var(--mut);min-height:44px}
+.steps button.done:not(.on){color:#fff;border-color:rgba(255,255,255,.35)}
+.steps button.on{color:var(--cy);border-color:var(--cy);background:rgba(0,242,254,.08)}
+.steps button:disabled{opacity:.4;cursor:not-allowed}
+.empty{align-items:flex-start;padding:28px}
+.li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .ln{flex:1;font-weight:600}
+.li small,.ln small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.list{display:flex;flex-direction:column;max-height:440px;overflow:auto;background:rgba(5,8,16,.5);border:1px solid var(--line);border-radius:14px;padding:0 10px}
+.paid{border:0;border-radius:999px;padding:0 12px;font-weight:700;font-size:13px;min-height:36px}
+.paid.ok{background:rgba(52,211,153,.15);color:#6EE7B7}
+.paid.no{background:rgba(248,113,113,.15);color:#FCA5A5}
+.x{border:0;background:none;width:40px;height:40px;border-radius:10px;color:var(--mut);font-size:20px;flex:none;font-weight:600}
+.x:hover:not(:disabled){background:rgba(255,255,255,.08);color:#fff}
+.x:disabled{opacity:.3}
+.xsp{width:40px;flex:none}
+.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:#CBD5E1}
+.code{font-family:"Space Grotesk",Inter,sans-serif;font-size:40px;font-weight:700;letter-spacing:.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+details{font-size:14px;color:#CBD5E1}
+details summary{cursor:pointer;color:var(--cy);font-weight:600}
+details ol{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+pre.rules-code{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;overflow-x:auto;color:#CFFAFE}
+
+/* Accueil */
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-bottom:22px}
+.form{display:grid;gap:12px}
+.tiles4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{text-align:left;border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--glass);display:flex;flex-direction:column;gap:4px;min-height:132px;color:#fff}
+.kpi span{font-weight:600;color:var(--mut)}
+.kpi b{font-size:34px;font-weight:700;line-height:1.1;font-family:"Space Grotesk",Inter,sans-serif}
+.kpi small{font-size:14px;color:var(--mut)}
+button.kpi:hover{border-color:var(--cl)}
+.kpi.k1{background:var(--grad);border-color:transparent;color:#050810;box-shadow:0 0 28px rgba(0,242,254,.2)}
+.kpi.k1 span,.kpi.k1 small,.kpi.k2 span,.kpi.k2 small{color:#0B2233}
+.kpi.k2{background:var(--bl);border-color:transparent;color:#050810}
+.kpi.k3{border-color:var(--cl);background:rgba(0,242,254,.06)}
+.kpi.k3 b{color:var(--cy)}
+.guide ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;color:#CBD5E1}
+
+/* Concours */
+.cl{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+.clist{display:flex;flex-direction:column;gap:8px}
+.citem{text-align:left;border:1px solid var(--line);background:var(--glass);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-height:44px;color:#fff}
+.citem .cn{font-weight:600}
+.citem .cs{font-size:13px;color:var(--mut)}
+.citem.on{border-color:var(--cy);background:rgba(0,242,254,.07);box-shadow:0 0 18px rgba(0,242,254,.15)}
+.two{display:grid;grid-template-columns:420px minmax(0,1fr);gap:22px}
+.draw{background:linear-gradient(120deg,rgba(0,242,254,.14),rgba(79,172,254,.06));border:1px solid var(--cl);border-radius:20px;padding:18px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.draw .dt{flex:1;display:flex;flex-direction:column;min-width:200px;color:#CBD5E1}
+.draw .dt b{font-size:22px;font-weight:700;color:#fff;font-family:"Space Grotesk",Inter,sans-serif}
+.ball{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B8FCFF 0%,#00F2FE 40%,#0077B6 100%);color:#050810;display:inline-grid;place-items:center;font-weight:700;font-size:22px;flex:none;font-family:"Space Grotesk",Inter,sans-serif;box-shadow:0 0 16px rgba(0,242,254,.4)}
+.ball.n{background:radial-gradient(circle at 35% 30%,#CDE6FF 0%,#4FACFE 45%,#1E4E8C 100%);box-shadow:0 0 16px rgba(79,172,254,.35)}
+.ball.ok{background:radial-gradient(circle at 35% 30%,#D1FAE5 0%,#34D399 45%,#047857 100%);box-shadow:none}
+.ball.ko{background:none;color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.team{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:15px;background:var(--glass)}
+.team b{font-size:12px;font-weight:700;color:var(--cy)}
+.team small{color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:none;color:var(--mut);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600;font-size:14px}
+.tabs button.done{color:#fff;border-color:rgba(255,255,255,.3)}
+.tabs button.on{background:var(--grad);border-color:transparent;color:#050810;font-weight:700}
+.matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:12px 0}
+.match{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--glass)}
+.match.live{border-color:rgba(0,242,254,.55);background:rgba(0,242,254,.07);box-shadow:0 0 26px rgba(0,242,254,.1)}
+.match.done{background:rgba(255,255,255,.02)}
+.mh{font-size:12px;font-weight:600;color:var(--mut);display:flex;justify-content:space-between}
+.match.live .mh{color:#7DF9FF}
+.ml{display:flex;align-items:center;gap:10px;font-size:16px}
+.ml .tn{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.ml .tn small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.ml.win .tn{font-weight:700}
+.ml.win .scv{color:var(--cy)}
+.ml.lose{color:var(--mut)}
+.sc{width:76px;height:48px;border-radius:10px;border:1px solid rgba(0,242,254,.5);text-align:center;font-size:20px;font-weight:700;background:var(--bg);color:#fff;flex:none}
+.scv{width:76px;text-align:center;font-size:22px;font-weight:700;flex:none;font-family:"Space Grotesk",Inter,sans-serif}
+.acts{margin-top:6px;align-items:center}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-bottom:18px;max-width:760px}
+.pod{border-radius:18px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:17px}
+.pod .rk{font-size:40px;font-weight:700;line-height:1;font-family:"Space Grotesk",Inter,sans-serif}
+.pod.p1{background:var(--grad);color:#050810;min-height:180px;box-shadow:0 0 30px rgba(0,242,254,.3)}
+.pod.p2{background:var(--bl);color:#050810;min-height:145px}
+.pod.p3{background:var(--glass);border:1px solid var(--cl);min-height:120px}
+.bracket{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px}
+.bcol{display:flex;flex-direction:column;gap:10px;min-width:230px;justify-content:space-around}
+.bcol h3{font-size:15px;font-weight:700;color:var(--cy)}
+.bm{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--glass);font-size:14px}
+.bm>div{display:flex;justify-content:space-between;gap:8px;padding:7px 10px}
+.bm>div+div{border-top:1px solid var(--line)}
+.bm .bw{font-weight:700;background:rgba(0,242,254,.1)}
+.lo{color:var(--mut)}
+
+/* Loto */
+.loto{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px}
+.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.board button{aspect-ratio:1.2;border:1px solid rgba(148,163,184,.14);border-radius:10px;background:rgba(255,255,255,.03);font-weight:700;font-size:clamp(15px,1.8vw,24px);color:#64748B;padding:0;font-family:"Space Grotesk",Inter,sans-serif}
+.board button:hover{border-color:var(--cl);color:#fff}
+.board button.out{background:rgba(0,242,254,.16);border-color:rgba(0,242,254,.6);color:#fff;box-shadow:0 0 12px rgba(0,242,254,.2)}
+.board button.last{background:var(--grad);border-color:transparent;color:#050810;box-shadow:0 0 22px rgba(0,242,254,.6)}
+.center{align-items:center;text-align:center}
+.bigball{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B8FCFF 0%,#00F2FE 35%,#0077B6 100%);display:grid;place-items:center;font-size:88px;font-weight:700;color:#050810;font-family:"Space Grotesk",Inter,sans-serif;box-shadow:0 0 50px rgba(0,242,254,.5),0 0 120px rgba(0,198,255,.2)}
+.bigball.empty{background:none;color:#334155;box-shadow:inset 0 0 0 2px #1E293B}
+.prev{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.prev .ball{width:46px;height:46px;font-size:19px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;gap:6px;align-items:center}
+.prow .pn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.prow.on .pn{background:var(--grad);color:#050810}
+.prow input{height:42px;border-radius:10px;border:1px solid rgba(148,163,184,.25);padding:0 10px;font-size:15px;background:var(--field);color:#fff;flex:1;width:100%}
+.prow.on input{border-color:var(--cl)}
+.verdict{font-weight:700;font-size:18px;padding:10px 12px;border-radius:12px}
+.verdict.ok{background:rgba(52,211,153,.15);color:#6EE7B7}.verdict.ko{background:rgba(248,113,113,.15);color:#FCA5A5}
+
+/* Buvette */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--glass);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap;color:#CBD5E1}
+.chip.y{border-color:rgba(0,242,254,.5);background:rgba(0,242,254,.08);color:var(--cy);font-weight:700}
+.bv{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;align-items:start}
+.cat{font-size:13px;font-weight:600;margin:16px 0 8px;color:var(--mut)}
+.cat:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cats button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid rgba(148,163,184,.3);background:none;color:#fff;font-weight:600}
+.cats button.on{background:var(--grad);border-color:transparent;color:#050810;font-weight:700}
+.cats button i{font-style:normal;margin-left:6px;background:rgba(5,8,16,.25);border-radius:999px;padding:0 7px;font-size:13px}
+.tile .qn{position:absolute;top:10px;right:10px;min-width:30px;height:30px;border-radius:999px;background:var(--cy);color:#050810;font-weight:700;display:grid;place-items:center;font-size:15px}
+.tile.inp{border:2px solid var(--cy)}
+.tile{min-height:118px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:12px;position:relative;text-align:left;transition:transform .08s,background .15s}
+.tile:hover:not(:disabled){filter:brightness(1.15)}
+.tile:active:not(:disabled){transform:scale(.96)}
+.tile:disabled{opacity:.3;cursor:not-allowed}
+.tile .tn{font-size:17px;font-weight:600;line-height:1.2}
+.tile .tp{font-size:26px;font-weight:700;white-space:nowrap;font-family:"Space Grotesk",Inter,sans-serif}
+.tile .st{position:absolute;bottom:10px;right:10px;font-size:11px;font-weight:700;background:rgba(5,8,16,.8);color:#CBD5E1;border-radius:999px;padding:2px 7px}
+.tile .st.low{background:var(--warn);color:#050810}
+.c0{border-color:rgba(0,242,254,.35);background:rgba(0,242,254,.08)}.c0 .tp{color:var(--cy)}
+.c1{border-color:rgba(79,172,254,.4);background:rgba(79,172,254,.1)}.c1 .tp{color:#8FC7FF}
+.c2{border-color:rgba(184,252,255,.35);background:rgba(184,252,255,.07)}.c2 .tp{color:#B8FCFF}
+.c3{border-color:rgba(148,163,184,.3)}.c4{border:1px dashed rgba(0,242,254,.6);background:none}.c5{border-color:rgba(148,163,184,.3)}
+.ticket{background:var(--glass);border:1px solid rgba(0,242,254,.2);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:sticky;top:24px}
+.tl{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
+.tl .ln{flex:1;font-weight:500}
+.tl .q{min-width:24px;text-align:center;font-size:18px;color:var(--cy)}
+.qb{width:38px;height:38px;border-radius:10px;border:1px solid rgba(0,242,254,.4);background:rgba(0,242,254,.06);color:#fff;font-weight:700;font-size:18px;flex:none;padding:0}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.total span{color:var(--mut)}
+.total b{font-size:48px;font-weight:700;line-height:1;white-space:nowrap;font-family:"Space Grotesk",Inter,sans-serif;background:linear-gradient(90deg,#00F2FE,#4FACFE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.paybtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.paybtns .btn{min-height:62px;font-size:16px;padding:0 6px}
+.inp-sm{height:42px;border-radius:10px;border:1px solid rgba(148,163,184,.3);padding:0 10px;font-size:15px;background:var(--field);color:#fff;width:100%}
+.w90{width:90px}.w70{width:80px}
+.bigsum{font-size:40px;font-weight:700;color:var(--cy);font-family:"Space Grotesk",Inter,sans-serif}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.recu,.rendu{display:flex;justify-content:space-between;align-items:baseline;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600}
+.recu b,.rendu b{font-size:28px;font-weight:700;font-family:"Space Grotesk",Inter,sans-serif}
+.rendu{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.4);color:#6EE7B7}
+.rendu.neg{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.4);color:#FCA5A5}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kp button{height:58px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:24px;font-weight:700;color:#fff;font-family:"Space Grotesk",Inter,sans-serif}
+.kp button:active{background:rgba(0,242,254,.15)}
+
+/* Bilan */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpis .kpi{min-height:110px;cursor:default}
+.kpis .kpi b{font-size:28px;white-space:nowrap}
+.bil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+
+/* Écran TV (page de réglage) */
+.tvl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.tvprev{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--cl);box-shadow:0 0 40px rgba(0,242,254,.1)}
+.tvprev .tv-stage{transform-origin:0 0}
+.modes{display:grid;gap:8px}
+.mode{text-align:left;border:1px solid var(--line);background:var(--glass);color:#fff;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;min-height:44px}
+.mode small{color:var(--mut);font-size:13px}
+.mode.on{border-color:var(--cy);background:rgba(0,242,254,.08);box-shadow:0 0 16px rgba(0,242,254,.15)}
+.steps-ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:#CBD5E1}
+
+/* Fenêtres */
+.modal{position:fixed;inset:0;background:rgba(2,4,10,.72);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:100;padding:16px}
+.mbox{background:#0B1220;border:1px solid var(--cl);border-radius:22px;padding:22px;width:min(580px,100%);max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(0,242,254,.08)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#0B1220;border:1px solid var(--cy);color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;z-index:200;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(0,242,254,.25)}
+
+@media (max-width:1150px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.loto,.bv{grid-template-columns:minmax(0,1fr) 330px}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.top{padding:8px 12px;gap:8px}.evt{display:none}.bnav button{font-size:12px;min-height:58px}.toast{bottom:auto;top:64px}.bnav button{font-size:11px;padding:0 2px}.top .syncst span{display:none}.tiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.ticket{position:fixed!important;top:auto!important;left:0;right:0;bottom:0;border-radius:18px 18px 0 0;z-index:25;max-height:60vh;overflow:auto;background:#0A1220;gap:6px;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}.shell.hasnav .ticket{bottom:58px}.ticket .tl{font-size:15px}.ticket .total b{font-size:34px}.paybtns .btn{min-height:52px}.ticket .tkl{max-height:22vh;overflow:auto}.bv{padding-bottom:230px}.oldside{width:auto;height:auto;position:sticky;top:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;background:rgba(5,8,16,.94);backdrop-filter:blur(10px);border-right:0;border-bottom:1px solid rgba(0,242,254,.15)}.logo{padding:0 8px 0 4px}.logo small,.logo svg{display:none}.brand{font-size:20px}.nav{flex-direction:row;flex-wrap:wrap}.nav button{min-height:40px;padding:0 12px}.evcard{display:none}.mst{display:flex;width:100%}.home,.cl,.loto,.bv,.tvl,.bil{grid-template-columns:minmax(0,1fr)}.ticket{position:static}main{padding:16px}}
+@media (max-width:600px){.chips{display:none}.cats,.steps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.cats button,.steps button{flex:none}.head{margin-bottom:10px}.ticket h2{font-size:17px}.ticket .btn.ghost.sm{min-height:34px}h1{font-size:28px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles4,.g2{grid-template-columns:minmax(0,1fr)}.board{gap:4px}}
+
+/* Impression (bilan, classement) : noir sur blanc */
+@media print{html,body{background:#fff!important;color:#000!important}.side,.top,.bnav,.noprint,.steps,.btn,.tabs{display:none!important}.shell{display:block}main{padding:0;max-width:none}.card,.kpi{background:#fff!important;border:1px solid #bbb!important;color:#000!important;box-shadow:none!important;break-inside:avoid}.kpi span,.kpi small,.sub,.hint,.lo{color:#333!important}.kpi b,.total b,.code{color:#000!important;background:none!important;-webkit-text-fill-color:#000}.tbl th,.tbl td{border-color:#ccc}body{font-size:11pt}.bil{grid-template-columns:1fr 1fr}.pod{color:#000!important;background:#eee!important;border:1px solid #999}}
+
+/* ===== Écran TV (1280 × 720, mis à l'échelle) ===== */
+body.tvmode{background:#000;overflow:hidden}
+#tvroot{position:fixed;inset:0;background:#000;overflow:hidden;cursor:none}
+body.mv #tvroot{cursor:default}
+.tv-stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:radial-gradient(760px 540px at 85% 40%,#0C3348 0%,rgba(5,8,16,0) 70%),radial-gradient(600px 400px at 0% 100%,#081C2B 0%,rgba(5,8,16,0) 70%),#050810;color:#fff;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+.tv-stage h1,.tv-t,.tv-big b,.tv-ball,.tv-sbig,.tv-pod .rk,.tv-clock,.tv-board span,.tv-m .ss,.tv-bdl{font-family:"Space Grotesk",Inter,sans-serif}
+.tv-main{flex:1;min-height:0;display:flex;flex-direction:column}
+.tv-band:empty,.tv-flash:empty{display:none}
+.tv-flash{position:absolute;inset:0;z-index:5}
+.tv-hint{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--grad);color:#050810;padding:12px 22px;border-radius:999px;font-weight:700;transition:opacity .6s}
+.tv-hint.off{opacity:0}
+.tv-exit{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--cy);background:rgba(5,8,16,.9);color:#fff;font-size:26px;font-weight:700;opacity:0;transition:opacity .3s;z-index:10}
+body.mv .tv-exit{opacity:1}
+.tv-hd{height:80px;flex:none;display:flex;align-items:center;gap:18px;padding:0 40px;border-bottom:1px solid rgba(0,242,254,.15)}
+.tv-wave{flex:none}
+.tv-t{font-size:34px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:600px}
+.tv-s{font-size:21px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.tv-r{margin-left:auto;border:1px solid rgba(0,242,254,.5);background:rgba(0,242,254,.08);color:#7DF9FF;border-radius:999px;padding:8px 18px;font-size:20px;font-weight:600;white-space:nowrap;max-width:520px;overflow:hidden;text-overflow:ellipsis}
+.tv-body{flex:1;min-height:0;display:flex;gap:26px;padding:20px 40px}
+.tv-ms{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:76px;gap:8px;align-content:start}
+.tv-m{background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.15);border-radius:14px;padding:6px 16px;display:flex;align-items:center;gap:12px}
+.tv-m.live{background:rgba(0,242,254,.12);border-color:rgba(0,242,254,.6);box-shadow:0 0 18px rgba(0,242,254,.18)}
+.tv-m .tt{width:44px;font-size:15px;font-weight:700;color:var(--mut);flex:none}
+.tv-m.live .tt{color:#7DF9FF}
+.tv-m .nn{flex:1;display:flex;flex-direction:column;font-size:21px;font-weight:600;min-width:0;line-height:1.25}
+.tv-m .nn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-m .ss{display:flex;flex-direction:column;align-items:flex-end;font-size:25px;font-weight:700;line-height:1.15;min-width:44px}
+.tv-m:not(.live) .ss span:not(.lo){color:var(--cy)}
+.tv-m .lo{color:#64748B;font-weight:500}
+.tv-m.bye{opacity:.7}
+.tv-side{width:380px;flex:none;background:rgba(255,255,255,.05);border:1px solid rgba(0,242,254,.25);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:2px;align-self:flex-start;max-height:100%}
+.tv-side h3{margin:0 0 6px;font-size:26px;font-weight:700;font-family:"Space Grotesk",Inter,sans-serif}
+.tv-cr{display:flex;gap:12px;font-size:20px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,.15);align-items:baseline}
+.tv-cr:last-child{border-bottom:0}
+.tv-cr b{width:24px;font-weight:700;color:var(--cy)}
+.tv-cr span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.tv-cr em{font-style:normal;font-weight:600;white-space:nowrap;color:#CBD5E1}
+.tv-sbig{font-size:96px;font-weight:700;line-height:1;color:var(--cy)}
+.tv-sbig small{font-size:44px;color:var(--mut)}
+.tv-sl{font-size:20px;color:#CBD5E1}
+.tv-insc{align-items:center}
+.tv-big{width:470px;flex:none;display:flex;flex-direction:column;gap:10px}
+.tv-big b{font-size:170px;font-weight:700;line-height:.9;background:linear-gradient(90deg,#00F2FE,#4FACFE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tv-big span{font-size:36px;font-weight:700}
+.tv-big em{font-style:normal;font-size:22px;color:var(--mut)}
+.tv-names,.tv-teams{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center}
+.tv-teams{grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
+.tv-names span{background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.15);border-radius:12px;padding:12px 16px;font-size:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-team{background:rgba(255,255,255,.04);border:1px solid rgba(0,242,254,.22);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.tv-team b{color:var(--cy);font-size:16px}
+.tv-team span{font-size:19px;font-weight:600;line-height:1.25}
+.tv-pod{align-items:flex-end;justify-content:center;gap:24px;padding-bottom:40px}
+.tv-pod .pd{width:340px;border-radius:24px 24px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:24px 18px;text-align:center}
+.tv-pod .pd b{font-size:28px;font-weight:700;line-height:1.2}
+.tv-pod .rk{font-size:80px;font-weight:700;line-height:1}
+.tv-pod .p1{background:linear-gradient(180deg,#00F2FE,#00C6FF);color:#050810;height:440px;box-shadow:0 0 60px rgba(0,242,254,.35)}
+.tv-pod .p2{background:var(--bl);color:#050810;height:350px}
+.tv-pod .p3{background:rgba(255,255,255,.05);border:1px solid rgba(0,242,254,.4);border-bottom:0;height:290px}
+.tv-board{width:730px;flex:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-content:center}
+.tv-board span{height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.12);color:#4B5A70}
+.tv-board .o{background:rgba(0,242,254,.16);border-color:rgba(0,242,254,.6);color:#fff;box-shadow:0 0 12px rgba(0,242,254,.25)}
+.tv-board .l{background:linear-gradient(135deg,#00F2FE,#00C6FF);border-color:transparent;color:#050810;box-shadow:0 0 22px rgba(0,242,254,.7)}
+.tv-lr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.tv-ll{font-size:21px;font-weight:600;color:#7DF9FF}
+.tv-ll2{font-size:17px;color:var(--mut)}
+.tv-ball{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B8FCFF 0%,#00F2FE 35%,#0077B6 100%);color:#050810;display:flex;align-items:center;justify-content:center;font-size:130px;font-weight:700;box-shadow:0 0 60px rgba(0,242,254,.55),0 0 140px rgba(0,198,255,.25);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.tv-ball.empty{background:rgba(255,255,255,.03);color:#334155;box-shadow:inset 0 0 0 2px #1E293B;animation:none}
+.tv-prev{display:flex;gap:10px}
+.tv-prev span{width:56px;height:56px;border-radius:50%;border:2px solid rgba(0,242,254,.6);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#7DF9FF;font-family:"Space Grotesk",Inter,sans-serif}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.tv-acc{flex:1;display:flex;gap:40px;padding:56px 64px;position:relative;overflow:hidden}
+.tv-acc::before,.tv-acc::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.tv-acc::before{width:520px;height:520px;right:-160px;bottom:-220px;background:radial-gradient(circle,rgba(0,242,254,.35) 0%,rgba(0,242,254,0) 70%)}
+.tv-acc::after{width:380px;height:380px;left:-120px;top:-180px;background:radial-gradient(circle,rgba(79,172,254,.25) 0%,rgba(79,172,254,0) 70%)}
+.tv-acl{flex:1.3;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.tv-acl h1{font-size:80px;line-height:1;font-weight:700;margin:0}
+.tv-as{font-size:26px;color:#7DF9FF;font-weight:600}
+.tv-ad{font-size:26px;color:var(--mut)}
+.tv-clock{margin-top:auto;font-size:96px;font-weight:700;line-height:1;background:linear-gradient(90deg,#00F2FE,#4FACFE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tv-acr{flex:1;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.tv-acr h3{font-size:26px;font-weight:700;color:#7DF9FF;margin:0 0 4px;font-family:"Space Grotesk",Inter,sans-serif}
+.tv-pi{background:rgba(255,255,255,.05);border:1px solid rgba(0,242,254,.2);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column}
+.tv-pi b{font-size:24px;font-weight:600}
+.tv-pi span{font-size:18px;color:var(--mut)}
+.tv-msg{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 70px;text-align:center;background:radial-gradient(600px 360px at 50% 50%,rgba(0,242,254,.18) 0%,rgba(0,242,254,0) 70%)}
+.tv-msg span{font-weight:700;line-height:1.1;font-family:"Space Grotesk",Inter,sans-serif;text-shadow:0 0 30px rgba(0,242,254,.45)}
+.tv-bd{height:56px;flex:none;background:linear-gradient(90deg,rgba(0,242,254,.16),rgba(79,172,254,.06));border-top:1px solid rgba(0,242,254,.35);display:flex;align-items:center;gap:20px;padding-left:40px;font-size:22px;font-weight:500;overflow:hidden}
+.tv-bdl{background:var(--grad);color:#050810;padding:4px 12px;border-radius:8px;font-weight:700;flex:none}
+.tv-mq{flex:1;overflow:hidden;white-space:nowrap}
+.tv-mqi{display:inline-flex;animation:mq linear infinite}
+.tv-mqi .cp{display:inline-flex;gap:28px;padding-right:28px;align-items:center}
+.tv-mqi i{font-style:normal;color:var(--cy);font-size:14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tv-fl{position:absolute;inset:0;background:rgba(5,8,16,.86);display:flex;align-items:center;justify-content:center}
+.tv-fl span{background:var(--grad);color:#050810;font-size:80px;font-weight:700;padding:34px 60px;border-radius:30px;text-align:center;max-width:1120px;line-height:1.1;font-family:"Space Grotesk",Inter,sans-serif;box-shadow:0 0 80px rgba(0,242,254,.5);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px;font:16px Arial,sans-serif;color:#94A3B8">Chargement de Lymna Fêtes…</p></div>
+<div id="tvroot" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<script>
+{
+'use strict';
+/* ---------- Outils ---------- */
+const KEY = 'lymnaFetes.v1';
+const VERSION = '2.1';
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtEur = c => ((c || 0) / 100).toLocaleString('fr-FR', {style: 'currency', currency: 'EUR'});
+const inEur = c => (c == null || isNaN(c)) ? '' : (c / 100).toFixed(2).replace('.', ',');
+function parseEur(s) {
+  s = String(s == null ? '' : s).replace(/[\s  €]/g, '').replace(',', '.');
+  if (!/^-?\d*\.?\d{0,2}$/.test(s) || s === '' || s === '-' || s === '.' || s === '-.') return NaN;
+  return Math.round(parseFloat(s) * 100);
+}
+const pad = n => String(n).padStart(2, '0');
+function todayISO() { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function fmtDate(iso) {
+  if (!iso) return '';
+  const p = String(iso).split('-').map(Number);
+  if (p.length < 3 || !p[0] || !p[1] || !p[2]) return String(iso);
+  return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+}
+const hhmm = (t = Date.now()) => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const pl = (n, s, p) => n + ' ' + (n > 1 ? (p || s + 's') : s);
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const slug = s => String(s || 'fete').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'fete';
+
+/* ---------- Réglages des jeux ---------- */
+const CATS = ['Boissons', 'À manger', 'Douceurs', 'Loto', 'Gobelets', 'Autre'];
+const TYPES = {
+  petanque: {lib: 'Pétanque', defNom: 'Concours de pétanque', lieu: 'Terrain', mode: 'equipes', taille: 2, format: 'manches', manches: 4, mise: 500, classement: 'victoires'},
+  belote:   {lib: 'Belote', defNom: 'Concours de belote', lieu: 'Table', mode: 'melee', taille: 2, format: 'manches', manches: 4, mise: 500, classement: 'points'},
+  foot:     {lib: 'Football', defNom: 'Tournoi de foot', lieu: 'Terrain', mode: 'equipes', taille: 7, format: 'poule', manches: 4, mise: 0, classement: 'championnat'},
+  autre:    {lib: 'Autre jeu', defNom: 'Concours', lieu: 'Terrain', mode: 'equipes', taille: 2, format: 'elim', manches: 3, mise: 0, classement: 'victoires'}
+};
+const FORMATS = {manches: 'Parties successives (à la mêlée)', elim: 'Élimination directe', poule: 'Tous contre tous (poule)'};
+const CLASS = {victoires: 'Victoires, puis différence de points', points: 'Total des points marqués', championnat: '3 points la victoire, 1 le nul, puis différence'};
+const FORMAT_DESC = {
+  manches: c => `${pl(c.manches, 'partie')}. À partir de la 2e, les équipes de même niveau se rencontrent, sans rejouer contre la même équipe quand c'est possible.`,
+  elim: () => "Élimination directe : l'équipe qui perd est éliminée. Le tour suivant se crée tout seul jusqu'à la finale.",
+  poule: () => 'Tous contre tous : chaque équipe rencontre toutes les autres une fois.'
+};
+
+function defaultProducts() {
+  const P = (nom, prix, cat, extra) => Object.assign({id: uid(), nom, prix, cat, actif: true, stock: null, consigne: false}, extra || {});
+  return [
+    P('Bière pression', 250, 'Boissons'), P('Verre de rosé', 200, 'Boissons'), P('Verre de rouge', 200, 'Boissons'),
+    P('Soda', 200, 'Boissons'), P('Eau', 100, 'Boissons'), P('Café', 100, 'Boissons'),
+    P('Sandwich', 400, 'À manger'), P('Barquette de frites', 300, 'À manger'), P('Hot-dog', 300, 'À manger'),
+    P('Crêpe', 200, 'Douceurs'), P('Part de gâteau', 150, 'Douceurs'),
+    P('1 carton de loto', 300, 'Loto'), P('6 cartons de loto', 1500, 'Loto'),
+    P('Gobelet consigné', 100, 'Gobelets', {consigne: true}), P('Retour gobelet', -100, 'Gobelets', {consigne: true})
+  ];
+}
+function defaultParties() { return [{id: uid(), nom: 'Quine', lot: ''}, {id: uid(), nom: 'Double quine', lot: ''}, {id: uid(), nom: 'Carton plein', lot: ''}]; }
+function defaultState() {
+  return {
+    v: 1,
+    event: {nom: 'Fête du village', asso: '', date: todayISO(), lieu: ''},
+    concours: [],
+    loto: {parties: defaultParties(), idx: 0, tires: [], hist: []},
+    buvette: {produits: defaultProducts(), ventes: [], fond: 0, caisse: 'Caisse 1', comptage: null},
+    depenses: [],
+    tv: {mode: 'auto', concoursId: null, message: 'Bienvenue à la fête !', bandeau: 'Buvette ouverte toute la soirée\nMerci à tous les bénévoles', bandeauOn: true, rotation: 20, flash: null},
+    licence: null,
+    pin: null,
+    maj: 0
+  };
+}
+function normalize(s) {
+  const d = defaultState();
+  if (!s || typeof s !== 'object') return d;
+  const o = {
+    v: 1,
+    event: Object.assign(d.event, s.event || {}),
+    concours: Array.isArray(s.concours) ? s.concours : [],
+    loto: Object.assign(d.loto, s.loto || {}),
+    buvette: Object.assign(d.buvette, s.buvette || {}),
+    depenses: Array.isArray(s.depenses) ? s.depenses : [],
+    tv: Object.assign(d.tv, s.tv || {}),
+    licence: typeof s.licence === 'string' ? s.licence : null,
+    pin: typeof s.pin === 'string' ? s.pin : null,
+    maj: s.maj || 0
+  };
+  if (!Array.isArray(o.loto.parties) || !o.loto.parties.length) o.loto.parties = defaultParties();
+  if (!Array.isArray(o.loto.tires)) o.loto.tires = [];
+  if (!Array.isArray(o.loto.hist)) o.loto.hist = [];
+  if (!(o.loto.idx >= 0 && o.loto.idx < o.loto.parties.length)) o.loto.idx = Math.min(Math.max(0, o.loto.idx | 0), o.loto.parties.length - 1);
+  if (!Array.isArray(o.buvette.produits)) o.buvette.produits = defaultProducts();
+  if (!Array.isArray(o.buvette.ventes)) o.buvette.ventes = [];
+  o.concours.forEach(c => { c.inscrits = c.inscrits || []; c.equipes = c.equipes || []; c.tours = c.tours || []; if (!TYPES[c.type]) c.type = 'autre'; });
+  return o;
+}
+
+/* ---------- Données et sauvegarde ---------- */
+let storeOk = true;
+function load() {
+  let t = null;
+  try { t = localStorage.getItem(KEY); } catch (e) { storeOk = false; return normalize(null); }
+  try { return normalize(t ? JSON.parse(t) : null); }
+  catch (e) { try { localStorage.setItem(KEY + '.illisible.' + Date.now(), t); } catch (e2) { /* rien */ } return normalize(null); } // données illisibles mises de côté, jamais écrasées
+}
+let S = load();
+const UI = {view: 'accueil', cid: null, ctab: 'insc', tour: -1, btab: 'vente', panier: [], insPaye: true, modal: null};
+let isTV = false;
+let bc = null;
+try { bc = new BroadcastChannel('lymna-fetes'); } catch (e) { bc = null; }
+
+let pend = []; // modifications pas encore enregistrées (rejouées si une autre fenêtre enregistre en même temps)
+function save() {
+  if (isTV) return;
+  pend = []; saveT = 0;
+  S.maj = Math.max(Date.now(), (S.maj || 0) + 1);
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storeOk = true; } catch (e) { storeOk = false; }
+  if (bc) { try { bc.postMessage({t: 'state', s: S}); } catch (e) { /* rien */ } }
+  if (SYN.leader) { push(); if (SYN.redo) { SYN.redo = false; onRemote(); } } else paintStatus();
+}
+let saveT = 0;
+function saveSoon() { clearTimeout(saveT); saveT = setTimeout(save, 250); }
+function commit() { clearTimeout(saveT); save(); render(); }
+
+let toastT = 0;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3000); }
+
+// Chemin du type « buvette.produits.#<id>.prix » : l'élément est retrouvé par son identifiant,
+// pour ne jamais modifier la mauvaise ligne si la liste a changé sur un autre appareil entre-temps.
+function stepPath(o, k) { if (k[0] === '#') return Array.isArray(o) ? o.find(x => x && x.id === k.slice(1)) : undefined; return o[/^\d+$/.test(k) ? +k : k]; }
+function setPath(obj, path, v) {
+  const k = path.split('.'); let o = obj;
+  for (let i = 0; i < k.length - 1; i++) { o = stepPath(o, k[i]); if (o == null) return; }
+  const last = k[k.length - 1]; o[/^\d+$/.test(last) ? +last : last] = v;
+}
+function bind(el) {
+  let path = el.dataset.bind, root = S;
+  if (path.startsWith('ui:')) { root = UI; path = path.slice(3); }
+  let v = el.type === 'checkbox' ? el.checked : el.value;
+  const t = el.dataset.type;
+  if (t === 'eur') {
+    if (String(v).trim() === '') v = el.dataset.empty === 'null' ? null : 0;
+    else { const c = parseEur(v); if (isNaN(c)) { el.classList.add('bad'); return; } v = c; }
+  } else if (t === 'int') {
+    v = parseInt(v, 10); if (isNaN(v)) { el.classList.add('bad'); return; }
+  } else if (t === 'intnull') {
+    if (String(v).trim() === '') v = null;
+    else { v = parseInt(v, 10); if (isNaN(v) || v < 0) { el.classList.add('bad'); return; } }
+  }
+  el.classList.remove('bad');
+  setPath(root, path, v);
+  if (root === S) { pend.push({path, v}); saveSoon(); }
+  refreshLive();
+}
+
+/* ---------- Concours : logique ---------- */
+const cur = () => S.concours.find(c => c.id === UI.cid);
+const team = (c, id) => c.equipes.find(e => e.id === id) || {id, nom: '?', membres: ''};
+const plain = (c, t) => c.mode === 'melee' ? (t.membres || t.nom) : t.nom;
+function tName(c, t) {
+  if (c.mode === 'melee') return `${esc(t.membres || t.nom)}<small>${esc(t.nom)}</small>`;
+  return esc(t.nom) + (t.membres ? `<small>${esc(t.membres)}</small>` : '');
+}
+let lastCree = 0;
+const nextCree = () => { lastCree = Math.max(Date.now(), lastCree + 1); return lastCree; };
+const mkMatch = (a, b, terrain) => ({id: uid(), a, b, sa: null, sb: null, fini: false, terrain, bye: false});
+const mkBye = a => ({id: uid(), a, b: null, sa: null, sb: null, fini: true, terrain: 0, bye: true});
+function winnerOf(m) { if (m.bye) return m.a; if (!m.fini) return null; return m.sa > m.sb ? m.a : m.sb > m.sa ? m.b : null; }
+const tourDone = t => t.matchs.every(m => m.fini);
+function roundName(k) { return ({1: 'Finale', 2: 'Demi-finales', 4: 'Quarts de finale', 8: 'Huitièmes de finale', 16: 'Seizièmes de finale'})[k] || ('Tour à ' + (2 * k) + ' équipes'); }
+function tourLabel(c, i) {
+  if (c.format === 'elim') return roundName(c.tours[i] ? c.tours[i].matchs.length : 0);
+  return (c.type === 'foot' ? 'Journée ' : 'Partie ') + (i + 1);
+}
+function statutLib(c) {
+  if (c.statut === 'inscriptions') return pl(c.inscrits.length, 'inscrit');
+  if (c.statut === 'tirage') return 'Tirage fait';
+  if (c.statut === 'fini') return 'Terminé';
+  return tourLabel(c, c.tours.length - 1) + ' en cours';
+}
+function findM(c, id) {
+  for (let i = 0; i < c.tours.length; i++) { const m = c.tours[i].matchs.find(x => x.id === id); if (m) return {m, ti: i}; }
+  return null;
+}
+function tirerEquipes(c) {
+  let teams;
+  if (c.mode === 'melee') {
+    const p = shuffle(c.inscrits.slice());
+    const n = Math.ceil(p.length / Math.max(1, c.taille));
+    teams = Array.from({length: n}, (_, i) => ({id: uid(), nom: 'Équipe ' + (i + 1), membres: []}));
+    p.forEach((j, i) => teams[i % n].membres.push(j.nom));
+    teams.forEach(t => { t.membres = t.membres.join(' / '); });
+  } else {
+    teams = shuffle(c.inscrits.map(i => ({id: i.id, nom: i.nom, membres: i.membres || ''})));
+  }
+  c.equipes = teams;
+}
+function firstRound(c) {
+  const ids = c.equipes.map(e => e.id);
+  const ms = [];
+  if (c.format === 'elim') {
+    let P = 1; while (P < ids.length) P *= 2;
+    const byes = P - ids.length, half = P / 2, slots = new Set();
+    // Répartition classique : les exempts sont placés aussi loin que possible les uns des autres
+    // (ordre « miroir » des places), pour qu'ils ne se rencontrent pas dès le tour suivant.
+    const bits = Math.round(Math.log2(half)), spread = [];
+    for (let s0 = 0; s0 < half; s0++) { let r = 0; for (let b = 0; b < bits; b++) if (s0 & (1 << b)) r |= 1 << (bits - 1 - b); spread.push(r); }
+    for (let k = 0; k < byes; k++) slots.add(spread[k]);
+    let i = 0, ter = 1;
+    for (let s = 0; s < half; s++) {
+      if (slots.has(s)) ms.push(mkBye(ids[i++]));
+      else { ms.push(mkMatch(ids[i], ids[i + 1], ter++)); i += 2; }
+    }
+    return {n: 1, matchs: ms};
+  }
+  let ter = 1;
+  for (let i = 0; i + 1 < ids.length; i += 2) ms.push(mkMatch(ids[i], ids[i + 1], ter++));
+  if (ids.length % 2) ms.push(mkBye(ids[ids.length - 1]));
+  return {n: 1, matchs: ms};
+}
+function roundRobin(c) {
+  let ids = c.equipes.map(e => e.id);
+  if (ids.length % 2) ids.push(null);
+  const n = ids.length, tours = [];
+  for (let r = 0; r < n - 1; r++) {
+    const ms = []; let ter = 1;
+    for (let i = 0; i < n / 2; i++) {
+      const a = ids[i], b = ids[n - 1 - i];
+      if (a === null || b === null) ms.push(mkBye(a === null ? b : a));
+      else ms.push(mkMatch(a, b, ter++));
+    }
+    ms.sort((x, y) => (x.bye ? 1 : 0) - (y.bye ? 1 : 0));
+    tours.push({n: r + 1, matchs: ms});
+    ids = [ids[0], ids[n - 1]].concat(ids.slice(1, n - 1));
+  }
+  return tours;
+}
+function standings(c, rand) {
+  const R = {};
+  c.equipes.forEach(e => { R[e.id] = {id: e.id, t: e, J: 0, V: 0, N: 0, D: 0, pour: 0, contre: 0, ex: 0}; });
+  c.tours.forEach(t => t.matchs.forEach(m => {
+    if (m.bye) { if (c.format === 'manches' && R[m.a]) { R[m.a].V++; R[m.a].ex++; } return; }
+    if (!m.fini) return;
+    const a = R[m.a], b = R[m.b]; if (!a || !b) return;
+    a.J++; b.J++; a.pour += m.sa; a.contre += m.sb; b.pour += m.sb; b.contre += m.sa;
+    if (m.sa > m.sb) { a.V++; b.D++; } else if (m.sb > m.sa) { b.V++; a.D++; } else { a.N++; b.N++; }
+  }));
+  const arr = Object.values(R);
+  arr.forEach(r => { r.diff = r.pour - r.contre; r.pts = 3 * r.V + r.N; });
+  if (rand) shuffle(arr);
+  const k = c.classement;
+  arr.sort((x, y) => k === 'points' ? (y.pour - x.pour || y.V - x.V || y.diff - x.diff)
+    : k === 'championnat' ? (y.pts - x.pts || y.diff - x.diff || y.pour - x.pour)
+    : (y.V - x.V || y.diff - x.diff || y.pour - x.pour));
+  return arr;
+}
+function swissRound(c) {
+  const order0 = standings(c, true).map(r => r.id);
+  const byeHad = new Set();
+  c.tours.forEach(t => t.matchs.forEach(m => { if (m.bye) byeHad.add(m.a); }));
+  let order = order0.slice(), bye = null;
+  if (order.length % 2) {
+    for (let i = order.length - 1; i >= 0; i--) if (!byeHad.has(order[i])) { bye = order[i]; break; }
+    if (bye === null) bye = order[order.length - 1];
+    order = order.filter(x => x !== bye);
+  }
+  const played = new Set();
+  c.tours.forEach(t => t.matchs.forEach(m => { if (!m.bye) { played.add(m.a + '|' + m.b); played.add(m.b + '|' + m.a); } }));
+  let steps = 0;
+  function pair(rest) {
+    if (!rest.length) return [];
+    if (++steps > 20000) return null;
+    const a = rest[0];
+    for (let j = 1; j < rest.length; j++) {
+      const b = rest[j];
+      if (played.has(a + '|' + b)) continue;
+      const sub = pair(rest.filter((x, k) => k !== 0 && k !== j));
+      if (sub) return [[a, b]].concat(sub);
+    }
+    return null;
+  }
+  let pairs = pair(order);
+  if (!pairs) { pairs = []; for (let i = 0; i + 1 < order.length; i += 2) pairs.push([order[i], order[i + 1]]); }
+  const ms = pairs.map((p, i) => mkMatch(p[0], p[1], i + 1));
+  if (bye) ms.push(mkBye(bye));
+  return {n: c.tours.length + 1, matchs: ms};
+}
+function checkElim(c) {
+  const t = c.tours[c.tours.length - 1];
+  if (!t || !tourDone(t)) return;
+  const w = t.matchs.map(winnerOf);
+  if (w.length === 1) { c.statut = 'fini'; c.finAt = Date.now(); toast('Vainqueur : ' + plain(c, team(c, w[0]))); UI.ctab = 'classement'; return; }
+  const ms = [];
+  for (let i = 0; i < w.length; i += 2) ms.push(mkMatch(w[i], w[i + 1], i / 2 + 1));
+  c.tours.push({n: c.tours.length + 1, matchs: ms});
+  UI.tour = c.tours.length - 1;
+  toast(tourLabel(c, c.tours.length - 1) + ' : les rencontres sont prêtes');
+}
+function elimPodium(c) {
+  const L = c.tours.length; if (!L) return null;
+  const f = c.tours[L - 1];
+  if (f.matchs.length !== 1 || !f.matchs[0].fini || f.matchs[0].bye) return null;
+  const m = f.matchs[0], w = winnerOf(m), l = w === m.a ? m.b : m.a;
+  let third = [];
+  if (L >= 2 && c.tours[L - 2].matchs.length === 2) third = c.tours[L - 2].matchs.filter(x => !x.bye && x.fini).map(x => winnerOf(x) === x.a ? x.b : x.a);
+  return {w, l, third};
+}
+
+/* ---------- Buvette : logique ---------- */
+const prod = id => S.buvette.produits.find(p => p.id === id);
+function panierTotal() { return UI.panier.reduce((s, l) => { const p = prod(l.pid); return s + (p ? p.prix * l.q : 0); }, 0); }
+function lastVente() { const v = S.buvette.ventes; for (let i = v.length - 1; i >= 0; i--) if (!v[i].annulee) return v[i]; return null; }
+function recordSale(mode, recu) {
+  const lignes = UI.panier.map(l => { const p = prod(l.pid); return p ? {pid: p.id, nom: p.nom, cat: p.cat, prix: p.prix, q: l.q, consigne: !!p.consigne} : null; }).filter(Boolean);
+  if (!lignes.length) { UI.panier = []; render(); return null; }
+  const manque = lignes.find(l => { const p = prod(l.pid); return p && p.stock != null && l.q > 0 && l.q > p.stock; });
+  if (manque) { const p = prod(manque.pid); toast(`Plus assez de « ${p.nom} » : il en reste ${p.stock}. Corrigez le ticket.`); render(); return null; }
+  const total = lignes.reduce((s, l) => s + l.prix * l.q, 0);
+  lignes.forEach(l => { const p = prod(l.pid); if (p && p.stock != null) p.stock = Math.max(0, p.stock - l.q); });
+  const v = {id: uid(), t: Date.now(), lignes, total, mode, recu: recu == null ? null : recu, caisse: S.buvette.caisse, annulee: false};
+  S.buvette.ventes.push(v);
+  UI.panier = [];
+  commit();
+  return v;
+}
+function setAnnul(v, on) {
+  if (v.annulee === on) return;
+  v.annulee = on;
+  v.lignes.forEach(l => { const p = prod(l.pid); if (p && p.stock != null) p.stock = Math.max(0, p.stock + (on ? l.q : -l.q)); });
+}
+function stats() {
+  const B = S.buvette, v = B.ventes.filter(x => !x.annulee), modes = {esp: 0, cb: 0, chq: 0};
+  v.forEach(x => { modes[x.mode] = (modes[x.mode] || 0) + (x.total || 0); });
+  const total = modes.esp + modes.cb + modes.chq;
+  const pm = {}, cons = {v: 0, r: 0, solde: 0};
+  v.forEach(x => (x.lignes || []).forEach(l => {
+    const k = l.cat + '|' + l.nom + '|' + l.prix;
+    if (!pm[k]) pm[k] = {cat: l.cat, nom: l.nom, prix: l.prix, q: 0, t: 0};
+    pm[k].q += l.q; pm[k].t += l.q * l.prix;
+    if (l.consigne) { if (l.prix >= 0) cons.v += l.q; else cons.r += l.q; cons.solde += l.q * l.prix; }
+  }));
+  const prods = Object.values(pm).sort((a, b) => (CATS.indexOf(a.cat) - CATS.indexOf(b.cat)) || (b.t - a.t));
+  const misesList = S.concours.map(c => { const n = c.inscrits.filter(i => i.paye).length; return {nom: c.nom, n, mise: c.mise || 0, t: c.mise ? n * c.mise : 0}; });
+  const mises = misesList.reduce((s, x) => s + x.t, 0);
+  const dep = S.depenses.reduce((s, d) => s + (d.mt || 0), 0);
+  const espLocal = v.filter(x => x.mode === 'esp' && (!x.caisse || x.caisse === B.caisse)).reduce((s2, x) => s2 + (x.total || 0), 0);
+  return {modes, total, nb: v.length, annul: B.ventes.length - v.length, prods, cons, misesList, mises, dep, recettes: total + mises, resultat: total + mises - dep, espLocal, attendu: (B.fond || 0) + espLocal};
+}
+const LIVE = {
+  attendu: () => fmtEur(stats().attendu),
+  ecart: () => {
+    const c = S.buvette.comptage; if (c == null) return '—';
+    const d = c - stats().attendu;
+    return d === 0 ? '0,00 € (juste)' : (d > 0 ? '+' : '−') + fmtEur(Math.abs(d)) + (d > 0 ? ' (en trop)' : ' (il manque)');
+  }
+};
+function refreshLive() { document.querySelectorAll('[data-live]').forEach(el => { const f = LIVE[el.dataset.live]; if (f) el.textContent = f(); }); }
+
+/* ---------- Rendu principal ---------- */
+const WAVE = '<svg width="70" height="20" viewBox="0 0 70 20" aria-hidden="true"><g fill="#00F2FE"><circle cx="2" cy="11" r="1.6"/><circle cx="8" cy="14" r="1.8"/><circle cx="14" cy="16" r="2"/><circle cx="20" cy="15.5" r="2.2"/><circle cx="26" cy="13" r="2.3"/><circle cx="32" cy="9.7" r="2.4"/><circle cx="38" cy="6.4" r="2.3"/><circle cx="44" cy="4.3" r="2.2"/><circle cx="50" cy="4.2" r="2"/><circle cx="56" cy="6.2" r="1.8"/><circle cx="62" cy="9.5" r="1.6"/><circle cx="68" cy="13" r="1.4"/></g></svg>';
+const VIEWS = {accueil: 'Accueil', concours: 'Concours', loto: 'Loto', buvette: 'Buvette', tv: 'Écran TV', bilan: 'Bilan', reglages: 'Réglages'};
+/* Postes : chaque appareil choisit son rôle et ne voit que ce dont le bénévole a besoin.
+   Le choix est gardé sur l'appareil (jamais synchronisé). Le poste Organisateur peut être protégé par un code. */
+const POSTE_KEY = 'lymnaFetes.poste';
+const POSTES = {
+  orga:    {lib: 'Organisateur', desc: 'Tout : concours, loto, buvette, écran TV, bilan et réglages', views: ['accueil', 'concours', 'loto', 'buvette', 'tv', 'bilan', 'reglages']},
+  buvette: {lib: 'Buvette', desc: 'La caisse en plein écran, rien d\'autre', views: ['buvette']},
+  marque:  {lib: 'Table de marque', desc: 'Inscriptions, tirage au sort et scores des concours', views: ['concours']},
+  loto:    {lib: 'Loto', desc: 'Le tableau des 90 numéros, les parties et la vérification des cartons', views: ['loto']},
+  tv:      {lib: 'Écran TV', desc: 'Affichage public pour la télévision, sans boutons', views: []}
+};
+function getPoste() { try { const p = localStorage.getItem(POSTE_KEY); return POSTES[p] ? p : null; } catch (e) { return 'orga'; } }
+function setPoste(p) { try { if (p) localStorage.setItem(POSTE_KEY, p); else localStorage.removeItem(POSTE_KEY); } catch (e) { /* rien */ } }
+async function pinHash(pin) {
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('lymna-fetes|' + pin)); return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { return 'p' + pin; }
+}
+function render(keepTyping) {
+  if (isTV) return;
+  const a = document.activeElement, fid = a && a.id && a.id !== 'fileIn' ? a.id : null;
+  // Mise à jour venue d'un autre appareil ou d'une autre fenêtre : on garde ce qui est en train d'être tapé.
+  const typed = {};
+  if (keepTyping) document.querySelectorAll('#app input[id], #app textarea[id]').forEach(el => { if (!el.dataset.bind && !el.dataset.score && el.type !== 'checkbox' && el.type !== 'file' && el.value) typed[el.id] = el.value; });
+  let ss = null, se = null;
+  try { ss = a.selectionStart; se = a.selectionEnd; } catch (e) { /* champ sans sélection */ }
+  const ls = licStatus();
+  const lic = ls.s === 'ok' || ((ls.s === 'expire' || ls.s === 'avant') && (UI.view === 'bilan' || UI.view === 'reglages'));
+  document.body.dataset.lic = ls.s; UI.licScreen = !lic;
+  // Après une licence terminée, seul le poste Organisateur (bilan, sauvegarde) reste utile
+  let poste = getPoste();
+  if (ls.s !== 'ok' && poste && poste !== 'orga') poste = null;
+  const choosing = lic && (!poste || poste === 'tv' || UI.choosePoste);
+  const views = poste ? POSTES[poste].views : [];
+  if (lic && !choosing && poste && !views.includes(UI.view)) UI.view = views[0] || 'accueil';
+  const fn = !lic ? vLicence : choosing ? vPoste : ({accueil: vAccueil, concours: vConcours, loto: vLoto, buvette: vBuvette, tv: vTV, bilan: vBilan, reglages: vReglages}[UI.view] || vAccueil);
+  const showNav = lic && !choosing && ls.s === 'ok' && views.length > 1;
+  const nav = showNav ? `<nav class="bnav noprint" aria-label="Sections">${views.map(k => `<button class="${UI.view === k ? 'on' : ''}" data-a="go" data-v="${k}" ${UI.view === k ? 'aria-current="page"' : ''}>${VIEWS[k]}</button>`).join('')}</nav>` : '';
+  const ev = [fmtDate(S.event.date), S.event.lieu].filter(Boolean).join(' · ');
+  const pbtn = lic && poste && !choosing ? `<button class="postebtn" data-a="poste">${esc(POSTES[poste].lib)} <small>· changer</small></button>` : '';
+  $('#app').innerHTML = `<div class="shell ${showNav ? 'hasnav' : ''}" data-poste="${poste || ''}"><header class="top"><div class="logo">${WAVE}<span class="brand">Lymna<em>.fr</em></span></div><div class="evt"><b>${esc(S.event.nom || 'Ma fête')}</b>${ev ? `<span>${esc(ev)}</span>` : ''}</div>${statusHtml()}${pbtn}</header><main>${fn()}</main>${nav}</div>`;
+  for (const id in typed) { const el = document.getElementById(id); if (el && !el.value) el.value = typed[id]; }
+  if (fid) {
+    const n = document.getElementById(fid);
+    if (n && n !== document.activeElement && !$('#modal').contains(n)) { n.focus({preventScroll: true}); try { if (ss != null) n.setSelectionRange(ss, se); } catch (e) { /* rien */ } }
+  }
+  refreshLive();
+  const p = $('#tvPrev'); if (p) paintTV(p);
+}
+function fld(label, path, val, type, id, extra) {
+  return `<label class="field">${label}<input id="${id}" type="${type}" data-bind="${path}" value="${esc(val == null ? '' : val)}" ${extra || ''}></label>`;
+}
+function sel(id, path, opts, val, extra) {
+  return `<select id="${id}" data-bind="${path}" ${extra || ''}>${opts.map(o => `<option value="${esc(o[0])}" ${String(o[0]) === String(val) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+}
+
+/* ---------- Vue : choix du poste ---------- */
+function vPoste() {
+  const cur0 = getPoste();
+  return `<div class="head"><div><span class="sub">${esc(S.event.nom || 'Ma fête')}</span><h1>Quel poste tient cet appareil ?</h1></div>${cur0 ? '<div class="row"><button class="btn ghost" data-a="posteCancel">Annuler</button></div>' : ''}</div>
+  <p class="hint">Chaque bénévole ne voit que son poste. Le choix reste sur cet appareil ; vous pouvez le changer à tout moment.${S.pin ? ' Le poste Organisateur demande le code.' : ''}</p>
+  <div class="postes">${Object.keys(POSTES).map(k => `<button class="pchoice ${cur0 === k ? 'on' : ''}" data-a="posteSet" data-p="${k}"><b>${esc(POSTES[k].lib)}</b><span>${esc(POSTES[k].desc)}</span></button>`).join('')}</div>`;
+}
+
+/* ---------- Vue : Accueil ---------- */
+function vAccueil() {
+  const e = S.event, st = stats();
+  const enJeu = S.concours.filter(c => c.statut === 'jeu').length;
+  const p = S.loto.parties[S.loto.idx];
+  return `<div class="head"><div><span class="sub">${esc(e.asso || 'Votre association')}${e.date ? ' · ' + esc(fmtDate(e.date)) : ''}</span><h1>${esc(e.nom || 'Ma fête')}</h1></div><div class="row"><button class="btn red" data-a="opentv">Ouvrir l'écran TV</button></div></div>
+  ${(() => { const ls = licStatus(); if (ls.s !== 'ok') return ''; const n = licDays(ls.p); if (ls.p.t === 'E') return `<p class="note" style="margin-bottom:18px">Licence Événement active jusqu'au ${esc(fmtDate(ls.p.f))}${n === 0 ? " (dernier jour)" : ''}. Après cette date, le bilan et la sauvegarde restent accessibles.</p>`; return n <= 30 ? `<p class="note" style="margin-bottom:18px">Votre Pass Saison se termine le ${esc(fmtDate(ls.p.f))} : pensez à le renouveler (99 € pour 12 mois, sur lymna.fr/store/lymna-fetes).</p>` : ''; })()}
+  <div class="home">
+    <section class="card"><h2>La fête</h2><div class="form">
+      ${fld('Nom de la fête', 'event.nom', e.nom, 'text', 'evNom', 'autocomplete="off"')}
+      ${fld('Association', 'event.asso', e.asso, 'text', 'evAsso', 'placeholder="Ex. Comité des fêtes" autocomplete="off"')}
+      ${fld('Date', 'event.date', e.date, 'date', 'evDate')}
+      ${fld('Lieu', 'event.lieu', e.lieu, 'text', 'evLieu', 'placeholder="Ex. Salle des fêtes" autocomplete="off"')}
+    </div><p class="hint">Ces informations s'affichent sur la télévision et sur le bilan.</p></section>
+    <section class="tiles4">
+      <button class="kpi k1" data-a="go" data-v="concours"><span>Concours</span><b>${S.concours.length}</b><small>${enJeu ? enJeu + ' en cours' : 'Aucun en cours'}</small></button>
+      <button class="kpi k2" data-a="go" data-v="loto"><span>Loto</span><b>${S.loto.tires.length}</b><small>${S.loto.tires.length > 1 ? 'numéros sortis' : 'numéro sorti'} · ${esc(p ? p.nom : '')}</small></button>
+      <button class="kpi k3" data-a="go" data-v="buvette"><span>Buvette</span><b>${fmtEur(st.total)}</b><small>${pl(st.nb, 'vente')}</small></button>
+      <button class="kpi" data-a="go" data-v="bilan"><span>Bilan</span><b>${fmtEur(st.resultat)}</b><small>Résultat après dépenses</small></button>
+    </section>
+  </div>
+  <section class="card guide"><h2>Le jour de la fête, en 5 étapes</h2><ol>
+    <li>Remplissez le nom de la fête ci-dessus.</li>
+    <li>Dans « Concours », créez vos concours, inscrivez les joueurs, puis lancez le tirage au sort.</li>
+    <li>Branchez la télévision en HDMI et cliquez sur « Ouvrir l'écran TV » : la fenêtre se place sur la télé et passe en plein écran d'un clic.</li>
+    <li>À la buvette, touchez les produits puis le moyen de paiement. Tout est enregistré sur l'ordinateur, sans internet.</li>
+    <li>En fin de soirée, ouvrez « Bilan » pour le trésorier, puis faites une sauvegarde dans « Réglages ».</li>
+  </ol><div class="row"><button class="btn" data-a="demo">Essayer avec un exemple</button></div></section>`;
+}
+
+/* ---------- Vue : Concours ---------- */
+function vConcours() {
+  if (!S.concours.length) {
+    return `<div class="head"><div><span class="sub">Pétanque, belote, foot…</span><h1>Concours</h1></div></div>
+    <section class="card empty"><h2>Aucun concours pour l'instant</h2><p>Choisissez un jeu pour commencer. Tout reste modifiable ensuite.</p>
+    <div class="row">${Object.keys(TYPES).map(k => `<button class="btn ${k === 'petanque' ? 'red' : ''}" data-a="newc" data-t="${k}">${TYPES[k].lib}</button>`).join('')}</div></section>`;
+  }
+  if (!cur()) { UI.cid = S.concours[S.concours.length - 1].id; UI.ctab = defTab(cur()); UI.tour = -1; }
+  const c = cur();
+  const list = S.concours.map(x => `<button class="citem ${x.id === c.id ? 'on' : ''}" data-a="selc" data-id="${x.id}"><span class="cn">${esc(x.nom)}</span><span class="cs">${esc(TYPES[x.type].lib)} · ${esc(statutLib(x))}</span></button>`).join('');
+  return `<div class="cl"><aside class="clist"><button class="btn red" data-a="newc">+ Nouveau concours</button>${list}</aside><section>${vC(c)}</section></div>`;
+}
+function defTab(c) { return !c ? 'insc' : c.statut === 'tirage' ? 'tirage' : c.statut === 'jeu' ? 'parties' : c.statut === 'fini' ? 'classement' : 'insc'; }
+function vC(c) {
+  const steps = [
+    ['insc', '1 · Inscriptions', true],
+    ['tirage', '2 · Tirage', c.inscrits.length >= 2 || c.statut !== 'inscriptions'],
+    ['parties', '3 · ' + (c.format === 'elim' ? 'Tableau' : c.type === 'foot' ? 'Matchs' : 'Parties'), c.tours.length > 0],
+    ['classement', '4 · ' + (c.format === 'elim' ? 'Podium' : 'Classement'), c.tours.length > 0]
+  ];
+  if (!steps.find(s => s[0] === UI.ctab && s[2])) UI.ctab = 'insc';
+  const order = ['inscriptions', 'tirage', 'jeu', 'fini'], si = order.indexOf(c.statut);
+  const done = {insc: si >= 1, tirage: si >= 2, parties: si >= 3, classement: false};
+  const fmt = c.format === 'manches' ? pl(c.manches, 'partie') : c.format === 'elim' ? 'élimination directe' : 'tous contre tous';
+  const desc = [TYPES[c.type].lib, c.mode === 'melee' ? `mêlée, équipes de ${c.taille}` : 'équipes formées', fmt].join(' · ');
+  const pane = {insc: vInsc, tirage: vTirage, parties: vParties, classement: vClass}[UI.ctab](c);
+  return `<div class="head"><div><span class="sub">${esc(desc)}</span><h1>${esc(c.nom)}</h1></div><div class="row"><button class="btn" data-a="showc" data-id="${c.id}">Afficher sur la TV</button><button class="btn" data-a="editc">Modifier</button><button class="btn ghost" data-a="delc">Supprimer</button></div></div>
+  <div class="steps">${steps.map(s => `<button class="${UI.ctab === s[0] ? 'on' : ''} ${done[s[0]] ? 'done' : ''}" data-a="ctab" data-t="${s[0]}" ${s[2] ? '' : 'disabled'}>${s[1]}</button>`).join('')}</div>
+  <div class="pane">${pane}</div>`;
+}
+function rulesHtml(c) {
+  const r = [FORMAT_DESC[c.format](c)];
+  if (c.format !== 'elim') r.push('Classement : ' + CLASS[c.classement].toLowerCase() + '.');
+  if (c.mode === 'melee') r.push(`Équipes de ${c.taille} tirées au sort parmi les joueurs inscrits.`);
+  r.push(c.mise ? `Mise : ${fmtEur(c.mise)} par ${c.mode === 'melee' ? 'joueur' : 'équipe'}.` : 'Pas de mise.');
+  return `<ul class="rules">${r.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+}
+function vInsc(c) {
+  const open = c.statut === 'inscriptions', mel = c.mode === 'melee';
+  const paid = c.inscrits.filter(i => i.paye).length;
+  const rows = c.inscrits.slice().reverse().map(i => `<div class="li"><span class="ln">${esc(i.nom)}${i.membres ? `<small>${esc(i.membres)}</small>` : ''}</span>${c.mise ? `<button class="paid ${i.paye ? 'ok' : 'no'}" data-a="insPay" data-id="${i.id}">${i.paye ? 'payé' : 'à payer'}</button>` : ''}${open ? `<button class="x" data-a="insDel" data-id="${i.id}" aria-label="Retirer ${esc(i.nom)}">×</button>` : ''}</div>`).join('');
+  const form = open ? `<div class="row"><label class="field grow">${mel ? 'Nom du joueur' : "Nom de l'équipe"}<input id="insNom" data-enter="insAdd" autocomplete="off" placeholder="${mel ? 'Ex. Marcel Delpech' : 'Ex. Les Boulistes'}"></label><button class="btn dark" data-a="insAdd">Ajouter</button></div>
+    ${mel ? '' : `<label class="field">Joueurs de l'équipe (facultatif)<input id="insMem" data-enter="insAdd" autocomplete="off" placeholder="Ex. Martin / Dubreuil"></label>`}
+    <div class="spread">${c.mise ? `<label class="check"><input type="checkbox" id="insPaye" data-bind="ui:insPaye" ${UI.insPaye ? 'checked' : ''}> Mise payée (${fmtEur(c.mise)})</label>` : '<span></span>'}<button class="btn sm" data-a="insPaste">Coller une liste</button></div>`
+    : `<p class="note">Les inscriptions sont fermées : le tirage est fait.${c.statut === 'tirage' ? ' <button class="lnk" data-a="reopen">Rouvrir les inscriptions</button>' : ''}</p>`;
+  const nbT = mel ? Math.ceil(c.inscrits.length / Math.max(1, c.taille)) : c.inscrits.length;
+  return `<div class="two"><section class="card">
+    <div class="spread"><h2>${mel ? 'Joueurs inscrits' : 'Équipes inscrites'}</h2><span class="big redt">${c.inscrits.length}</span></div>
+    ${form}
+    <div class="list">${rows || `<p class="hint" style="padding:12px 0">Personne pour l'instant.</p>`}</div>
+    ${c.mise ? `<div class="spread"><span>Mises encaissées</span><b>${fmtEur(paid * c.mise)}</b></div>${c.inscrits.length - paid ? `<div class="spread hint"><span>Reste à encaisser (${c.inscrits.length - paid})</span><span>${fmtEur((c.inscrits.length - paid) * c.mise)}</span></div>` : ''}` : ''}
+  </section>
+  <section class="col">
+    <div class="card"><h2>Et ensuite ?</h2><p>${mel ? `Inscrivez chaque joueur. Au tirage, le logiciel forme ${c.inscrits.length >= 2 ? nbT + ' ' : ''}équipes de ${c.taille} au hasard.` : "Inscrivez chaque équipe. Au tirage, le logiciel tire au sort l'ordre des rencontres."}</p>
+    ${open ? `<div class="row"><button class="btn red" data-a="ctab" data-t="tirage" ${c.inscrits.length < 2 ? 'disabled' : ''}>Passer au tirage au sort</button></div>` : ''}</div>
+    <div class="card"><h2>Règles du concours</h2>${rulesHtml(c)}<div class="row"><button class="btn sm" data-a="editc">Modifier les règles</button></div></div>
+  </section></div>`;
+}
+function vTirage(c) {
+  const mel = c.mode === 'melee', n = c.inscrits.length;
+  const nbT = c.statut === 'inscriptions' ? (mel ? Math.ceil(n / Math.max(1, c.taille)) : n) : c.equipes.length;
+  const teams = c.equipes.map((t, i) => `<div class="team"><b>${mel ? esc(t.nom) : 'N° ' + (i + 1)}</b>${mel ? (t.membres || '').split(' / ').map(x => `<span>${esc(x)}</span>`).join('') : `<span>${esc(t.nom)}</span>${t.membres ? `<small>${esc(t.membres)}</small>` : ''}`}</div>`).join('');
+  const warns = [];
+  if (mel && c.statut === 'inscriptions') {
+    const short = nbT * c.taille - n;
+    if (short > 0 && c.taille > 1) warns.push(`${n} joueurs ne tombent pas juste : ${pl(short, 'équipe')} ${short > 1 ? 'auront' : 'aura'} un joueur de moins.`);
+  }
+  if (nbT % 2 && nbT > 1) {
+    if (c.format === 'manches') warns.push("Nombre impair d'équipes : à chaque partie, une équipe est exempte et marque une victoire.");
+    if (c.format === 'poule') warns.push('Nombre impair : à chaque journée, une équipe se repose.');
+  }
+  if (c.format === 'elim' && nbT > 2) { let P = 1; while (P < nbT) P *= 2; if (P > nbT) warns.push(`${pl(P - nbT, 'équipe')} ${P - nbT > 1 ? 'sont qualifiées' : 'est qualifiée'} d'office pour le 2e tour.`); }
+  const w = warns.map(x => `<p class="note">${esc(x)}</p>`).join('');
+  if (c.statut === 'inscriptions') {
+    return `<div class="col"><div class="draw"><span class="ball">${nbT}</span><span class="ball n">${mel ? c.taille : 2}</span><div class="dt"><b>${pl(nbT, 'équipe')}${mel ? ` de ${c.taille}` : ''}</b><span>${mel ? `Formées au hasard parmi ${pl(n, 'joueur')}` : "L'ordre des rencontres est tiré au hasard"}</span></div><button class="btn red" data-a="tirer" ${nbT < 2 ? 'disabled' : ''}>Tirer au sort</button></div>${w}</div>`;
+  }
+  if (c.statut === 'tirage') {
+    return `<div class="col"><div class="draw"><span class="ball">${nbT}</span><div class="dt"><b>Tirage effectué</b><span>${mel ? 'Voici les équipes.' : 'Les rencontres de la 1re partie suivent cet ordre : 1 contre 2, 3 contre 4…'} Pas satisfait ? Retirez au sort.</span></div><button class="btn" data-a="tirer">Retirer au sort</button></div>${w}
+    <div class="teams">${teams}</div>
+    <div class="row acts"><button class="btn" data-a="showc" data-id="${c.id}">Montrer le tirage sur la TV</button><button class="btn ghost" data-a="reopen">Rouvrir les inscriptions</button><button class="btn red" data-a="lancer" style="margin-left:auto">Valider et lancer ${c.format === 'elim' ? 'le 1er tour' : c.type === 'foot' ? 'les matchs' : 'la partie 1'}</button></div></div>`;
+  }
+  return `<div class="col"><p class="hint">${pl(c.equipes.length, 'équipe')} tirées au sort.</p><div class="teams">${teams}</div></div>`;
+}
+function matchCard(c, m, locked) {
+  const A = team(c, m.a);
+  if (m.bye) {
+    return `<div class="match done"><div class="mh"><span>${c.format === 'poule' ? 'Repos' : 'Exempt'}</span></div><div class="ml win"><span class="tn">${tName(c, A)}</span></div><p class="hint">${c.format === 'poule' ? 'Ne joue pas cette journée.' : c.format === 'elim' ? "Qualifiée d'office pour le tour suivant." : "Victoire d'office (sans points marqués)."}</p></div>`;
+  }
+  const B = team(c, m.b), w = winnerOf(m), lieu = TYPES[c.type].lieu + ' ' + m.terrain;
+  if (m.fini) {
+    const ca = w === m.a ? 'win' : w ? 'lose' : '', cb = w === m.b ? 'win' : w ? 'lose' : '';
+    return `<div class="match done"><div class="mh"><span>${lieu}</span><span>${w ? 'Terminé' : 'Match nul'}</span></div>
+      <div class="ml ${ca}"><span class="tn">${tName(c, A)}</span><span class="scv">${m.sa}</span></div>
+      <div class="ml ${cb}"><span class="tn">${tName(c, B)}</span><span class="scv">${m.sb}</span></div>
+      ${locked ? '' : `<button class="btn sm" data-a="editm" data-m="${m.id}">Corriger le score</button>`}</div>`;
+  }
+  return `<div class="match live"><div class="mh"><span>${lieu}</span><span>En jeu</span></div>
+    <div class="ml"><span class="tn">${tName(c, A)}</span><input class="sc" id="sa-${m.id}" type="number" inputmode="numeric" min="0" data-score="sa" data-m="${m.id}" data-enter="valm" value="${m.sa == null ? '' : m.sa}" aria-label="Score de ${esc(plain(c, A))}"></div>
+    <div class="ml"><span class="tn">${tName(c, B)}</span><input class="sc" id="sb-${m.id}" type="number" inputmode="numeric" min="0" data-score="sb" data-m="${m.id}" data-enter="valm" value="${m.sb == null ? '' : m.sb}" aria-label="Score de ${esc(plain(c, B))}"></div>
+    <button class="btn dark sm" data-a="valm" data-m="${m.id}">Valider le score</button></div>`;
+}
+function vParties(c) {
+  if (!c.tours.length) return `<p class="hint">Le concours n'a pas encore commencé : faites le tirage au sort.</p>`;
+  let ti = UI.tour;
+  if (!(ti >= 0 && ti < c.tours.length)) { ti = c.tours.findIndex(t => !tourDone(t)); if (ti < 0) ti = c.tours.length - 1; }
+  const t = c.tours[ti], last = ti === c.tours.length - 1, locked = c.format === 'elim' && !last;
+  const real = t.matchs.filter(m => !m.bye), done = real.filter(m => m.fini).length;
+  const tabs = c.tours.map((x, i) => `<button class="${i === ti ? 'on' : ''} ${tourDone(x) ? 'done' : ''}" data-a="tourSel" data-i="${i}">${esc(tourLabel(c, i))}</button>`).join('');
+  const nextLab = (c.type === 'foot' ? 'la journée ' : 'la partie ') + (c.tours.length + 1);
+  let act = '';
+  if (c.statut === 'fini') act = `<button class="btn yel" data-a="ctab" data-t="classement">Voir le ${c.format === 'elim' ? 'podium' : 'classement'}</button>`;
+  else if (c.format === 'manches' && last) {
+    if (done === real.length) act = c.tours.length < c.manches ? `<button class="btn red" data-a="nextTour">Tirer ${nextLab}</button>` : `<button class="btn red" data-a="endc">Terminer le concours</button><button class="btn" data-a="nextTour">Ajouter ${nextLab}</button>`;
+    else act = `<span class="hint">Saisissez tous les scores pour tirer ${nextLab}${c.tours.length >= c.manches ? ' ou terminer le concours' : ''}.</span>`;
+  } else if (c.format === 'poule') {
+    act = c.tours.every(tourDone) ? `<button class="btn red" data-a="endc">Terminer et voir le classement</button>` : `<span class="hint">Les journées sont toutes prêtes : saisissez les scores au fil des matchs.</span>`;
+  } else if (c.format === 'elim') act = locked ? `<span class="hint">Tour terminé. Pour corriger un score, annulez d'abord les tours suivants.</span>` : `<span class="hint">Le tour suivant se crée tout seul quand tous les scores sont validés.</span>`;
+  let extra = '';
+  if (c.format === 'elim' && c.tours.length && tourDone(c.tours[0]) && !c.consolanteId && !c.parentId && c.tours[0].matchs.filter(m => !m.bye).length >= 2) extra += `<button class="btn" data-a="consolante">Créer la consolante (perdants du 1er tour)</button>`;
+  if (c.format !== 'poule' && last) extra += `<button class="btn ghost sm" data-a="delTour">Annuler ${c.format === 'elim' ? 'ce tour' : 'cette partie'}</button>`;
+  return `<div class="tabs">${tabs}</div>
+  <div class="spread"><span class="sub">${done}/${real.length} ${real.length > 1 ? 'rencontres terminées' : 'rencontre terminée'}</span><span class="hint">Astuce : la touche Entrée valide le score</span></div>
+  <div class="matches">${t.matchs.map(m => matchCard(c, m, locked)).join('')}</div>
+  <div class="row acts">${act}${extra}</div>`;
+}
+function podiumHtml(a, b, c3) {
+  return `<div class="podium"><div class="pod p2"><span class="rk">2</span><b>${b}</b></div><div class="pod p1"><span class="rk">1</span><b>${a}</b></div><div class="pod p3"><span class="rk">3</span><b>${c3}</b></div></div>`;
+}
+function vClass(c) {
+  const nm = id => id ? esc(plain(c, team(c, id))) : '—';
+  const btns = `<div class="row noprint"><button class="btn sm" data-a="showc" data-id="${c.id}">Afficher sur la TV</button><button class="btn sm" data-a="print">Imprimer</button></div>`;
+  if (c.format === 'elim') {
+    const e = elimPodium(c);
+    const pod = e ? podiumHtml(nm(e.w), nm(e.l), e.third.map(nm).join('<br>') || '—') : `<p class="note">Le podium s'affichera après la finale.</p>`;
+    const cols = c.tours.map((t, i) => `<div class="bcol"><h3>${esc(tourLabel(c, i))}</h3>${t.matchs.map(m => {
+      if (m.bye) return `<div class="bm"><div class="bw"><span>${nm(m.a)}</span><b></b></div><div class="lo"><span>exempt</span></div></div>`;
+      const w = winnerOf(m);
+      return `<div class="bm"><div class="${w === m.a ? 'bw' : ''}"><span>${nm(m.a)}</span><b>${m.fini ? m.sa : ''}</b></div><div class="${w === m.b ? 'bw' : ''}"><span>${nm(m.b)}</span><b>${m.fini ? m.sb : ''}</b></div></div>`;
+    }).join('')}</div>`).join('');
+    return `${pod}<div class="spread" style="margin-bottom:12px"><span class="sub">Tableau complet</span>${btns}</div><div class="bracket">${cols}</div>`;
+  }
+  const st = standings(c), champ = c.classement === 'championnat';
+  const pod = c.statut === 'fini' && st.length >= 2 ? podiumHtml(nm(st[0].id), nm(st[1].id), st[2] ? nm(st[2].id) : '—') : '';
+  const rows = st.map((r, i) => `<tr class="${i < 3 && c.statut === 'fini' ? 'top' : ''}"><td>${i + 1}</td><td>${tName(c, r.t)}</td><td class="num">${r.J + r.ex}</td><td class="num">${r.V}</td>${champ ? `<td class="num">${r.N}</td>` : ''}<td class="num">${r.D}</td><td class="num">${r.pour}</td><td class="num">${r.contre}</td><td class="num">${r.diff > 0 ? '+' : ''}${r.diff}</td>${champ ? `<td class="num"><b>${r.pts}</b></td>` : ''}</tr>`).join('');
+  return `${pod}<div class="spread" style="margin-bottom:10px"><span class="sub">${esc(CLASS[c.classement])} · ${c.statut === 'fini' ? 'classement final' : 'classement provisoire'}</span>${btns}</div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Rang</th><th>Équipe</th><th class="num">J</th><th class="num">V</th>${champ ? '<th class="num">N</th>' : ''}<th class="num">D</th><th class="num">Pour</th><th class="num">Contre</th><th class="num">Diff.</th>${champ ? '<th class="num">Pts</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- Vue : Loto ---------- */
+function vLoto() {
+  const L = S.loto, p = L.parties[L.idx] || {nom: 'Partie', lot: ''}, t = L.tires, last = t[t.length - 1], set = new Set(t);
+  let board = '';
+  for (let n = 1; n <= 90; n++) board += `<button class="${n === last ? 'last' : set.has(n) ? 'out' : ''}" data-a="lnum" data-n="${n}" aria-pressed="${set.has(n)}">${n}</button>`;
+  const prev = t.slice(-5, -1).reverse().map(n => `<span class="ball">${n}</span>`).join('');
+  const parts = L.parties.map((q, i) => `<div class="prow ${i === L.idx ? 'on' : ''}"><span class="pn">${i + 1}</span><input id="pn-${q.id}" data-bind="loto.parties.#${q.id}.nom" value="${esc(q.nom)}" aria-label="Nom de la partie ${i + 1}"><input id="pl-${q.id}" data-bind="loto.parties.#${q.id}.lot" value="${esc(q.lot)}" placeholder="Lot à gagner" aria-label="Lot de la partie ${i + 1}">${L.parties.length > 1 && i !== L.idx ? `<button class="x" data-a="ldel" data-i="${i}" aria-label="Supprimer la partie ${i + 1}">×</button>` : '<span class="xsp"></span>'}</div>`).join('');
+  const hist = L.hist.slice().reverse().map(h => `<div class="li"><span class="ln">${esc(h.nom)}${h.lot ? ' · ' + esc(h.lot) : ''}<small>${pl(h.tires.length, 'numéro')} · ${hhmm(h.t)}</small></span><b>${esc(h.gagnant || '—')}</b></div>`).join('');
+  return `<div class="head"><div><span class="sub">Partie ${L.idx + 1} sur ${L.parties.length}${p.lot ? ' · Lot : ' + esc(p.lot) : ''}</span><h1>${esc(p.nom)}</h1></div><div class="row"><button class="btn" data-a="showloto">Afficher le loto sur la TV</button><button class="btn dark" data-a="lcheck">Vérifier un carton</button></div></div>
+  <div class="loto"><section><div class="board">${board}</div><p class="hint">Touchez le numéro qui sort du boulier. En cas d'erreur, touchez-le à nouveau pour l'enlever.</p></section>
+  <aside class="col">
+    <div class="card center"><span class="sub">Dernier numéro</span>${last ? `<div class="bigball">${last}</div>` : `<div class="bigball empty">?</div>`}${prev ? `<div class="prev">${prev}</div>` : ''}<b>${pl(t.length, 'numéro sorti', 'numéros sortis')}</b>
+      <div class="g2" style="width:100%"><button class="btn yel" data-a="lrand" ${t.length >= 90 ? 'disabled' : ''}>Boule au hasard</button><button class="btn" data-a="lundo" ${t.length ? '' : 'disabled'}>Annuler le dernier</button></div>
+      <div class="g2" style="width:100%"><button class="btn sm" data-a="flash" data-txt="Vérification en cours…">Vérification en cours</button><button class="btn sm" data-a="flash" data-txt="${esc(p.nom)} !">Annoncer « ${esc(p.nom)} ! »</button></div>
+      <button class="btn red" style="width:100%" data-a="lnext" ${t.length ? '' : 'disabled'}>Partie gagnée : passer à la suivante</button>
+      <button class="btn ghost sm" data-a="lreset" ${t.length ? '' : 'disabled'}>Recommencer cette partie</button></div>
+    <div class="card"><h2>Parties et lots</h2><div class="plist">${parts}</div><div class="row"><button class="btn sm" data-a="ladd">+ Ajouter une partie</button></div></div>
+    ${hist ? `<div class="card"><h2>Parties jouées</h2>${hist}</div>` : ''}
+  </aside></div>`;
+}
+
+/* ---------- Vue : Buvette ---------- */
+function vBuvette() {
+  const st = stats();
+  const tabs = [['vente', 'Vente'], ['hist', 'Historique'], ['carte', 'Carte et prix'], ['caisse', 'Caisse']].filter(x => x[0] !== 'carte' || getPoste() === 'orga');
+  if (!tabs.some(x => x[0] === UI.btab)) UI.btab = 'vente';
+  const pane = {vente: vVente, hist: vHist, carte: vCarte, caisse: vCaisse}[UI.btab] || vVente;
+  return `<div class="head"><div><span class="sub">${esc(S.buvette.caisse || 'Caisse')}</span><h1>Buvette</h1></div><div class="chips"><span class="chip">Espèces ${fmtEur(st.modes.esp)}</span><span class="chip">Carte ${fmtEur(st.modes.cb)}</span><span class="chip">Chèque ${fmtEur(st.modes.chq)}</span><span class="chip y">Total ${fmtEur(st.total)}</span></div></div>
+  <div class="steps">${tabs.map(x => `<button class="${UI.btab === x[0] ? 'on' : ''}" data-a="btab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>${pane()}`;
+}
+function vVente() {
+  const P = S.buvette.produits.filter(p => p.actif), catOf = p => CATS.includes(p.cat) ? p.cat : 'Autre';
+  const cats = CATS.filter(c => P.some(p => catOf(p) === c));
+  if (!cats.includes(UI.bcat)) UI.bcat = cats[0] || null;
+  const inCart = id => { const l = UI.panier.find(x => x.pid === id); return l ? l.q : 0; };
+  const nbCat = c => UI.panier.reduce((n, l) => { const p = prod(l.pid); return n + (p && catOf(p) === c ? l.q : 0); }, 0);
+  const tabs = cats.length > 1 ? `<div class="cats" role="tablist">${cats.map(c => { const n = nbCat(c); return `<button role="tab" class="${c === UI.bcat ? 'on' : ''}" aria-selected="${c === UI.bcat}" data-a="bcat" data-c="${esc(c)}">${esc(c)}${n ? `<i>${n}</i>` : ''}</button>`; }).join('')}</div>` : '';
+  const ci = CATS.indexOf(UI.bcat);
+  const secs = UI.bcat ? tabs + `<div class="tiles">${P.filter(p => catOf(p) === UI.bcat).map(p => {
+      const out = p.stock != null && p.stock <= 0, q = inCart(p.id);
+      return `<button class="tile c${ci} ${q ? 'inp' : ''}" data-a="add" data-id="${p.id}" ${out ? 'disabled' : ''}><span class="tn">${esc(p.nom)}</span><span class="tp">${p.consigne && p.prix > 0 ? '+' : ''}${fmtEur(p.prix)}</span>${q ? `<span class="qn" aria-label="${q} dans le ticket">${q}</span>` : ''}${p.stock != null ? `<span class="st ${p.stock <= 5 ? 'low' : ''}">${out ? 'Épuisé' : 'Stock ' + p.stock}</span>` : ''}</button>`;
+    }).join('')}</div>` : '';
+  const lines = UI.panier.map(l => { const p = prod(l.pid); if (!p) return ''; return `<div class="tl"><button class="qb" data-a="qminus" data-id="${l.pid}" aria-label="Un ${esc(p.nom)} de moins">−</button><b class="q">${l.q}</b><button class="qb" data-a="qplus" data-id="${l.pid}" aria-label="Un ${esc(p.nom)} de plus">+</button><span class="ln">${esc(p.nom)}</span><b class="nowrap">${fmtEur(p.prix * l.q)}</b></div>`; }).join('');
+  const tot = panierTotal(), has = UI.panier.length > 0, lv = lastVente();
+  return `<div class="bv"><section>${secs || `<p class="note">Aucun produit en vente : ajoutez-en dans « Carte et prix ».</p>`}</section>
+  <aside class="ticket"><div class="spread"><h2>Ticket</h2>${has ? '<button class="btn ghost sm" data-a="vider">Vider</button>' : ''}</div><div class="tkl">${lines || `<p class="hint">Touchez un produit pour l'ajouter.</p>`}</div>
+    <div class="total"><span>${tot < 0 ? 'À rendre' : 'Total'}</span><b>${fmtEur(Math.abs(tot))}</b></div>
+    <div class="paybtns"><button class="btn red" data-a="cash" ${has ? '' : 'disabled'}>Espèces</button><button class="btn dark" data-a="pay" data-m="cb" ${has && tot > 0 ? '' : 'disabled'}>Carte</button><button class="btn" data-a="pay" data-m="chq" ${has && tot > 0 ? '' : 'disabled'}>Chèque</button></div>
+    <button class="btn ghost sm" data-a="undoLast" ${lv ? '' : 'disabled'}>Annuler la dernière vente${lv ? ' (' + fmtEur(lv.total) + ')' : ''}</button></aside></div>`;
+}
+const MODES = {esp: 'Espèces', cb: 'Carte', chq: 'Chèque'};
+function vHist() {
+  const v = S.buvette.ventes.slice().reverse(), shown = v.slice(0, 300);
+  if (!v.length) return `<p class="note">Aucune vente pour l'instant.</p>`;
+  const rows = shown.map(x => `<tr class="${x.annulee ? 'lo' : ''}"><td class="nowrap">${hhmm(x.t)}</td><td>${(x.lignes || []).map(l => `${l.q} × ${esc(l.nom)}`).join(', ')}${x.caisse && x.caisse !== S.buvette.caisse ? ` <small class="lo">(${esc(x.caisse)})</small>` : ''}</td><td>${MODES[x.mode] || esc(x.mode)}</td><td class="num">${x.annulee ? '<s>' + fmtEur(x.total) + '</s>' : fmtEur(x.total)}</td><td class="num"><button class="btn sm ${x.annulee ? '' : 'ghost'}" data-a="vAnnul" data-id="${x.id}">${x.annulee ? 'Rétablir' : 'Annuler'}</button></td></tr>`).join('');
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>Heure</th><th>Détail</th><th>Paiement</th><th class="num">Montant</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${v.length > 300 ? `<p class="hint">Les 300 dernières ventes sont affichées ; le bilan compte tout.</p>` : ''}`;
+}
+function vCarte() {
+  const P = S.buvette.produits;
+  const rows = P.map((p, i) => `<tr><td><input class="inp-sm" id="pnom-${p.id}" data-bind="buvette.produits.#${p.id}.nom" value="${esc(p.nom)}" aria-label="Nom du produit"></td>
+    <td><input class="inp-sm w90" id="ppx-${p.id}" inputmode="decimal" data-bind="buvette.produits.#${p.id}.prix" data-type="eur" value="${inEur(p.prix)}" aria-label="Prix de ${esc(p.nom)}"></td>
+    <td>${sel('pcat-' + p.id, 'buvette.produits.#' + p.id + '.cat', CATS.map(x => [x, x]), CATS.includes(p.cat) ? p.cat : 'Autre', 'class="inp-sm" aria-label="Catégorie"')}</td>
+    <td><input class="inp-sm w70" id="pst-${p.id}" inputmode="numeric" data-bind="buvette.produits.#${p.id}.stock" data-type="intnull" value="${p.stock == null ? '' : p.stock}" placeholder="illimité" aria-label="Stock de ${esc(p.nom)}"></td>
+    <td><label class="check"><input type="checkbox" data-bind="buvette.produits.#${p.id}.consigne" ${p.consigne ? 'checked' : ''}> Consigne</label></td>
+    <td><label class="check"><input type="checkbox" data-bind="buvette.produits.#${p.id}.actif" ${p.actif ? 'checked' : ''}> En vente</label></td>
+    <td class="nowrap"><button class="x" data-a="pmove" data-id="${p.id}" data-d="-1" aria-label="Monter" ${i === 0 ? 'disabled' : ''}>↑</button><button class="x" data-a="pmove" data-id="${p.id}" data-d="1" aria-label="Descendre" ${i === P.length - 1 ? 'disabled' : ''}>↓</button><button class="x" data-a="pdel" data-id="${p.id}" aria-label="Supprimer ${esc(p.nom)}">×</button></td></tr>`).join('');
+  return `<div class="card"><div class="spread"><h2>Carte et prix</h2><button class="btn dark sm" data-a="padd">+ Ajouter un produit</button></div>
+  <p class="hint">Les changements sont enregistrés aussitôt. Prix négatif = remboursement (ex. retour de gobelet). Stock vide = illimité.</p>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Produit</th><th>Prix (€)</th><th>Catégorie</th><th>Stock</th><th>Gobelet</th><th>Vente</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function vCaisse() {
+  const B = S.buvette;
+  return `<div class="bil"><section class="card"><h2>Cette caisse</h2>
+    ${fld('Nom de la caisse', 'buvette.caisse', B.caisse, 'text', 'cxNom', 'autocomplete="off"')}
+    <label class="field">Fond de caisse au départ (€)<input id="cxFond" inputmode="decimal" data-bind="buvette.fond" data-type="eur" value="${inEur(B.fond)}"></label>
+    <p class="hint">Le fond de caisse est la monnaie mise dans la caisse avant d'ouvrir.</p></section>
+  <section class="card"><h2>Comptage de fin de soirée</h2>
+    <div class="spread"><span>Espèces attendues (fond + ventes en espèces de cette caisse)</span><b data-live="attendu"></b></div>
+    <label class="field">Espèces comptées dans la caisse (€)<input id="cxCompt" inputmode="decimal" data-bind="buvette.comptage" data-type="eur" data-empty="null" value="${inEur(B.comptage)}" placeholder="Ex. 512,50"></label>
+    <div class="spread"><span>Écart</span><b data-live="ecart"></b></div></section>
+  <section class="card"><h2>Plusieurs caisses ?</h2><p>Chaque ordinateur garde ses ventes. En fin de soirée, exportez les ventes de chaque caisse sur une clé USB, puis importez-les sur l'ordinateur du trésorier : le bilan les additionne, sans doublon.</p>
+    <div class="row"><button class="btn" data-a="expVentes">Exporter les ventes de cette caisse</button><button class="btn dark" data-a="impFile">Importer des ventes</button></div></section></div>`;
+}
+
+/* ---------- Vue : Écran TV ---------- */
+function vTV() {
+  const t = S.tv;
+  const modes = [['auto', 'Automatique', 'Les concours à tour de rôle, et le loto dès le premier numéro'], ['concours', 'Un concours', 'Toujours le même concours'], ['loto', 'Loto', 'Le tableau des 90 numéros'], ['accueil', 'Accueil', 'Le nom de la fête, l\'heure et le programme'], ['message', 'Message', 'Un texte en très grand']];
+  return `<div class="head"><div><span class="sub">Ce que voit le public</span><h1>Écran TV</h1></div><div class="row"><button class="btn red" data-a="opentv">Ouvrir l'écran TV</button><button class="btn" data-a="tvhere">Plein écran sur cet écran</button></div></div>
+  <div class="tvl"><section class="col"><div class="tvprev"><div class="tv-stage" id="tvPrev"></div></div><p class="hint">Aperçu en direct de la télévision.</p>
+    <div class="card"><h2>Brancher la télévision</h2><ol class="steps-ol"><li>Reliez l'ordinateur à la TV avec un câble HDMI.</li><li>Sous Windows, appuyez sur les touches Windows + P et choisissez « Étendre ».</li><li>Cliquez sur « Ouvrir l'écran TV » : une nouvelle fenêtre s'ouvre.</li><li>Faites glisser cette fenêtre sur la TV, puis cliquez dedans : elle passe en plein écran. Touche Échap pour en sortir.</li></ol></div></section>
+  <aside class="col"><div class="card"><h2>Que montrer ?</h2><div class="modes">${modes.map(m => `<button class="mode ${t.mode === m[0] ? 'on' : ''}" data-a="tvmode" data-m="${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>
+    ${t.mode === 'concours' ? `<label class="field">Concours affiché${S.concours.length ? sel('tvC', 'tv.concoursId', S.concours.map(c => [c.id, c.nom]), t.concoursId) : '<span class="note">Aucun concours créé.</span>'}</label>` : ''}
+    ${t.mode === 'message' ? `<label class="field">Message<textarea id="tvMsg" data-bind="tv.message" rows="3">${esc(t.message)}</textarea></label>` : ''}
+    ${t.mode === 'auto' ? `<label class="field">Changer d'écran toutes les${sel('tvRot', 'tv.rotation', [[10, '10 secondes'], [20, '20 secondes'], [30, '30 secondes'], [60, '1 minute']], t.rotation, 'data-type="int"')}</label>` : ''}</div>
+    <div class="card"><h2>Bandeau défilant</h2><label class="check"><input type="checkbox" id="tvBandOn" data-bind="tv.bandeauOn" ${t.bandeauOn ? 'checked' : ''}> Afficher le bandeau en bas de l'écran</label><label class="field">Une information par ligne<textarea id="tvBand" data-bind="tv.bandeau" rows="4">${esc(t.bandeau)}</textarea></label></div>
+    <div class="card"><h2>Annonce éclair (10 secondes)</h2><div class="row"><label class="field grow">Texte<input id="flashTxt" data-enter="flashCustom" autocomplete="off" placeholder="Ex. Résultats dans 5 minutes"></label><button class="btn dark" data-a="flashCustom">Afficher</button></div>
+      <div class="row">${['Quine !', 'Carton plein !', 'Vérification en cours…', 'Résultats dans 5 minutes'].map(x => `<button class="btn sm" data-a="flash" data-txt="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+  </aside></div>`;
+}
+
+/* ---------- Vue : Bilan ---------- */
+function vBilan() {
+  const st = stats(), e = S.event, B = S.buvette;
+  const prodRows = st.prods.map(p => `<tr><td>${esc(p.cat)}</td><td>${esc(p.nom)}</td><td class="num">${fmtEur(p.prix)}</td><td class="num">${p.q}</td><td class="num">${fmtEur(p.t)}</td></tr>`).join('');
+  const misesRows = st.misesList.map(m => `<tr><td>${esc(m.nom)}</td><td class="num">${m.n}</td><td class="num">${fmtEur(m.mise)}</td><td class="num">${fmtEur(m.t)}</td></tr>`).join('');
+  const depRows = S.depenses.map((d, i) => `<div class="li"><span class="ln">${esc(d.lib)}</span><b class="nowrap">${fmtEur(d.mt)}</b><button class="x noprint" data-a="depDel" data-id="${esc(d.id || '')}" data-i="${i}" aria-label="Supprimer la dépense ${esc(d.lib)}">×</button></div>`).join('');
+  return `<div class="head"><div><span class="sub">${esc([e.asso, fmtDate(e.date), e.lieu].filter(Boolean).join(' · '))}</span><h1>Bilan : ${esc(e.nom)}</h1></div><div class="row noprint"><button class="btn" data-a="print">Imprimer</button><button class="btn dark" data-a="csv">Exporter pour Excel</button></div></div>
+  <div class="kpis"><div class="kpi k1"><span>Recettes</span><b>${fmtEur(st.recettes)}</b><small>buvette + inscriptions</small></div><div class="kpi k3"><span>Buvette</span><b>${fmtEur(st.total)}</b><small>${pl(st.nb, 'vente')}</small></div><div class="kpi"><span>Inscriptions</span><b>${fmtEur(st.mises)}</b><small>mises des concours</small></div><div class="kpi"><span>Dépenses</span><b>${fmtEur(st.dep)}</b><small>${pl(S.depenses.length, 'ligne')}</small></div><div class="kpi k2"><span>Résultat</span><b>${st.resultat < 0 ? '−' : ''}${fmtEur(Math.abs(st.resultat))}</b><small>recettes − dépenses</small></div></div>
+  <div class="bil">
+    <section class="card"><h2>Buvette par moyen de paiement</h2><table class="tbl"><tbody><tr><td>Espèces</td><td class="num">${fmtEur(st.modes.esp)}</td></tr><tr><td>Carte bancaire</td><td class="num">${fmtEur(st.modes.cb)}</td></tr><tr><td>Chèque</td><td class="num">${fmtEur(st.modes.chq)}</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">${fmtEur(st.total)}</td></tr></tfoot></table><p class="hint">${pl(st.nb, 'vente')}${st.annul ? ' · ' + pl(st.annul, 'vente annulée', 'ventes annulées') + ' (non comptées)' : ''}</p></section>
+    <section class="card"><h2>Caisse espèces · ${esc(B.caisse || 'cette caisse')}</h2><table class="tbl"><tbody><tr><td>Fond de caisse</td><td class="num">${fmtEur(B.fond)}</td></tr><tr><td>Ventes en espèces de cette caisse</td><td class="num">${fmtEur(st.espLocal)}</td></tr><tr><td>Espèces attendues</td><td class="num"><b data-live="attendu"></b></td></tr></tbody></table>
+      <label class="field noprint">Espèces comptées (€)<input id="bilCompt" inputmode="decimal" data-bind="buvette.comptage" data-type="eur" data-empty="null" value="${inEur(B.comptage)}" placeholder="Ex. 512,50"></label><div class="spread"><span>Écart</span><b data-live="ecart"></b></div></section>
+    <section class="card" style="grid-column:1/-1"><h2>Ventes par produit</h2>${prodRows ? `<div class="scroll"><table class="tbl"><thead><tr><th>Catégorie</th><th>Produit</th><th class="num">Prix</th><th class="num">Quantité</th><th class="num">Total</th></tr></thead><tbody>${prodRows}</tbody><tfoot><tr><td colspan="4">Total</td><td class="num">${fmtEur(st.total)}</td></tr></tfoot></table></div>` : '<p class="hint">Aucune vente.</p>'}</section>
+    <section class="card"><h2>Gobelets consignés</h2><table class="tbl"><tbody><tr><td>Gobelets vendus</td><td class="num">${st.cons.v}</td></tr><tr><td>Gobelets rendus</td><td class="num">${st.cons.r}</td></tr><tr><td>Consignes gardées (gobelets non rendus)</td><td class="num">${fmtEur(st.cons.solde)}</td></tr></tbody></table><p class="hint">Déjà compris dans le total de la buvette.</p></section>
+    <section class="card"><h2>Inscriptions aux concours</h2>${misesRows ? `<table class="tbl"><thead><tr><th>Concours</th><th class="num">Payés</th><th class="num">Mise</th><th class="num">Total</th></tr></thead><tbody>${misesRows}</tbody><tfoot><tr><td colspan="3">Total</td><td class="num">${fmtEur(st.mises)}</td></tr></tfoot></table>` : '<p class="hint">Aucun concours.</p>'}</section>
+    <section class="card" style="grid-column:1/-1"><h2>Dépenses</h2><div class="row noprint"><label class="field grow">Libellé<input id="depLib" data-enter="depAdd" autocomplete="off" placeholder="Ex. Achat des boissons"></label><label class="field">Montant (€)<input id="depMt" class="w90" style="width:130px" inputmode="decimal" data-enter="depAdd" placeholder="0,00"></label><button class="btn dark" data-a="depAdd">Ajouter</button></div>
+      ${depRows || '<p class="hint">Aucune dépense saisie.</p>'}${depRows ? `<div class="spread"><b>Total des dépenses</b><b>${fmtEur(st.dep)}</b></div>` : ''}</section>
+  </div>`;
+}
+
+/* ---------- Vue : Réglages ---------- */
+function vReglages() {
+  return `<div class="head"><div><span class="sub">Synchronisation, sauvegarde et remise à zéro</span><h1>Réglages</h1></div></div>
+  <div class="bil">
+    ${vSync()}
+    ${licCard()}
+    <section class="card"><h2>Postes et code organisateur</h2><p>Cet appareil est le poste <b>${esc((POSTES[getPoste()] || POSTES.orga).lib)}</b>. Sur les appareils des bénévoles, choisissez « Buvette », « Table de marque » ou « Loto » : ils ne verront que leur poste.</p>
+      <p class="hint">${S.pin ? 'Un code protège le poste Organisateur sur tous les appareils de la fête.' : 'Conseillé : un code pour que les bénévoles ne puissent pas passer en poste Organisateur.'}</p>
+      <div class="row"><button class="btn" data-a="poste">Changer le poste de cet appareil</button>${S.pin ? '<button class="btn" data-a="pinSet">Changer le code</button><button class="btn ghost" data-a="pinDel">Supprimer le code</button>' : '<button class="btn dark" data-a="pinSet">Choisir un code</button>'}</div></section>
+    <section class="card"><h2>Sauvegarde</h2><p>Enregistrez une copie de toutes les données (concours, loto, buvette, bilan) sur l'ordinateur ou une clé USB. À faire en fin de soirée.</p><div class="row"><button class="btn dark" data-a="expAll">Enregistrer une sauvegarde</button><button class="btn" data-a="impFile">Restaurer une sauvegarde</button></div></section>
+    <section class="card"><h2>Essayer le logiciel</h2><p>Chargez une fête d'exemple avec un concours de pétanque en cours, un concours de belote et des ventes. Vos données actuelles seront remplacées.</p><div class="row"><button class="btn" data-a="demo">Charger l'exemple</button></div></section>
+    <section class="card"><h2>Nouvelle fête</h2><p>Efface les concours, le loto, les ventes et les dépenses. Pensez à faire une sauvegarde avant.</p><div class="row"><button class="btn red" data-a="reset" data-keep="1">Nouvelle fête (garder la carte et les lots)</button><button class="btn ghost" data-a="reset">Tout effacer</button></div></section>
+    <section class="card"><h2>À propos</h2><p>Lymna Fêtes, version ${VERSION}. Conçu par Lymna.fr · contact@lymna.fr</p><p class="hint">Fonctionne sans internet. Pour compter les appareils équipés, le logiciel envoie à Lymna.fr un signal anonyme par jour, sans aucune donnée de la fête. Les données restent dans ce navigateur : utilisez toujours le même navigateur et la même adresse. Avec la synchronisation en direct, elles sont aussi copiées dans votre projet Firebase.</p></section>
+  </div>`;
+}
+
+/* ---------- Fenêtres (modales) ---------- */
+const M = {};
+function renderModal(first) {
+  const m = $('#modal');
+  if (!UI.modal) { m.hidden = true; m.innerHTML = ''; return; }
+  const a = document.activeElement, fid = !first && a && m.contains(a) ? a.id : null;
+  m.hidden = false;
+  m.innerHTML = `<div class="mbox" role="dialog" aria-modal="true">${M[UI.modal.k]()}</div>`;
+  let f = fid ? document.getElementById(fid) : null;
+  if (!f && first) f = m.querySelector('[autofocus]') || m.querySelector('input,select,textarea,button');
+  if (f) f.focus();
+}
+function openModal(o) { UI.modal = o; renderModal(true); }
+function ask(text, okLabel, fn, danger) { openModal({k: 'confirm', text, okLabel, fn, danger: danger !== false}); }
+M.confirm = () => `<h2>${esc(UI.modal.text)}</h2><div class="row end"><button class="btn ghost" data-a="close">Annuler</button><button class="btn ${UI.modal.danger ? 'red' : 'dark'}" data-a="confirmOk" autofocus>${esc(UI.modal.okLabel)}</button></div>`;
+M.nc = () => {
+  const f = UI.modal.f, ed = UI.modal.edit ? S.concours.find(c => c.id === UI.modal.edit) : null, lock = !!(ed && ed.statut !== 'inscriptions');
+  const dis = lock ? 'disabled' : '';
+  return `<h2>${ed ? 'Modifier le concours' : 'Nouveau concours'}</h2>
+  <label class="field">Nom<input id="ncNom" data-bind="ui:modal.f.nom" value="${esc(f.nom)}" placeholder="${esc(TYPES[f.type].defNom)}" autocomplete="off" autofocus></label>
+  <div class="g2">
+    <label class="field">Jeu${sel('ncType', 'ui:modal.f.type', Object.keys(TYPES).map(k => [k, TYPES[k].lib]), f.type, 'data-ch="ncType" ' + dis)}</label>
+    <label class="field">Inscriptions${sel('ncMode', 'ui:modal.f.mode', [['equipes', 'Équipes déjà formées'], ['melee', 'Joueurs seuls (mêlée)']], f.mode, 'data-ch="rmodal" ' + dis)}</label>
+    ${f.mode === 'melee' ? `<label class="field">Joueurs par équipe${sel('ncTaille', 'ui:modal.f.taille', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => [n, n === 1 ? '1 (tête-à-tête)' : n + ' joueurs']), f.taille, 'data-type="int" ' + dis)}</label>` : ''}
+    <label class="field">Déroulement${sel('ncFormat', 'ui:modal.f.format', Object.keys(FORMATS).map(k => [k, FORMATS[k]]), f.format, 'data-ch="rmodal" ' + dis)}</label>
+    ${f.format === 'manches' ? `<label class="field">Nombre de parties${sel('ncManches', 'ui:modal.f.manches', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => [n, pl(n, 'partie')]), f.manches, 'data-type="int"')}</label>` : ''}
+    <label class="field">Mise par ${f.mode === 'melee' ? 'joueur' : 'équipe'} (€)<input id="ncMise" inputmode="decimal" data-bind="ui:modal.f.mise" data-type="eur" value="${inEur(f.mise)}" placeholder="0,00"></label>
+    ${f.format !== 'elim' ? `<label class="field">Classement${sel('ncClass', 'ui:modal.f.classement', Object.keys(CLASS).map(k => [k, CLASS[k]]), f.classement)}</label>` : ''}
+  </div>
+  ${lock ? '<p class="note">Le tirage est fait : le jeu, les inscriptions et le déroulement ne peuvent plus changer.</p>' : ''}
+  <div class="row end"><button class="btn ghost" data-a="close">Annuler</button><button class="btn red" data-a="savec">${ed ? 'Enregistrer' : 'Créer le concours'}</button></div>`;
+};
+M.paste = () => {
+  const c = cur();
+  return `<h2>Coller une liste</h2><p class="hint">Un nom par ligne. Vous pouvez copier une colonne depuis Excel ou un message.</p>
+  <label class="field">Noms<textarea id="pasteTxt" data-bind="ui:modal.txt" rows="8" autofocus>${esc(UI.modal.txt || '')}</textarea></label>
+  ${c && c.mise ? `<label class="check"><input type="checkbox" id="pastePaye" data-bind="ui:modal.paye" ${UI.modal.paye ? 'checked' : ''}> Mises déjà payées</label>` : ''}
+  <div class="row end"><button class="btn ghost" data-a="close">Annuler</button><button class="btn dark" data-a="pasteOk">Ajouter</button></div>`;
+};
+M.cash = () => {
+  const tot = panierTotal(), md = UI.modal;
+  if (tot <= 0) return `<h2>${tot < 0 ? 'Rendre au client' : 'Total à 0 €'}</h2><div class="bigsum">${fmtEur(Math.abs(tot))}</div><p class="hint">${tot < 0 ? 'Rendez cette somme en espèces (retour de gobelets).' : 'Rien à encaisser.'}</p><div class="row end"><button class="btn ghost" data-a="close">Annuler</button><button class="btn dark" data-a="cashOk" autofocus>C'est fait</button></div>`;
+  const recu = md.recu === '' ? null : parseEur(md.recu);
+  const rendu = recu == null || isNaN(recu) ? null : recu - tot;
+  const bills = [500, 1000, 2000, 5000, 10000].filter(b => b > tot).slice(0, 3);
+  return `<h2>Paiement en espèces</h2><div class="spread"><span>À payer</span><span class="bigsum">${fmtEur(tot)}</span></div>
+  <span class="sub">Le client donne :</span>
+  <div class="quick"><button class="btn ${recu === tot ? 'dark' : ''}" data-a="cashq" data-v="${tot}">Compte juste</button>${bills.map(b => `<button class="btn ${recu === b ? 'dark' : ''}" data-a="cashq" data-v="${b}">${fmtEur(b)}</button>`).join('')}</div>
+  <div class="recu"><span>Reçu</span><b id="cashRecu">${md.recu === '' ? '—' : esc(md.recu) + ' €'}</b></div>
+  <div class="kp">${['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'].map(k => `<button data-a="kp" data-k="${k}" aria-label="${k === '⌫' ? 'Effacer' : k}">${k}</button>`).join('')}</div>
+  <div class="rendu ${rendu != null && rendu < 0 ? 'neg' : ''}"><span>${rendu != null && rendu < 0 ? 'Il manque' : 'À rendre'}</span><b id="cashRendu">${rendu == null ? '—' : fmtEur(Math.abs(rendu))}</b></div>
+  <div class="row end"><button class="btn ghost" data-a="close">Annuler</button><button class="btn red" id="cashOkBtn" data-a="cashOk" ${rendu != null && rendu < 0 ? 'disabled' : ''}>Encaisser</button></div>`;
+};
+M.lnext = () => {
+  const p = S.loto.parties[S.loto.idx];
+  return `<h2>Partie gagnée : ${esc(p ? p.nom : '')}</h2>
+  <label class="field">Nom du gagnant (facultatif)<input id="gagIn" data-bind="ui:modal.g" data-enter="lnextOk" autocomplete="off" value="${esc(UI.modal.g || '')}" autofocus></label>
+  <p class="hint">Les numéros sont effacés pour la partie suivante. Ils restent dans l'historique.</p>
+  <div class="row end"><button class="btn ghost" data-a="close">Annuler</button><button class="btn red" data-a="lnextOk">Passer à la partie suivante</button></div>`;
+};
+M.check = () => {
+  const md = UI.modal; let res = '';
+  if (md.done) {
+    const nums = [...new Set(String(md.txt || '').split(/[^0-9]+/).filter(Boolean).map(Number).filter(n => n >= 1 && n <= 90))];
+    const set = new Set(S.loto.tires), miss = nums.filter(n => !set.has(n));
+    res = nums.length ? `<div class="prev">${nums.map(n => `<span class="ball ${set.has(n) ? 'ok' : 'ko'}">${n}</span>`).join('')}</div><p class="verdict ${miss.length ? 'ko' : 'ok'}" id="chkVerdict">${miss.length ? 'Il manque : ' + miss.join(', ') : "Tous les numéros sont sortis : c'est gagné !"}</p>` : '<p class="hint" id="chkVerdict">Aucun numéro reconnu entre 1 et 90.</p>';
+  }
+  return `<h2>Vérifier un carton</h2>
+  <label class="field">Numéros de la ligne ou du carton<input id="chkIn" inputmode="numeric" data-bind="ui:modal.txt" data-enter="lcheckGo" value="${esc(md.txt || '')}" placeholder="Ex. 4 18 27 56 83" autocomplete="off" autofocus></label>
+  <div class="row"><button class="btn dark" data-a="lcheckGo">Vérifier</button></div>${res}
+  <div class="row end"><button class="btn ghost" data-a="close">Fermer</button></div>`;
+};
+M.pin = () => {
+  const md = UI.modal;
+  return `<h2>${md.set ? 'Choisir le code organisateur' : 'Code organisateur'}</h2><p class="hint">${md.set ? '4 à 6 chiffres. Il sera demandé sur tous les appareils de la fête pour passer en poste Organisateur.' : 'Tapez le code pour accéder à toutes les fonctions.'}</p>
+  <div class="recu"><span>Code</span><b class="pin">${md.pin ? '•'.repeat(md.pin.length) : '—'}</b></div>${md.err ? `<p class="verdict ko">${esc(md.err)}</p>` : ''}
+  <div class="kp">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(k => k ? `<button data-a="pinKey" data-k="${k}" aria-label="${k === '⌫' ? 'Effacer' : k}">${k}</button>` : '<span></span>').join('')}</div>
+  <div class="row end"><button class="btn ghost" data-a="close">Annuler</button><button class="btn red" data-a="pinOk">Valider</button></div>`;
+};
+M.tvhelp = () => `<h2>La fenêtre TV n'a pas pu s'ouvrir</h2><p>Le navigateur a bloqué la nouvelle fenêtre. Autorisez les fenêtres pop-up pour ce fichier (icône dans la barre d'adresse), puis réessayez.</p><p class="hint">Autre solution : ouvrez ce même fichier une deuxième fois et ajoutez <b>#tv</b> à la fin de l'adresse.</p><div class="row end"><button class="btn ghost" data-a="close">Fermer</button><button class="btn dark" data-a="tvhere">Afficher l'écran TV ici</button></div>`;
+
+/* ---------- Actions ---------- */
+const A = {};
+A.poste = () => { UI.choosePoste = true; UI.panier = []; render(); window.scrollTo(0, 0); };
+A.posteCancel = () => { UI.choosePoste = false; render(); };
+A.posteSet = async d => {
+  const p = d.p; if (!POSTES[p]) return;
+  if (p === 'orga' && S.pin && getPoste() !== 'orga') { openModal({k: 'pin', pin: '', then: 'orga'}); return; }
+  choosePoste(p);
+};
+function choosePoste(p) {
+  setPoste(p); UI.choosePoste = false; UI.modal = null; renderModal();
+  if (p === 'tv') { save(); location.hash = 'tv'; return; }
+  UI.view = POSTES[p].views[0]; render(); window.scrollTo(0, 0);
+  toast('Cet appareil est maintenant le poste « ' + POSTES[p].lib + ' »');
+}
+A.pinKey = d => { const md = UI.modal; if (!md || md.k !== 'pin') return; if (d.k === '⌫') md.pin = md.pin.slice(0, -1); else if (md.pin.length < 6) md.pin += d.k; md.err = ''; renderModal(); };
+A.pinOk = async () => {
+  const md = UI.modal; if (!md || md.k !== 'pin') return;
+  if (md.set) {
+    if (md.pin.length < 4) { md.err = 'Le code fait au moins 4 chiffres.'; renderModal(); return; }
+    S.pin = await pinHash(md.pin); UI.modal = null; renderModal(); commit(); toast('Code organisateur enregistré'); return;
+  }
+  if (await pinHash(md.pin) !== S.pin) { md.pin = ''; md.err = 'Code incorrect.'; renderModal(); return; }
+  choosePoste(md.then || 'orga');
+};
+A.pinSet = () => openModal({k: 'pin', pin: '', set: true});
+A.pinDel = () => ask('Supprimer le code organisateur ? Tout appareil pourra passer en poste Organisateur.', 'Supprimer', () => { S.pin = null; commit(); });
+A.close = () => { UI.modal = null; renderModal(); };
+A.confirmOk = () => { const fn = UI.modal && UI.modal.fn; UI.modal = null; renderModal(); if (fn) fn(); };
+A.rmodal = () => renderModal();
+A.go = d => { UI.view = d.v; render(); window.scrollTo(0, 0); };
+
+// Concours
+const presetOf = t => ({mode: TYPES[t].mode, taille: TYPES[t].taille, format: TYPES[t].format, manches: TYPES[t].manches, mise: TYPES[t].mise, classement: TYPES[t].classement});
+A.newc = d => { const t = TYPES[d.t] ? d.t : 'petanque'; openModal({k: 'nc', edit: null, f: Object.assign({nom: '', type: t}, presetOf(t))}); };
+A.editc = () => { const c = cur(); if (!c) return; openModal({k: 'nc', edit: c.id, f: {nom: c.nom, type: c.type, mode: c.mode, taille: c.taille, format: c.format, manches: c.manches, mise: c.mise, classement: c.classement}}); };
+A.ncType = () => { const f = UI.modal.f; Object.assign(f, presetOf(f.type)); renderModal(); };
+A.savec = () => {
+  const f = UI.modal.f;
+  const nom = String(f.nom || '').trim() || TYPES[f.type].defNom;
+  const mise = f.mise > 0 ? f.mise : 0;
+  if (UI.modal.edit) {
+    const c = S.concours.find(x => x.id === UI.modal.edit); if (!c) { A.close(); return; }
+    c.nom = nom; c.mise = mise; c.classement = f.classement;
+    if (c.statut === 'inscriptions') { c.type = f.type; c.mode = f.mode; c.taille = f.taille; c.format = f.format; }
+    c.manches = Math.max(f.manches || 1, c.format === 'manches' ? c.tours.length : 1);
+    if (c.statut === 'fini' && c.format === 'manches' && c.tours.length < c.manches) c.statut = 'jeu';
+  } else {
+    const c = {id: uid(), nom, type: f.type, mode: f.mode, taille: f.taille, format: f.format, manches: f.manches, mise, classement: f.classement, inscrits: [], equipes: [], tours: [], statut: 'inscriptions', cree: nextCree()};
+    S.concours.push(c); UI.cid = c.id; UI.ctab = 'insc'; UI.tour = -1;
+  }
+  UI.modal = null; renderModal(); commit();
+};
+A.delc = () => { const c = cur(); if (!c) return; ask(`Supprimer « ${c.nom} » et tous ses scores ?`, 'Supprimer', () => { S.concours = S.concours.filter(x => x.id !== c.id); S.concours.forEach(x => { if (x.consolanteId === c.id) x.consolanteId = null; }); if (S.tv.concoursId === c.id) S.tv.concoursId = null; UI.cid = null; commit(); toast('Concours supprimé'); }); };
+A.selc = d => { UI.cid = d.id; UI.ctab = defTab(cur()); UI.tour = -1; render(); };
+A.ctab = d => { UI.ctab = d.t; render(); };
+A.insAdd = () => {
+  const c = cur(); if (!c || c.statut !== 'inscriptions') return;
+  const n = $('#insNom'), m = $('#insMem');
+  const nom = String(n ? n.value : '').trim().replace(/\s+/g, ' ');
+  if (!nom) { toast('Écrivez un nom'); if (n) n.focus(); return; }
+  if (c.inscrits.some(i => i.nom.toLowerCase() === nom.toLowerCase())) { toast(`« ${nom} » est déjà inscrit`); n.select(); return; }
+  c.inscrits.push({id: uid(), nom, membres: m ? m.value.trim() : '', paye: c.mise ? !!UI.insPaye : true});
+  commit();
+  const f = $('#insNom'); if (f) { f.value = ''; f.focus(); }
+};
+A.insPaste = () => openModal({k: 'paste', txt: '', paye: true});
+A.pasteOk = () => {
+  const c = cur(); if (!c || c.statut !== 'inscriptions') { A.close(); return; }
+  const lines = String(UI.modal.txt || '').split(/\r?\n|;|\t/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  const have = new Set(c.inscrits.map(i => i.nom.toLowerCase())); let n = 0, dup = 0;
+  lines.forEach(nom => { if (have.has(nom.toLowerCase())) { dup++; return; } have.add(nom.toLowerCase()); c.inscrits.push({id: uid(), nom, membres: '', paye: c.mise ? !!UI.modal.paye : true}); n++; });
+  UI.modal = null; renderModal(); commit();
+  toast(pl(n, 'nom ajouté', 'noms ajoutés') + (dup ? ` · ${dup} déjà inscrit${dup > 1 ? 's' : ''}` : ''));
+};
+A.insDel = d => { const c = cur(); if (!c || c.statut !== 'inscriptions') return; c.inscrits = c.inscrits.filter(i => i.id !== d.id); commit(); };
+A.insPay = d => { const c = cur(); const i = c && c.inscrits.find(x => x.id === d.id); if (!i) return; i.paye = !i.paye; commit(); };
+A.tirer = () => {
+  const c = cur(); if (!c || (c.statut !== 'inscriptions' && c.statut !== 'tirage')) return;
+  tirerEquipes(c);
+  if (c.equipes.length < 2) { c.equipes = []; c.statut = 'inscriptions'; toast("Pas assez d'inscrits pour former 2 équipes"); render(); return; }
+  c.statut = 'tirage'; UI.ctab = 'tirage'; commit(); toast('Tirage effectué');
+};
+A.reopen = () => { const c = cur(); if (!c || c.statut !== 'tirage') return; c.statut = 'inscriptions'; c.equipes = []; UI.ctab = 'insc'; commit(); };
+A.lancer = () => {
+  const c = cur(); if (!c || c.statut !== 'tirage' || c.equipes.length < 2) return;
+  c.tours = c.format === 'poule' ? roundRobin(c) : [firstRound(c)];
+  c.statut = 'jeu'; UI.ctab = 'parties'; UI.tour = -1;
+  commit(); toast("C'est parti !");
+};
+A.tourSel = d => { UI.tour = +d.i; render(); };
+A.valm = (d, el, src) => {
+  const c = cur(); if (!c) return; const f = findM(c, d.m); if (!f) return; const m = f.m;
+  if (c.format === 'elim' && f.ti !== c.tours.length - 1) return;
+  const ia = document.getElementById('sa-' + m.id), ib = document.getElementById('sb-' + m.id);
+  const a = ia ? ia.value.trim() : '', b = ib ? ib.value.trim() : '';
+  if (a === '' || b === '') { toast('Saisissez les deux scores'); const e = a === '' ? ia : ib; if (e) e.focus(); return; }
+  const sa = Number(a), sb = Number(b);
+  if (!Number.isInteger(sa) || !Number.isInteger(sb) || sa < 0 || sb < 0) { toast('Score invalide : nombres entiers positifs uniquement'); return; }
+  if (sa === sb && c.format === 'elim') { toast("Pas d'égalité en élimination directe : saisissez le score après la belle"); return; }
+  m.sa = sa; m.sb = sb; m.fini = true;
+  if (c.format === 'elim') checkElim(c);
+  commit();
+  if (src === 'enter') { const nx = document.querySelector('.match.live .sc'); if (nx) nx.focus(); }
+};
+A.editm = d => {
+  const c = cur(); const f = c && findM(c, d.m); if (!f) return;
+  if (c.format === 'elim' && f.ti !== c.tours.length - 1) return;
+  if (c.statut === 'fini') { c.statut = 'jeu'; c.finAt = null; }
+  f.m.fini = false; UI.tour = f.ti; commit();
+  const i = document.getElementById('sa-' + f.m.id); if (i) i.focus();
+};
+A.nextTour = () => {
+  const c = cur(); if (!c || c.format !== 'manches' || c.statut !== 'jeu') return;
+  if (!tourDone(c.tours[c.tours.length - 1])) { toast('Il reste des scores à saisir'); return; }
+  c.tours.push(swissRound(c));
+  if (c.tours.length > c.manches) c.manches = c.tours.length;
+  UI.tour = c.tours.length - 1; commit(); toast(tourLabel(c, c.tours.length - 1) + ' tirée au sort');
+};
+A.endc = () => { const c = cur(); if (!c) return; c.statut = 'fini'; c.finAt = Date.now(); UI.ctab = 'classement'; commit(); toast('Concours terminé'); };
+A.delTour = () => {
+  const c0 = cur(); if (!c0 || !c0.tours.length) return;
+  const lab = tourLabel(c0, c0.tours.length - 1), cid = c0.id;
+  ask(`Annuler « ${lab} » et effacer ses scores ?`, 'Annuler ce tour', () => {
+    const c = S.concours.find(x => x.id === cid); if (!c || !c.tours.length) return;
+    c.tours.pop();
+    if (!c.tours.length) { c.statut = 'tirage'; UI.ctab = 'tirage'; }
+    else if (c.statut === 'fini') { c.statut = 'jeu'; c.finAt = null; }
+    UI.tour = -1; commit();
+  });
+};
+A.consolante = () => {
+  const c = cur(); const t = c && c.tours[0]; if (!t || !tourDone(t) || c.consolanteId) return;
+  const losers = t.matchs.filter(m => !m.bye).map(m => winnerOf(m) === m.a ? m.b : m.a);
+  if (losers.length < 2) { toast("Pas assez d'équipes pour une consolante"); return; }
+  const n = {id: uid(), nom: c.nom + ' – consolante', type: c.type, mode: 'equipes', taille: c.taille, format: 'elim', manches: 3, mise: 0, classement: c.classement,
+    inscrits: losers.map(id => { const e = team(c, id); return {id: uid(), nom: plain(c, e), membres: c.mode === 'melee' ? '' : (e.membres || ''), paye: true}; }),
+    equipes: [], tours: [], statut: 'inscriptions', cree: nextCree(), parentId: c.id};
+  S.concours.push(n); c.consolanteId = n.id; UI.cid = n.id; UI.ctab = 'tirage'; UI.tour = -1;
+  commit(); toast('Consolante créée : faites le tirage');
+};
+A.showc = d => { S.tv.mode = 'concours'; S.tv.concoursId = d.id; commit(); toast('Ce concours est affiché sur la TV'); };
+
+// Loto
+A.lnum = d => {
+  const n = +d.n, t = S.loto.tires;
+  if (!t.includes(n)) { t.push(n); commit(); return; }
+  ask(`Enlever le ${n} des numéros sortis ?`, 'Enlever', () => { const i = S.loto.tires.indexOf(n); if (i >= 0) S.loto.tires.splice(i, 1); commit(); }, false);
+};
+A.lrand = () => {
+  const set = new Set(S.loto.tires), rest = [];
+  for (let n = 1; n <= 90; n++) if (!set.has(n)) rest.push(n);
+  if (!rest.length) { toast('Tous les numéros sont sortis'); return; }
+  const n = rest[Math.floor(Math.random() * rest.length)];
+  S.loto.tires.push(n); commit(); toast('Numéro ' + n);
+};
+A.lundo = () => { const n = S.loto.tires.pop(); if (n != null) { commit(); toast(n + ' enlevé'); } };
+A.lreset = () => ask('Effacer tous les numéros de cette partie ?', 'Effacer', () => { S.loto.tires = []; commit(); });
+A.lnext = () => { if (!S.loto.tires.length) { toast('Aucun numéro sorti dans cette partie'); return; } openModal({k: 'lnext', g: ''}); };
+A.lnextOk = () => {
+  const L = S.loto, p = L.parties[L.idx] || {nom: 'Partie', lot: ''}, g = String(UI.modal && UI.modal.g || '').trim();
+  L.hist.push({nom: p.nom, lot: p.lot, tires: L.tires.slice(), gagnant: g, t: Date.now()});
+  L.idx++;
+  if (L.idx >= L.parties.length) L.parties.push({id: uid(), nom: 'Partie ' + (L.idx + 1), lot: ''});
+  L.tires = [];
+  S.tv.flash = g ? {text: 'Bravo ' + g + ' !', until: Date.now() + 8000} : null;
+  UI.modal = null; renderModal(); commit(); toast('Partie suivante : ' + L.parties[L.idx].nom);
+};
+A.ladd = () => { S.loto.parties.push({id: uid(), nom: 'Partie ' + (S.loto.parties.length + 1), lot: ''}); commit(); };
+A.ldel = d => { const i = +d.i, L = S.loto; if (i === L.idx || L.parties.length < 2) return; L.parties.splice(i, 1); if (i < L.idx) L.idx--; commit(); };
+A.lcheck = () => openModal({k: 'check', txt: '', done: false});
+A.lcheckGo = () => { UI.modal.done = true; renderModal(); };
+A.showloto = () => { S.tv.mode = 'loto'; commit(); toast('Le loto est affiché sur la TV'); };
+
+// Buvette
+A.btab = d => { UI.btab = d.t; render(); };
+A.bcat = d => { UI.bcat = d.c; render(); };
+A.add = d => {
+  const p = prod(d.id); if (!p || !p.actif) return;
+  const l = UI.panier.find(x => x.pid === p.id), q = (l ? l.q : 0) + 1;
+  if (p.stock != null && q > p.stock) { toast('Plus assez de stock pour « ' + p.nom + ' »'); return; }
+  if (l) l.q = q; else UI.panier.push({pid: p.id, q: 1});
+  render();
+};
+A.qplus = d => A.add(d);
+A.qminus = d => { const l = UI.panier.find(x => x.pid === d.id); if (!l) return; l.q--; if (l.q <= 0) UI.panier = UI.panier.filter(x => x !== l); render(); };
+A.vider = () => { UI.panier = []; render(); };
+A.pay = d => {
+  if (!UI.panier.length) return;
+  const tot = panierTotal(); if (tot <= 0) return;
+  const v = recordSale(d.m === 'chq' ? 'chq' : 'cb', null);
+  if (v) toast(`Vente enregistrée : ${fmtEur(v.total)} (${MODES[v.mode].toLowerCase()})`);
+};
+A.cash = () => { if (!UI.panier.length) return; openModal({k: 'cash', recu: ''}); };
+A.cashq = d => { UI.modal.recu = inEur(+d.v); renderModal(); };
+A.kp = d => {
+  const md = UI.modal; if (!md || md.k !== 'cash') return;
+  let r = md.recu, k = d.k;
+  if (k === '⌫') r = r.slice(0, -1);
+  else if (k === ',') { if (!r.includes(',')) r = (r || '0') + ','; }
+  else { if (r.includes(',') && r.split(',')[1].length >= 2) return; if (r.replace(',', '').length >= 7) return; r = (r === '0' ? '' : r) + k; }
+  md.recu = r; renderModal();
+};
+A.cashOk = () => {
+  const md = UI.modal; if (!md || md.k !== 'cash') return;
+  const tot = panierTotal();
+  if (tot <= 0) { UI.modal = null; renderModal(); const v = recordSale('esp', null); if (v) toast(tot < 0 ? 'Remboursement enregistré : ' + fmtEur(-tot) : 'Enregistré'); return; }
+  const recu = md.recu === '' ? tot : parseEur(md.recu);
+  if (isNaN(recu) || recu < tot) { toast('Montant reçu insuffisant'); return; }
+  UI.modal = null; renderModal();
+  const v = recordSale('esp', recu);
+  if (v) toast(recu > tot ? 'À rendre : ' + fmtEur(recu - tot) : 'Vente enregistrée : ' + fmtEur(tot));
+};
+A.undoLast = () => { const v0 = lastVente(); if (!v0) return; ask(`Annuler la vente de ${fmtEur(v0.total)} (${hhmm(v0.t)}) ?`, 'Annuler la vente', () => { const v = S.buvette.ventes.find(x => x.id === v0.id); if (!v) return; setAnnul(v, true); commit(); toast('Vente annulée'); }); };
+A.vAnnul = d => {
+  const v = S.buvette.ventes.find(x => x.id === d.id); if (!v) return;
+  if (v.annulee) { setAnnul(v, false); commit(); toast('Vente rétablie'); }
+  else ask(`Annuler la vente de ${fmtEur(v.total)} (${hhmm(v.t)}) ?`, 'Annuler la vente', () => { const w = S.buvette.ventes.find(x => x.id === d.id); if (!w) return; setAnnul(w, true); commit(); toast('Vente annulée'); });
+};
+A.padd = () => {
+  const p = {id: uid(), nom: 'Nouveau produit', prix: 100, cat: 'Autre', actif: true, stock: null, consigne: false};
+  S.buvette.produits.push(p); commit();
+  const i = document.getElementById('pnom-' + p.id); if (i) { i.focus(); i.select(); }
+};
+A.pdel = d => { const p = prod(d.id); if (!p) return; ask(`Supprimer « ${p.nom} » de la carte ?`, 'Supprimer', () => { const j = S.buvette.produits.findIndex(x => x.id === p.id); if (j >= 0) S.buvette.produits.splice(j, 1); UI.panier = UI.panier.filter(l => l.pid !== p.id); commit(); }); };
+A.pmove = d => { const P = S.buvette.produits, i = P.findIndex(x => x.id === d.id), j = i + (+d.d); if (i < 0) return; if (j < 0 || j >= P.length) return; [P[i], P[j]] = [P[j], P[i]]; commit(); };
+
+// Bilan et données
+A.depAdd = () => {
+  const l = $('#depLib'), m = $('#depMt');
+  const lib = String(l.value || '').trim(), mt = parseEur(m.value);
+  if (!lib) { toast('Écrivez un libellé'); l.focus(); return; }
+  if (isNaN(mt) || mt <= 0) { toast('Montant invalide'); m.focus(); return; }
+  S.depenses.push({id: uid(), lib, mt}); commit();
+  const nl = $('#depLib'); if (nl) { nl.value = ''; nl.focus(); }
+};
+A.depDel = d => { const i = d.id ? S.depenses.findIndex(x => x.id === d.id) : +d.i; if (i < 0 || !S.depenses[i]) return; S.depenses.splice(i, 1); commit(); };
+A.print = () => { try { window.print(); } catch (e) { toast("L'impression n'est pas possible ici"); } };
+function download(name, text, type) {
+  try {
+    const b = new Blob([text], {type}), u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 3000);
+    toast('Fichier créé : ' + name);
+  } catch (e) { toast("Le téléchargement n'est pas possible ici"); }
+}
+A.csv = () => {
+  const st = stats(), e = S.event, L = [];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const m = c => ((c || 0) / 100).toFixed(2).replace('.', ',');
+  const row = (...a) => L.push(a.map(q).join(';'));
+  row('Bilan', e.nom); row('Association', e.asso); row('Date', fmtDate(e.date)); row('Lieu', e.lieu); row('');
+  row('Synthèse'); row('Recettes buvette', m(st.total)); row('Inscriptions concours', m(st.mises)); row('Total recettes', m(st.recettes)); row('Dépenses', m(st.dep)); row('Résultat', m(st.resultat)); row('');
+  row('Buvette par paiement'); row('Espèces', m(st.modes.esp)); row('Carte', m(st.modes.cb)); row('Chèque', m(st.modes.chq)); row('Nombre de ventes', st.nb); row('Ventes annulées', st.annul); row('');
+  row('Caisse espèces'); row('Fond de caisse', m(S.buvette.fond)); row('Espèces attendues', m(st.attendu)); row('Espèces comptées', S.buvette.comptage == null ? '' : m(S.buvette.comptage)); row('');
+  row('Ventes par produit'); row('Catégorie', 'Produit', 'Prix', 'Quantité', 'Total'); st.prods.forEach(p => row(p.cat, p.nom, m(p.prix), p.q, m(p.t))); row('');
+  row('Gobelets'); row('Vendus', st.cons.v); row('Rendus', st.cons.r); row('Consignes gardées', m(st.cons.solde)); row('');
+  row('Inscriptions'); row('Concours', 'Payés', 'Mise', 'Total'); st.misesList.forEach(x => row(x.nom, x.n, m(x.mise), m(x.t))); row('');
+  row('Dépenses'); S.depenses.forEach(d => row(d.lib, m(d.mt))); row('');
+  row('Détail des ventes'); row('Heure', 'Caisse', 'Détail', 'Paiement', 'Montant', 'Statut');
+  S.buvette.ventes.forEach(v => row(hhmm(v.t), v.caisse || '', (v.lignes || []).map(l => l.q + ' x ' + l.nom).join(', '), MODES[v.mode] || v.mode, m(v.total), v.annulee ? 'annulée' : ''));
+  download(`bilan-${slug(e.nom)}-${e.date || todayISO()}.csv`, '﻿' + L.join('\r\n'), 'text/csv;charset=utf-8');
+};
+A.expVentes = () => download(`ventes-${slug(S.buvette.caisse)}-${todayISO()}.json`, JSON.stringify({type: 'lymna-fetes-ventes', caisse: S.buvette.caisse, date: todayISO(), ventes: S.buvette.ventes}), 'application/json');
+A.expAll = () => download(`sauvegarde-${slug(S.event.nom)}-${todayISO()}.json`, JSON.stringify({type: 'lymna-fetes-sauvegarde', v: 1, date: new Date().toISOString(), state: S}), 'application/json');
+A.impFile = () => { const f = $('#fileIn'); f.value = ''; f.click(); };
+function handleImport(txt) {
+  let o; try { o = JSON.parse(txt); } catch (e) { toast('Fichier illisible'); return; }
+  if (o && o.type === 'lymna-fetes-ventes' && Array.isArray(o.ventes)) {
+    const ids = new Set(S.buvette.ventes.map(v => v.id)); let n = 0;
+    o.ventes.forEach(v => {
+      if (!v || typeof v.id !== 'string' || ids.has(v.id) || !Array.isArray(v.lignes) || !MODES[v.mode]) return;
+      const lignes = v.lignes.map(l => ({pid: String(l.pid || ''), nom: String(l.nom || ''), cat: String(l.cat || 'Autre'), prix: Math.round(+l.prix) || 0, q: Math.max(0, Math.round(+l.q) || 0), consigne: !!l.consigne}));
+      S.buvette.ventes.push({id: v.id, t: +v.t || Date.now(), lignes, total: lignes.reduce((s, l) => s + l.prix * l.q, 0), mode: v.mode, recu: null, caisse: String(v.caisse || o.caisse || 'Autre caisse'), annulee: !!v.annulee});
+      ids.add(v.id); n++;
+    });
+    S.buvette.ventes.sort((a, b) => a.t - b.t);
+    commit(); toast(`${pl(n, 'vente ajoutée', 'ventes ajoutées')} depuis ${o.caisse || 'une autre caisse'}`);
+    return;
+  }
+  if (o && o.type === 'lymna-fetes-sauvegarde' && o.state) {
+    ask('Remplacer toutes les données par cette sauvegarde ?' + (SY.code ? ' La fête en ligne sera aussi modifiée sur tous les appareils.' : ''), 'Restaurer', () => { const keep = S.licence, keepP = S.pin; S = normalize(o.state); if (!S.licence) S.licence = keep; if (!S.pin) S.pin = keepP; UI.cid = null; UI.panier = []; commit(); toast('Sauvegarde restaurée'); });
+    return;
+  }
+  toast("Ce fichier n'est pas une sauvegarde Lymna Fêtes");
+}
+A.demo = () => ask("Charger l'exemple ? Les données actuelles seront remplacées." + (SY.code ? ' La fête en ligne sera aussi modifiée sur tous les appareils.' : ''), "Charger l'exemple", () => {
+  const keepL = S.licence, keepP = S.pin; S = demoState(); S.licence = keepL; S.pin = keepP; UI.cid = S.concours[0].id; UI.ctab = 'parties'; UI.tour = -1; UI.panier = []; UI.view = 'concours'; commit(); toast('Exemple chargé');
+}, false);
+A.reset = d => ask((d.keep ? 'Commencer une nouvelle fête ? Concours, loto, ventes et dépenses seront effacés.' : 'Tout effacer, y compris la carte et les prix ?') + (SY.code ? ' Pensez à arrêter la synchronisation avant, sinon la fête en ligne sera effacée sur tous les appareils.' : ''), 'Effacer', () => {
+  const old = S; S = defaultState(); S.licence = old.licence; S.pin = old.pin;
+  if (d.keep) { S.buvette.produits = old.buvette.produits; S.buvette.caisse = old.buvette.caisse; S.loto.parties = old.loto.parties.map(p => ({id: uid(), nom: p.nom, lot: p.lot})); S.event.asso = old.event.asso; S.event.lieu = old.event.lieu; S.tv.bandeau = old.tv.bandeau; }
+  UI.cid = null; UI.panier = []; UI.view = 'accueil'; commit(); toast('Nouvelle fête prête');
+});
+function demoState() {
+  const s = defaultState();
+  s.event = {nom: 'Fête de la Saint-Jean', asso: 'Comité des fêtes', date: todayISO(), lieu: 'Place du village'};
+  const noms = ['Les Boulistes', 'Tir groupé', 'Le Cochonnet', 'Les Carreaux', "Bouchon d'or", 'Les Vignerons', 'Pointeurs fous', 'Amicale du lac', 'Les Pétanqueurs', 'La Boule bleue', 'Les Copains', 'Les Rescapés'];
+  const c1 = {id: uid(), nom: 'Concours de pétanque', type: 'petanque', mode: 'equipes', taille: 2, format: 'manches', manches: 4, mise: 500, classement: 'victoires', inscrits: noms.map(n => ({id: uid(), nom: n, membres: '', paye: true})), equipes: [], tours: [], statut: 'jeu', cree: nextCree()};
+  c1.equipes = shuffle(c1.inscrits.map(i => ({id: i.id, nom: i.nom, membres: ''})));
+  c1.tours = [firstRound(c1)];
+  c1.tours[0].matchs.forEach((m, i) => { if (i < 4) { const w = Math.random() < 0.5, o = Math.floor(Math.random() * 12); m.sa = w ? 13 : o; m.sb = w ? o : 13; m.fini = true; } });
+  const joueurs = ['Marcel Delpech', 'Odette Vergnaud', 'Jean-Pierre Bouyssou', 'Christiane Mazeau', 'Roger Faucher', 'Nicole Bessière', 'Paulette Lagarde', 'André Chastanet', 'Simone Rougier', 'Gérard Peyrat', 'Huguette Lafaye', 'Michel Dufour', 'Josiane Lacoste', 'Bernard Trémoulet', 'Yvette Combes', 'Claude Magne'];
+  const c2 = {id: uid(), nom: 'Concours de belote', type: 'belote', mode: 'melee', taille: 2, format: 'manches', manches: 4, mise: 500, classement: 'points', inscrits: joueurs.map((n, i) => ({id: uid(), nom: n, membres: '', paye: i % 5 !== 2})), equipes: [], tours: [], statut: 'inscriptions', cree: nextCree()};
+  s.concours = [c1, c2];
+  s.loto.parties = [{id: uid(), nom: 'Quine', lot: 'Panier garni du terroir'}, {id: uid(), nom: 'Double quine', lot: 'Jambon sec'}, {id: uid(), nom: 'Carton plein', lot: "Bon d'achat de 200 €"}];
+  const P = s.buvette.produits, food = P.filter(p => !p.consigne && p.cat !== 'Loto'), gob = P.find(p => p.consigne && p.prix > 0);
+  s.buvette.fond = 10000;
+  const t0 = Date.now() - 3 * 3600e3;
+  for (let i = 0; i < 40; i++) {
+    const lignes = [], n = 1 + Math.floor(Math.random() * 3);
+    for (let j = 0; j < n; j++) { const p = food[Math.floor(Math.random() * food.length)]; const ex = lignes.find(l => l.pid === p.id); if (ex) ex.q++; else lignes.push({pid: p.id, nom: p.nom, cat: p.cat, prix: p.prix, q: 1, consigne: false}); }
+    if (Math.random() < 0.4) lignes.push({pid: gob.id, nom: gob.nom, cat: gob.cat, prix: gob.prix, q: 1 + Math.floor(Math.random() * 2), consigne: true});
+    s.buvette.ventes.push({id: uid(), t: t0 + i * 4 * 60e3, lignes, total: lignes.reduce((a, l) => a + l.prix * l.q, 0), mode: Math.random() < 0.65 ? 'esp' : 'cb', recu: null, caisse: 'Caisse 1', annulee: false});
+  }
+  s.depenses = [{id: uid(), lib: 'Achat des boissons', mt: 9500}, {id: uid(), lib: 'Lots du loto', mt: 4000}];
+  return s;
+}
+
+// Écran TV
+A.tvmode = d => { S.tv.mode = d.m; if (d.m === 'concours' && !S.concours.some(c => c.id === S.tv.concoursId)) S.tv.concoursId = (cur() || S.concours[0] || {}).id || null; commit(); };
+A.flash = d => { S.tv.flash = {text: d.txt, until: Date.now() + 10000}; save(); toast('Annonce affichée 10 secondes sur la TV'); };
+A.flashCustom = () => { const i = $('#flashTxt'); const t = String(i ? i.value : '').trim(); if (!t) { toast('Écrivez le texte de l\'annonce'); if (i) i.focus(); return; } A.flash({txt: t}); i.value = ''; };
+A.opentv = () => {
+  save(); let w = null;
+  try { w = window.open(location.href.split('#')[0] + '#tv', 'lymnaTV', 'width=1280,height=720'); } catch (e) { w = null; }
+  if (w) toast("Écran TV ouvert : glissez la fenêtre sur la télévision puis cliquez dedans");
+  else openModal({k: 'tvhelp'});
+};
+A.tvhere = () => { UI.modal = null; renderModal(); save(); location.hash = 'tv'; };
+A.tvexit = () => { if (window.opener && !window.opener.closed) { try { window.close(); } catch (e) { /* rien */ } } location.hash = ''; };
+
+/* ---------- Écran TV : rendu ---------- */
+function tvHead(t, s, r) { return `<div class="tv-hd"><span class="tv-wave">${WAVE}</span><span class="tv-t">${t}</span>${s ? `<span class="tv-s">${s}</span>` : ''}<span class="tv-r">${r == null ? hhmm() : r}</span></div>`; }
+function tvPage(arr, per, now) { const pages = Math.max(1, Math.ceil(arr.length / per)); const p = Math.floor(now / 10000) % pages; return {items: arr.slice(p * per, p * per + per), p, pages}; }
+function tvMatch(c, m) {
+  const A0 = team(c, m.a);
+  if (m.bye) return `<div class="tv-m bye"><span class="tt">—</span><div class="nn"><span>${esc(plain(c, A0))}</span><span class="lo">${c.format === 'poule' ? 'au repos' : c.format === 'elim' ? "qualifiée d'office" : 'exempte'}</span></div></div>`;
+  const B0 = team(c, m.b), w = winnerOf(m);
+  const la = m.fini && w && w !== m.a ? 'lo' : '', lb = m.fini && w && w !== m.b ? 'lo' : '';
+  return `<div class="tv-m ${m.fini ? '' : 'live'}"><span class="tt">${esc(TYPES[c.type].lieu[0])}${m.terrain}</span><div class="nn"><span class="${la}">${esc(plain(c, A0))}</span><span class="${lb}">${esc(plain(c, B0))}</span></div><div class="ss"><span class="${la}">${m.sa == null ? '' : m.sa}</span><span class="${lb}">${m.sb == null ? '' : m.sb}</span></div></div>`;
+}
+function tvConcours(c, now) {
+  const mel = c.mode === 'melee', nm = esc(c.nom);
+  if (c.statut === 'inscriptions') {
+    const n = c.inscrits.length, last = c.inscrits.slice(-12).reverse();
+    return tvHead(nm, 'Inscriptions ouvertes') + `<div class="tv-body tv-insc"><div class="tv-big"><b>${n}</b><span>${mel ? (n > 1 ? 'joueurs inscrits' : 'joueur inscrit') : (n > 1 ? 'équipes inscrites' : 'équipe inscrite')}</span>${c.mise ? `<em>Mise : ${fmtEur(c.mise)} par ${mel ? 'joueur' : 'équipe'}</em>` : ''}<em>Inscriptions à la table de marque</em></div><div class="tv-names">${last.map(i => `<span>${esc(i.nom)}</span>`).join('')}</div></div>`;
+  }
+  if (c.statut === 'tirage') {
+    const pg = tvPage(c.equipes, 16, now);
+    return tvHead(nm, 'Tirage au sort', pg.pages > 1 ? `Page ${pg.p + 1}/${pg.pages}` : pl(c.equipes.length, 'équipe')) + `<div class="tv-body"><div class="tv-teams">${pg.items.map(t => { const i = c.equipes.indexOf(t); return `<div class="tv-team"><b>${mel ? esc(t.nom) : 'N° ' + (i + 1)}</b><span>${mel ? (t.membres || '').split(' / ').map(esc).join('<br>') : esc(t.nom)}</span></div>`; }).join('')}</div></div>`;
+  }
+  if (c.statut === 'fini') {
+    let p1 = null, p2 = null, p3 = [];
+    if (c.format === 'elim') { const e = elimPodium(c); if (e) { p1 = e.w; p2 = e.l; p3 = e.third; } }
+    else { const st = standings(c); p1 = st[0] ? st[0].id : null; p2 = st[1] ? st[1].id : null; p3 = st[2] ? [st[2].id] : []; }
+    const n = id => id ? esc(plain(c, team(c, id))) : '—';
+    return tvHead(nm, 'Résultats') + `<div class="tv-body tv-pod"><div class="pd p2"><span class="rk">2</span><b>${n(p2)}</b></div><div class="pd p1"><span class="rk">1</span><b>${n(p1)}</b></div><div class="pd p3"><span class="rk">3</span><b>${p3.length ? p3.map(n).join('<br>') : '—'}</b></div></div>`;
+  }
+  const ti = c.tours.length - 1, t = c.tours[ti];
+  if (!t) return tvHead(nm, '') + '<div class="tv-body"></div>';
+  const ms = t.matchs.filter(m => !m.bye).concat(t.matchs.filter(m => m.bye));
+  const pg = tvPage(ms, 12, now);
+  const real = t.matchs.filter(m => !m.bye), done = real.filter(m => m.fini).length;
+  let side;
+  if (c.format === 'elim') {
+    const enLice = t.matchs.reduce((s, m) => s + (m.bye ? 1 : 2), 0);
+    side = `<div class="tv-side"><h3>${esc(tourLabel(c, ti))}</h3><div class="tv-sbig">${done}<small>/${real.length}</small></div><span class="tv-sl">rencontres terminées</span><span class="tv-sl">${enLice} équipes encore en lice</span></div>`;
+  } else {
+    const st = standings(c).slice(0, 8);
+    side = `<div class="tv-side"><h3>Classement</h3>${st.map((r, i) => `<div class="tv-cr"><b>${i + 1}</b><span>${esc(plain(c, r.t))}</span><em>${c.classement === 'points' ? r.pour + ' pts' : c.classement === 'championnat' ? r.pts + ' pts' : pl(r.V, 'victoire')}</em></div>`).join('')}</div>`;
+  }
+  return tvHead(nm, esc(tourLabel(c, ti)), (pg.pages > 1 ? `Page ${pg.p + 1}/${pg.pages} · ` : '') + `${done}/${real.length} terminées`) + `<div class="tv-body"><div class="tv-ms">${pg.items.map(m => tvMatch(c, m)).join('')}</div>${side}</div>`;
+}
+function tvLoto(s) {
+  const L = s.loto, p = L.parties[L.idx] || {nom: '', lot: ''}, t = L.tires, last = t[t.length - 1], set = new Set(t);
+  let cells = '';
+  for (let n = 1; n <= 90; n++) cells += `<span class="${n === last ? 'l' : set.has(n) ? 'o' : ''}">${n}</span>`;
+  const prev = t.slice(-5, -1).reverse().map(n => `<span>${n}</span>`).join('');
+  return `<div class="tv-hd"><span class="tv-wave">${WAVE}</span><span class="tv-t">Grand loto</span><span class="tv-s">Partie ${L.idx + 1} · ${esc(p.nom)}</span><span class="tv-r">${p.lot ? 'Lot : ' + esc(p.lot) : esc(s.event.nom)}</span></div>
+  <div class="tv-body"><div class="tv-board">${cells}</div><div class="tv-lr"><span class="tv-ll">${last ? 'Dernier numéro' : 'La partie va commencer'}</span>${last ? `<div class="tv-ball">${last}</div>` : `<div class="tv-ball empty">?</div>`}${prev ? `<span class="tv-ll2">Précédents</span><div class="tv-prev">${prev}</div>` : ''}<span class="tv-ll2">${pl(t.length, 'numéro sorti', 'numéros sortis')}</span></div></div>`;
+}
+function tvAccueil(s) {
+  const e = s.event;
+  const items = s.concours.slice(0, 5).map(c => `<div class="tv-pi"><b>${esc(c.nom)}</b><span>${esc(statutLib(c))}</span></div>`).join('');
+  const p = s.loto.parties[s.loto.idx];
+  const loto = s.loto.parties.some(x => x.lot) ? `<div class="tv-pi"><b>Loto · ${esc(p ? p.nom : '')}</b><span>${esc(p && p.lot ? 'À gagner : ' + p.lot : 'Cartons en vente à la buvette')}</span></div>` : '';
+  return `<div class="tv-acc"><div class="tv-acl">${e.asso ? `<span class="tv-as">${esc(e.asso)}</span>` : ''}<h1>${esc(e.nom)}</h1><span class="tv-ad">${esc(fmtDate(e.date))}${e.lieu ? ' · ' + esc(e.lieu) : ''}</span><span class="tv-clock">${hhmm()}</span></div><div class="tv-acr">${items || loto ? `<h3>Au programme</h3>${items}${loto}` : ''}</div></div>`;
+}
+function tvMessage(s) {
+  const m = String(s.tv.message || '').trim() || ' ';
+  const size = m.length < 20 ? 110 : m.length < 50 ? 84 : m.length < 120 ? 60 : 44;
+  return `<div class="tv-msg"><span style="font-size:${size}px">${esc(m).replace(/\n/g, '<br>')}</span></div>`;
+}
+function tvCurrent(s, now) {
+  const m = s.tv.mode;
+  if (m === 'loto') return {k: 'loto'};
+  if (m === 'message') return {k: 'message'};
+  if (m === 'accueil') return {k: 'accueil'};
+  if (m === 'concours') return {k: 'concours', id: s.tv.concoursId};
+  if (s.loto.tires.length) return {k: 'loto'};
+  const list = s.concours.filter(c => c.statut === 'jeu' || c.statut === 'tirage' || (c.statut === 'inscriptions' && c.inscrits.length) || (c.statut === 'fini' && now - (c.finAt || 0) < 2 * 3600e3)).map(c => ({k: 'concours', id: c.id}));
+  if (!list.length) return {k: 'accueil'};
+  const r = Math.max(5, +s.tv.rotation || 20) * 1000;
+  return list[Math.floor(now / r) % list.length];
+}
+function tvMain(s, now) {
+  if (!licOK()) return `<div class="tv-msg"><span style="font-size:56px">Lymna Fêtes<br><small style="font-size:30px;font-weight:500">${LIC.checking ? 'Vérification de la licence…' : 'Activez votre licence pour afficher la fête'}</small></span></div>`;
+  const scr = tvCurrent(s, now);
+  if (scr.k === 'loto') return tvLoto(s);
+  if (scr.k === 'message') return tvMessage(s);
+  if (scr.k === 'concours') { const c = s.concours.find(x => x.id === scr.id); if (c) return tvConcours(c, now); }
+  return tvAccueil(s);
+}
+function tvBand(s) {
+  const lines = String(s.tv.bandeau || '').split('\n').map(x => x.trim()).filter(Boolean);
+  if (!s.tv.bandeauOn || !lines.length) return '';
+  const one = `<span class="cp">${lines.map(l => `<span>${esc(l)}</span>`).join('<i>●</i>')}<i>●</i></span>`;
+  const dur = Math.max(14, Math.round(lines.join(' ').length * 0.28));
+  return `<div class="tv-bd"><span class="tv-bdl">INFOS</span><div class="tv-mq"><div class="tv-mqi" style="animation-duration:${dur}s">${one}${one}</div></div></div>`;
+}
+function tvFlash(s, now) { const f = s.tv.flash; return f && f.text && f.until > now ? `<div class="tv-fl"><span>${esc(f.text)}</span></div>` : ''; }
+function setH(el, h) { if (el._h !== h) { el.innerHTML = h; el._h = h; } }
+function paintTV(stage) {
+  if (!stage) return;
+  if (!stage._init) { stage.innerHTML = '<div class="tv-main"></div><div class="tv-band"></div><div class="tv-flash"></div>'; stage._init = 1; }
+  const now = Date.now(), k = stage.children;
+  setH(k[0], tvMain(S, now)); setH(k[1], tvBand(S)); setH(k[2], tvFlash(S, now));
+  if (stage.id === 'tvPrev' && stage.parentElement) { const w = stage.parentElement.clientWidth; if (w) stage.style.transform = 'scale(' + (w / 1280) + ')'; }
+}
+function layoutTV() {
+  const s = $('#tvStage'); if (!s) return;
+  const W = window.innerWidth, H = window.innerHeight, k = Math.min(W / 1280, H / 720);
+  s.style.transform = `translate(${(W - 1280 * k) / 2}px,${(H - 720 * k) / 2}px) scale(${k})`;
+}
+function initTV() {
+  const r = $('#tvroot');
+  if (!$('#tvStage')) r.innerHTML = '<div class="tv-stage" id="tvStage"></div><div class="tv-hint" id="tvHint">Cliquez pour passer en plein écran</div><button class="tv-exit" id="tvExit" data-a="tvexit" aria-label="Quitter l\'écran TV">×</button>';
+  const h = $('#tvHint'); h.classList.remove('off'); setTimeout(() => h.classList.add('off'), 6000);
+  layoutTV(); paintTV($('#tvStage'));
+  if (bc) { try { bc.postMessage({t: 'hello'}); } catch (e) { /* rien */ } }
+}
+let started = false;
+function setMode() {
+  const tv = location.hash === '#tv';
+  if (tv && !isTV && started) { save(); }
+  started = true;
+  isTV = tv;
+  document.body.classList.toggle('tvmode', isTV);
+  $('#app').hidden = isTV; $('#tvroot').hidden = !isTV;
+  if (isTV) { UI.modal = null; renderModal(); initTV(); }
+  else { try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) { /* rien */ } render(); }
+}
+
+/* ---------- Synchronisation en direct entre appareils (Firebase) ----------
+   Chaque information est rangée à part dans Firestore (une vente, un match, un réglage…) :
+   deux appareils qui modifient des choses différentes ne s'écrasent jamais.
+   Sans réseau, tout continue sur l'appareil ; les changements partent dès le retour du réseau,
+   même si le logiciel a été fermé entre-temps (la dernière version envoyée est mémorisée). */
+// Projet Firebase de Lymna.fr (ces clés sont publiques par nature ; la sécurité vient des règles Firestore).
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDdfbl_DDbK1dgnqeHnag1wiFsFnaWF2Nk",
+  authDomain: "lymna-fetes.firebaseapp.com",
+  projectId: "lymna-fetes",
+  storageBucket: "lymna-fetes.firebasestorage.app",
+  messagingSenderId: "299399081775",
+  appId: "1:299399081775:web:ab00338fb4e912dd1bbbda"
+};
+const SYNC_KEY = 'lymnaFetes.sync';
+const FB_VER = '10.12.2';
+const FB_BASES = ['https://www.gstatic.com/firebasejs/' + FB_VER + '/', 'https://cdn.jsdelivr.net/npm/firebase@' + FB_VER + '/'];
+const bootTV = location.hash === '#tv';
+function loadSY() {
+  try {
+    const o = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null');
+    if (o && typeof o === 'object') return {cfg: o.cfg || null, code: o.code || null, base: o.base && typeof o.base === 'object' ? o.base : {}, join: o.join || null};
+  } catch (e) { /* rien */ }
+  return {cfg: null, code: null, base: {}, join: null};
+}
+let SY = loadSY();
+function saveSY() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); } catch (e) { /* rien */ } }
+const fbCfg = () => SY.cfg || FIREBASE_CONFIG;
+const SYN = {redo: false, started: false, leader: false, st: 'off', err: '', db: null, ev: null, unsub: [], R: null, infl: {}, release: null, remoteInfo: null, gen: 0};
+function resetR() { SYN.R = {g: {}, c: {}, v: {}, ok: {g: false, c: false, v: false}, cache: {g: true, c: true, v: true}}; }
+resetR();
+
+// L'état est mis à plat : une clé par information synchronisée, valeur = texte JSON.
+function flat(s) {
+  const F = {}, put = (k, v) => { if (v !== undefined) F[k] = JSON.stringify(v); };
+  ['event', 'tv', 'loto', 'depenses', 'licence', 'pin'].forEach(k => put('g/' + k, s[k]));
+  put('g/produits', s.buvette.produits);
+  s.concours.forEach(c => {
+    Object.keys(c).forEach(f => { if (f !== 'tours') put('c/' + c.id + '/f_' + f, c[f]); });
+    (c.tours || []).forEach((t, ti) => {
+      put('c/' + c.id + '/t_' + ti, {n: t.n});
+      t.matchs.forEach((m, mi) => put('c/' + c.id + '/m_' + ti + '_' + m.id, Object.assign({}, m, {_o: mi})));
+    });
+  });
+  s.buvette.ventes.forEach(v => put('v/' + v.id, v));
+  return F;
+}
+function unflat(F, loc) {
+  const P = k => { try { return JSON.parse(F[k]); } catch (e) { return undefined; } };
+  const s = {v: 1, event: P('g/event'), tv: P('g/tv'), loto: P('g/loto'), depenses: P('g/depenses') || [], licence: P('g/licence') || null, pin: P('g/pin') || null, concours: [], maj: Date.now(),
+    buvette: {produits: P('g/produits') || loc.buvette.produits, ventes: [], fond: loc.buvette.fond, caisse: loc.buvette.caisse, comptage: loc.buvette.comptage}};
+  const C = {};
+  Object.keys(F).forEach(k => {
+    const p = k.split('/');
+    if (p[0] === 'v') { const v = P(k); if (v && v.id) s.buvette.ventes.push(v); }
+    else if (p[0] === 'c') {
+      const x = C[p[1]] || (C[p[1]] = {f: {}, t: {}, m: {}}), f = p.slice(2).join('/');
+      if (f.startsWith('f_')) x.f[f.slice(2)] = P(k);
+      else if (f.startsWith('t_')) x.t[+f.slice(2)] = P(k);
+      else if (f.startsWith('m_')) { const q = f.split('_'), ti = +q[1]; (x.m[ti] || (x.m[ti] = [])).push(P(k)); }
+    }
+  });
+  Object.keys(C).forEach(id => {
+    const x = C[id]; if (!x.f.id) return;
+    const c = x.f; c.tours = [];
+    for (let i = 0; x.t[i]; i++) {
+      const ms = (x.m[i] || []).filter(Boolean).sort((a, b) => (a._o || 0) - (b._o || 0));
+      ms.forEach(m => { delete m._o; });
+      c.tours.push({n: x.t[i].n || i + 1, matchs: ms});
+    }
+    s.concours.push(c);
+  });
+  s.concours.sort((a, b) => ((a.cree || 0) - (b.cree || 0)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  s.buvette.ventes.sort((a, b) => (a.t || 0) - (b.t || 0));
+  return normalize(s);
+}
+function sameFlat(A, B) {
+  const ka = Object.keys(A); if (ka.length !== Object.keys(B).length) return false;
+  for (const k of ka) if (A[k] !== B[k]) return false;
+  return true;
+}
+function pendingCount() {
+  if (!SY.code) return 0;
+  const F = flat(S), B = SY.base; let n = 0;
+  for (const k in F) if (F[k] !== B[k]) n++;
+  for (const k in B) if (!(k in F)) n++;
+  return n;
+}
+
+// Affichage de l'état de la synchro
+function syncInfo() {
+  if (!SY.code) return storeOk ? {c: 'loc', t: 'Sur cet appareil · tout est enregistré'} : {c: 'bad', t: 'Enregistrement impossible : faites une sauvegarde'};
+  if (!SYN.leader) return SYN.remoteInfo || {c: '', t: 'En direct · fête ' + SY.code};
+  if (SYN.st === 'err') return {c: 'bad', t: 'Synchro en erreur : voir Réglages'};
+  if (SY.join || SYN.st === 'connexion') return {c: 'off', t: 'Connexion à la fête ' + SY.code + '…'};
+  const n = pendingCount(), R = SYN.R, offline = SYN.st !== 'ok' || R.cache.g || R.cache.c || R.cache.v;
+  if (offline) return {c: 'off', t: n ? `Hors ligne · ${n} modification${n > 1 ? 's' : ''} en attente` : 'Hors ligne · à jour'};
+  return n ? {c: '', t: 'En direct · envoi en cours…'} : {c: '', t: 'En direct · fête ' + SY.code};
+}
+function statusHtml() { const i = syncInfo(); return `<span class="syncst ${i.c}" data-syncst><i></i><span>${esc(i.t)}</span></span>`; }
+function paintStatus() {
+  const i = syncInfo();
+  document.querySelectorAll('[data-syncst]').forEach(el => { el.className = 'syncst ' + i.c; el.lastElementChild.textContent = i.t; });
+  const d = $('#syncDetail'); if (d) d.textContent = SYN.err || '';
+  if (SYN.leader && bc) { try { bc.postMessage({t: 'sync', i}); } catch (e) { /* rien */ } }
+}
+
+// Chargement du SDK Firebase (seulement si la synchro est activée)
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = src; sc.async = false;
+    sc.onload = () => res(); sc.onerror = () => { sc.remove(); rej(new Error('Chargement impossible : ' + src)); };
+    document.head.appendChild(sc);
+  });
+}
+async function loadFB() {
+  const have = () => window.firebase && window.firebase.firestore && window.firebase.auth;
+  if (have()) return;
+  for (const b of FB_BASES) {
+    try {
+      if (!window.firebase) await loadScript(b + 'firebase-app-compat.js');
+      if (!window.firebase.auth) await loadScript(b + 'firebase-auth-compat.js');
+      if (!window.firebase.firestore) await loadScript(b + 'firebase-firestore-compat.js');
+      if (have()) return;
+    } catch (e) { /* serveur suivant */ }
+  }
+  throw new Error('sdk');
+}
+function syncErr(e) {
+  const code = String(e && e.code || ''), m = String(e && e.message || e || '');
+  if (/network|unavailable|failed-precondition/i.test(code) || /network/i.test(m)) {
+    SYN.st = 'horsligne'; paintStatus();
+    const gen = SYN.gen; setTimeout(() => { if (gen === SYN.gen && SYN.leader && SYN.st !== 'ok') connect(); }, 20000);
+    return;
+  }
+  let t = 'Erreur de synchronisation : ' + (m || code);
+  if (/permission/i.test(code + m)) t = "Accès refusé par Firebase : vérifiez les règles Firestore (voir l'aide ci-dessous).";
+  else if (/operation-not-allowed|admin-restricted/i.test(code)) t = 'Activez la connexion « Anonyme » dans Firebase : Authentication, Méthodes de connexion.';
+  else if (/api-key|invalid-api-key|projectId|app\/no-options/i.test(code + m)) t = 'Configuration Firebase invalide : recollez-la dans Réglages.';
+  SYN.st = 'err'; SYN.err = t; paintStatus();
+  if (UI.view === 'reglages' && !isTV) render();
+}
+async function connect() {
+  const gen = SYN.gen;
+  SYN.st = 'connexion'; SYN.err = ''; paintStatus();
+  try { await loadFB(); } catch (e) {
+    if (gen !== SYN.gen) return;
+    SYN.st = 'horsligne'; paintStatus();
+    setTimeout(() => { if (gen === SYN.gen && SYN.leader && SYN.st !== 'ok') connect(); }, 30000);
+    return;
+  }
+  if (gen !== SYN.gen) return;
+  try {
+    const fb = window.firebase;
+    if (!SYN.db) {
+      const app = fb.apps && fb.apps.length ? fb.app() : fb.initializeApp(fbCfg());
+      SYN.db = fb.firestore(app);
+      try { await SYN.db.enablePersistence({synchronizeTabs: true}); } catch (e) { /* cache disque indisponible : la sauvegarde locale prend le relais */ }
+    }
+    await fb.auth().signInAnonymously();
+  } catch (e) { if (gen === SYN.gen) syncErr(e); return; }
+  if (gen !== SYN.gen) return;
+  listen();
+}
+function stopListeners() { SYN.unsub.forEach(u => { try { u(); } catch (e) { /* rien */ } }); SYN.unsub = []; }
+function listen() {
+  stopListeners(); resetR();
+  SYN.ev = SYN.db.collection('fetes').doc(SY.code);
+  const opt = {includeMetadataChanges: true};
+  SYN.unsub.push(SYN.ev.collection('data').doc('general').onSnapshot(opt, d => { SYN.R.g = d.exists ? d.data() : {}; SYN.R.ok.g = true; SYN.R.cache.g = d.metadata.fromCache; onRemote(); }, syncErr));
+  SYN.unsub.push(SYN.ev.collection('concours').onSnapshot(opt, qs => { const c = {}; qs.forEach(d => { c[d.id] = d.data(); }); SYN.R.c = c; SYN.R.ok.c = true; SYN.R.cache.c = qs.metadata.fromCache; onRemote(); }, syncErr));
+  SYN.unsub.push(SYN.ev.collection('ventes').onSnapshot(opt, qs => { const v = {}; qs.forEach(d => { v[d.id] = d.data(); }); SYN.R.v = v; SYN.R.ok.v = true; SYN.R.cache.v = qs.metadata.fromCache; onRemote(); }, syncErr));
+  SYN.st = 'ok'; paintStatus();
+}
+function remoteFlat() {
+  const F = {}, R = SYN.R;
+  Object.keys(R.g).forEach(f => { if (typeof R.g[f] === 'string') F['g/' + f] = R.g[f]; });
+  Object.keys(R.c).forEach(id => { const d = R.c[id]; Object.keys(d).forEach(f => { if (typeof d[f] === 'string') F['c/' + id + '/' + f] = d[f]; }); });
+  Object.keys(R.v).forEach(id => { if (R.v[id] && typeof R.v[id].j === 'string') F['v/' + id] = R.v[id].j; });
+  return F;
+}
+function onRemote() {
+  const R = SYN.R;
+  if (!(R.ok.g && R.ok.c && R.ok.v)) return;
+  if (saveT) { SYN.redo = true; return; } // une saisie locale part dans un instant : on refait la fusion juste après
+  const Fr = remoteFlat();
+  if (SY.join === 'join') {
+    if (R.cache.g || R.cache.c || R.cache.v) { paintStatus(); return; } // on attend la réponse du serveur
+    if (!Fr['g/event']) {
+      const code = SY.code; stopSync(); SY.code = null; SY.join = null; SY.base = {}; saveSY();
+      SYN.err = 'Aucune fête trouvée avec le code ' + code + '. Vérifiez le code.'; toast(SYN.err); if (!isTV) render(); return;
+    }
+    const Fl = flat(S), M = Object.assign({}, Fr);
+    Object.keys(Fl).forEach(k => { if (k.startsWith('v/') && !(k in M)) M[k] = Fl[k]; }); // les ventes de cet appareil sont gardées
+    SY.base = Object.assign({}, Fr); SY.join = null; saveSY();
+    applyMerged(M); push(); toast('Fête ' + SY.code + ' rejointe : tout est à jour');
+    return;
+  }
+  if (SY.join === 'create') { SY.base = {}; SY.join = null; saveSY(); push(); return; }
+  // Tant que le serveur n'a pas répondu (démarrage, coupure), le cache peut être vide ou incomplet :
+  // on ne l'utilise jamais pour retirer des données, on se contente d'envoyer les changements locaux.
+  if (R.cache.g || R.cache.c || R.cache.v) { push(); return; }
+  const Fl = flat(S), B = SY.base, M = {};
+  const keys = new Set(Object.keys(Fr).concat(Object.keys(Fl), Object.keys(B)));
+  keys.forEach(k => { const v = Fl[k] !== B[k] ? Fl[k] : Fr[k]; if (v !== undefined) M[k] = v; });
+  if (!sameFlat(M, Fl)) applyMerged(M);
+  push();
+}
+function applyMerged(M) {
+  if (sameFlat(M, flat(S))) return;
+  const n = unflat(M, S);
+  n.maj = Math.max(Date.now(), (S.maj || 0) + 1);
+  S = n;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storeOk = true; } catch (e) { storeOk = false; }
+  if (bc) { try { bc.postMessage({t: 'state', s: S}); } catch (e) { /* rien */ } }
+  if (isTV) { paintTV($('#tvStage')); licenceMaybeChanged(); return; }
+  UI.panier = UI.panier.filter(l => prod(l.pid));
+  if (UI.modal && UI.modal.k === 'cash') renderModal(); // les autres fenêtres restent ouvertes telles quelles
+  render(true);
+  licenceMaybeChanged();
+}
+function push() {
+  if (!SYN.leader || !SYN.db || !SYN.ev || !SY.code || SY.join || SYN.st === 'err') { paintStatus(); return; }
+  const Fl = flat(S), B = SY.base, ops = [];
+  for (const k in Fl) if (Fl[k] !== B[k] && SYN.infl[k] !== Fl[k]) ops.push([k, Fl[k]]);
+  for (const k in B) if (!(k in Fl) && SYN.infl[k] !== null) ops.push([k, null]);
+  if (!ops.length) { paintStatus(); return; }
+  const liveC = new Set(); for (const k in Fl) if (k[0] === 'c') liveC.add(k.split('/')[1]);
+  const del = window.firebase.firestore.FieldValue.delete(), gone = new Set(), writes = [];
+  ops.forEach(([k, v]) => {
+    const p = k.split('/');
+    if (p[0] === 'g') writes.push(b => b.set(SYN.ev.collection('data').doc('general'), {[p[1]]: v === null ? del : v}, {merge: true}));
+    else if (p[0] === 'v') { const ref = SYN.ev.collection('ventes').doc(p[1]); writes.push(b => { if (v === null) b.delete(ref); else b.set(ref, {j: v}); }); }
+    else if (p[0] === 'c') {
+      const ref = SYN.ev.collection('concours').doc(p[1]);
+      if (v === null && !liveC.has(p[1])) { if (!gone.has(p[1])) { gone.add(p[1]); writes.push(b => b.delete(ref)); } }
+      else writes.push(b => b.set(ref, {[p.slice(2).join('/')]: v === null ? del : v}, {merge: true}));
+    }
+  });
+  ops.forEach(([k, v]) => { SYN.infl[k] = v; });
+  const commits = [];
+  for (let i = 0; i < writes.length; i += 400) { const b = SYN.db.batch(); writes.slice(i, i + 400).forEach(w => w(b)); commits.push(b.commit()); }
+  const code = SY.code;
+  Promise.all(commits).then(() => {
+    if (SY.code !== code) return;
+    ops.forEach(([k, v]) => { if (SYN.infl[k] === v) { if (v === null) delete SY.base[k]; else SY.base[k] = v; delete SYN.infl[k]; } });
+    saveSY(); paintStatus();
+  }).catch(e => { ops.forEach(([k, v]) => { if (SYN.infl[k] === v) delete SYN.infl[k]; }); syncErr(e); });
+  paintStatus();
+}
+function stopSync() {
+  SYN.gen++; stopListeners(); SYN.ev = null; SYN.infl = {}; SYN.st = 'off'; SYN.started = false; SYN.leader = false;
+  if (SYN.release) { SYN.release(); SYN.release = null; }
+  resetR();
+}
+// Une seule fenêtre par appareil parle à Firebase ; les autres suivent par la synchro entre fenêtres.
+function startSync() {
+  if (SYN.started || !SY.code || !fbCfg() || bootTV) { paintStatus(); return; }
+  SYN.started = true; const gen = SYN.gen;
+  const go = () => { if (gen !== SYN.gen) return; SYN.leader = true; connect(); };
+  if (navigator.locks && navigator.locks.request) {
+    navigator.locks.request('lymna-fetes-sync', () => new Promise(res => { if (gen !== SYN.gen) { res(); return; } SYN.release = res; go(); })).catch(() => go());
+  } else go();
+  paintStatus();
+}
+function genCode() {
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = new Uint32Array(8);
+  try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < 8; i++) r[i] = Math.floor(Math.random() * 1e9); }
+  const c = Array.from(r, x => A[x % A.length]).join('');
+  return c.slice(0, 4) + '-' + c.slice(4);
+}
+function parseCfg(txt) {
+  const o = {}, re = /(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId|measurementId)["']?\s*:\s*["']([^"']+)["']/g;
+  let m; while ((m = re.exec(String(txt || '')))) o[m[1]] = m[2];
+  return o.apiKey && o.projectId && o.appId ? o : null;
+}
+const RULES = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /fetes/{code}/{document=**} {
+      allow read: if request.auth != null && code.matches('^[A-Z2-9]{4}-[A-Z2-9]{4}$');
+    }
+    match /fetes/{code}/{coll}/{doc} {
+      allow write: if request.auth != null
+        && code.matches('^[A-Z2-9]{4}-[A-Z2-9]{4}$')
+        && coll in ['data', 'concours', 'ventes']
+        && (request.resource == null || request.resource.data.keys().size() < 400);
+    }
+  }
+}`;
+function syncHelp() {
+  return `<details><summary>Mise en place de Firebase (une seule fois)</summary><ol>
+    <li>Console Firebase, votre projet : ouvrez « Firestore Database » et créez la base (mode production, région europe-west).</li>
+    <li>« Authentication », « Méthodes de connexion » : activez « Anonyme ».</li>
+    <li>Firestore, onglet « Règles » : collez les règles ci-dessous, puis « Publier ».</li>
+    <li>« Paramètres du projet », « Vos applications » : ajoutez une application Web et copiez le bloc firebaseConfig.</li>
+  </ol><pre class="rules-code">${esc(RULES)}</pre></details>`;
+}
+function vSync() {
+  const cfg = fbCfg();
+  const intro = `<p>Reliez plusieurs appareils (PC, tablette, téléphone) à la même fête : buvette, scores et écran TV se mettent à jour partout en direct. Il faut internet sur place (box 4G ou partage de connexion d'un téléphone). Sans réseau, tout continue sur l'appareil et repart tout seul au retour du réseau.</p>`;
+  if (!cfg) {
+    return `<section class="card" style="grid-column:1/-1"><h2>Synchronisation en direct</h2>${intro}
+      <label class="field">Configuration Firebase<textarea id="fbCfgTxt" rows="6" placeholder="Collez ici le bloc firebaseConfig copié depuis la console Firebase"></textarea></label>
+      <div class="row"><button class="btn red" data-a="syncCfg">Enregistrer la configuration</button></div>${syncHelp()}</section>`;
+  }
+  if (!SY.code) {
+    return `<section class="card" style="grid-column:1/-1"><h2>Synchronisation en direct</h2>${intro}
+      ${SYN.err ? `<p class="note">${esc(SYN.err)}</p>` : ''}
+      <div class="row"><button class="btn red" data-a="syncCreate">Mettre cette fête en ligne</button></div>
+      <div class="row"><label class="field grow">Ou rejoindre une fête avec son code<input id="joinCode" data-enter="syncJoin" autocomplete="off" placeholder="Ex. ABCD-2345" style="text-transform:uppercase"></label><button class="btn dark" data-a="syncJoin">Rejoindre</button></div>
+      <p class="hint">Configuration Firebase : projet ${esc(cfg.projectId || '')}.${SY.cfg ? ' <button class="lnk" data-a="syncCfgDel">Changer de configuration</button>' : ''}</p>${syncHelp()}</section>`;
+  }
+  return `<section class="card" style="grid-column:1/-1"><h2>Synchronisation en direct</h2>
+    <div class="spread"><div class="col" style="gap:4px"><span class="sub">Code de la fête</span><span class="code" id="syncCode">${esc(SY.code)}</span></div>${statusHtml()}</div>
+    <p>Sur chaque autre appareil : ouvrez Lymna Fêtes, puis Réglages, « Rejoindre », et tapez ce code.</p>
+    <p class="hint">Donnez un nom différent à chaque caisse (Buvette, onglet Caisse) pour que le comptage des espèces reste juste.</p>
+    <p class="note" id="syncDetail" ${SYN.err ? '' : 'hidden'}>${esc(SYN.err)}</p>
+    <div class="row"><button class="btn" data-a="copyCode">Copier le code</button><button class="btn ghost" data-a="syncStop">Arrêter la synchronisation</button></div>${syncHelp()}</section>`;
+}
+A.syncCfg = () => {
+  const o = parseCfg(($('#fbCfgTxt') || {}).value);
+  if (!o) { toast('Configuration non reconnue : il faut au moins apiKey, projectId et appId'); return; }
+  SY.cfg = o; saveSY(); render(); toast('Configuration Firebase enregistrée');
+};
+A.syncCfgDel = () => ask('Effacer la configuration Firebase de cet appareil ?', 'Effacer', () => { SY.cfg = null; saveSY(); render(); });
+A.syncCreate = () => ask("Mettre cette fête en ligne ? Vous recevrez un code pour relier les autres appareils.", 'Mettre en ligne', () => {
+  stopSync(); SY.code = genCode(); SY.base = {}; SY.join = 'create'; SYN.err = ''; saveSY(); startSync(); render(); toast('Fête en ligne : code ' + SY.code);
+}, false);
+A.syncJoin = () => {
+  const v = String(($('#joinCode') || {}).value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (v.length !== 8) { toast('Le code fait 8 caractères, par exemple ABCD-2345'); return; }
+  const code = v.slice(0, 4) + '-' + v.slice(4);
+  ask(`Rejoindre la fête ${code} ? Les données de cet appareil seront remplacées par celles de la fête ; ses ventes sont gardées et ajoutées.`, 'Rejoindre', () => {
+    stopSync(); SY.code = code; SY.base = {}; SY.join = 'join'; SYN.err = ''; saveSY(); startSync(); render();
+  }, false);
+};
+A.syncStop = () => ask('Arrêter la synchronisation sur cet appareil ? Les données restent ici.', 'Arrêter', () => {
+  stopSync(); SY.code = null; SY.base = {}; SY.join = null; saveSY(); render(); toast('Synchronisation arrêtée');
+});
+A.copyCode = () => {
+  try { navigator.clipboard.writeText(SY.code).then(() => toast('Code copié : ' + SY.code), () => toast('Code : ' + SY.code)); }
+  catch (e) { toast('Code : ' + SY.code); }
+};
+window.addEventListener('online', () => { if (SYN.leader && SYN.st !== 'ok') connect(); paintStatus(); });
+window.addEventListener('offline', () => paintStatus());
+
+
+/* ---------- Licence ----------
+   Clé signée par Lymna.fr (ECDSA P-256), vérifiée sur l'appareil, même sans internet.
+   Format : LF1.<données>.<signature>. Licence Événement = 3 jours consécutifs ; Pass Saison = 12 mois.
+   Après la fin de la licence, le bilan et la sauvegarde restent accessibles. */
+const LIC_PUB = {kty: 'EC', crv: 'P-256', x: '2c0Yc2xe3yCdmmsFo7jPF7TESO1c3IHKgWqB5ZbQerc', y: 'iDY9PJtTIBMqdQ4ZKSwAV_FkLMXHfVp0tuxifhTqxzQ'};
+const LIC_KEY = 'lymnaFetes.licence';
+const LIC_TYPES = {E: 'Licence Événement', S: 'Pass Saison'};
+const LIC = {checking: true, key: null, p: null, seen: null};
+function b64uDec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+const cleanKey = k => String(k || '').replace(/\s+/g, '');
+async function verifyKey(key) {
+  try {
+    const m = cleanKey(key).match(/^LF1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
+    if (!m || !window.crypto || !crypto.subtle) return null;
+    const pub = await crypto.subtle.importKey('jwk', LIC_PUB, {name: 'ECDSA', namedCurve: 'P-256'}, false, ['verify']);
+    const ok = await crypto.subtle.verify({name: 'ECDSA', hash: 'SHA-256'}, pub, b64uDec(m[2]), new TextEncoder().encode(m[1]));
+    if (!ok) return null;
+    const p = JSON.parse(new TextDecoder().decode(b64uDec(m[1])));
+    if (!p || !LIC_TYPES[p.t] || !/^\d{4}-\d{2}-\d{2}$/.test(p.d) || !/^\d{4}-\d{2}-\d{2}$/.test(p.f)) return null;
+    return p;
+  } catch (e) { return null; }
+}
+// Date de référence de la licence : jamais plus tôt que le jour le plus récent déjà vu sur cet appareil,
+// pour qu'une licence terminée ne se rouvre pas en reculant l'horloge de l'ordinateur.
+const VU_KEY = 'lymnaFetes.vu';
+function licToday() {
+  const t = todayISO(); let v = null;
+  try { v = localStorage.getItem(VU_KEY); } catch (e) { /* rien */ }
+  if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v) || t > v) { try { localStorage.setItem(VU_KEY, t); } catch (e) { /* rien */ } return t; }
+  return v;
+}
+function licStatus() {
+  if (LIC.checking) return {s: 'checking'};
+  if (!LIC.p) return {s: 'none'};
+  const t = licToday();
+  if (t < LIC.p.d) return {s: 'avant', p: LIC.p};
+  if (t > LIC.p.f) return {s: 'expire', p: LIC.p};
+  return {s: 'ok', p: LIC.p};
+}
+const licOK = () => licStatus().s === 'ok';
+function licDays(p) { const a = p.f.split('-').map(Number), d = new Date(a[0], a[1] - 1, a[2]), n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((d - n) / 864e5); }
+// Choisit la meilleure clé valable parmi celle de la fête (synchronisée) et celle de l'appareil.
+async function recheckLicence() {
+  let dev = null; try { dev = localStorage.getItem(LIC_KEY); } catch (e) { /* rien */ }
+  const cands = [...new Set([S.licence, dev].filter(Boolean).map(cleanKey))];
+  LIC.seen = S.licence || null;
+  let best = null, bestP = null;
+  const t = licToday();
+  for (const k of cands) {
+    const p = await verifyKey(k); if (!p) continue;
+    const score = (x) => (t >= x.d && t <= x.f ? 2 : t < x.d ? 1 : 0);
+    if (!bestP || score(p) > score(bestP) || (score(p) === score(bestP) && p.f > bestP.f)) { best = k; bestP = p; }
+  }
+  LIC.checking = false; LIC.key = best; LIC.p = bestP;
+  document.body.dataset.lic = licStatus().s;
+  if (best) {
+    try { localStorage.setItem(LIC_KEY, best); } catch (e) { /* rien */ }
+    if (S.licence !== best && !isTV) { S.licence = best; LIC.seen = best; save(); }
+  }
+  if (isTV) paintTV($('#tvStage')); else render();
+}
+function licenceMaybeChanged() { if ((S.licence || null) !== LIC.seen) recheckLicence(); }
+function licLine(p) {
+  return `${LIC_TYPES[p.t]} · ${esc(p.a)} · ${p.d === p.f ? 'le ' + esc(fmtDate(p.d)) : 'du ' + esc(fmtDate(p.d)) + ' au ' + esc(fmtDate(p.f))}`;
+}
+function vLicence() {
+  const ls = licStatus();
+  if (ls.s === 'checking') return `<div class="card"><p>Vérification de la licence…</p></div>`;
+  let msg = '';
+  if (ls.s === 'none') msg = "Entrez la clé de licence reçue par e-mail pour utiliser Lymna Fêtes.";
+  if (ls.s === 'avant') msg = `Votre ${LIC_TYPES[ls.p.t]} commence le ${esc(fmtDate(ls.p.d))}. Le logiciel s'ouvrira ce jour-là.`;
+  if (ls.s === 'expire') msg = `Votre ${LIC_TYPES[ls.p.t]} est ${ls.p.t === 'S' ? 'terminé' : 'terminée'} depuis le ${esc(fmtDate(ls.p.f))}. Le bilan et la sauvegarde restent accessibles.`;
+  const join = fbCfg() && !SY.code ? `<div class="card"><h2>Rejoindre une fête déjà en ligne</h2><p class="hint">Un autre appareil de votre association a déjà la licence et a mis la fête en ligne ? Tapez son code : la licence arrive avec la fête.</p>
+    <div class="row"><label class="field grow">Code de la fête<input id="joinCode" data-enter="syncJoin" autocomplete="off" placeholder="Ex. ABCD-2345" style="text-transform:uppercase"></label><button class="btn dark" data-a="syncJoin">Rejoindre</button></div></div>` : '';
+  return `<div class="head"><div><span class="sub">Licence</span><h1>${ls.s === 'expire' ? 'Licence terminée' : ls.s === 'avant' ? 'Licence à venir' : 'Activez Lymna Fêtes'}</h1></div></div>
+  <div class="bil"><div class="col">
+    <div class="card"><p>${msg}</p>${ls.p ? `<p class="note">${licLine(ls.p)}</p>` : ''}
+      <label class="field">Clé de licence<textarea id="licKey" rows="4" placeholder="LF1.xxxxxxxx…" spellcheck="false" style="font-family:monospace;font-size:13px"></textarea></label>
+      <div class="row"><button class="btn red" data-a="licAct">Activer la licence</button>${ls.s === 'expire' ? '<button class="btn" data-a="go" data-v="bilan">Voir le bilan</button><button class="btn ghost" data-a="go" data-v="reglages">Sauvegarde</button>' : ''}</div></div>
+    ${join}</div>
+    <div class="card"><h2>Pas encore de licence ?</h2>
+      <div class="li"><span class="ln">Licence Événement<small>3 jours consécutifs aux dates de votre fête, appareils illimités</small></span><b class="nowrap">19 €</b></div>
+      <div class="li"><span class="ln">Pass Saison<small>Fêtes illimitées pendant 12 mois, mises à jour et assistance</small></span><b class="nowrap">99 € / an</b></div>
+      <div class="li"><span class="ln">Mise en route sur place<small>Installation, branchement de la TV et prise en main avec vos bénévoles</small></span><b class="nowrap">49 €</b></div>
+      <p>Commandez sur <a href="/store/lymna-fetes/#tarifs" style="color:var(--cy)"><b>lymna.fr/store/lymna-fetes</b></a> : paiement par carte, la clé arrive par e-mail dans la minute. Une question : <b>contact@lymna.fr</b>.</p>
+      <p class="hint">TVA non applicable, art. 293 B du CGI.</p></div>
+  </div>`;
+}
+function licCard() {
+  const ls = licStatus();
+  return `<section class="card"><h2>Licence</h2>${ls.p ? `<p>${licLine(ls.p)}</p>` : '<p>Aucune licence active.</p>'}
+    ${ls.s === 'ok' ? `<p class="hint">${licDays(ls.p) === 0 ? 'Dernier jour aujourd\'hui.' : 'Encore ' + pl(licDays(ls.p) + 1, 'jour') + ' d\'utilisation.'}</p>` : ''}
+    <label class="field">Nouvelle clé de licence<textarea id="licKey" rows="3" placeholder="LF1.xxxxxxxx…" spellcheck="false" style="font-family:monospace;font-size:13px"></textarea></label>
+    <div class="row"><button class="btn dark" data-a="licAct">Activer cette clé</button></div></section>`;
+}
+A.licAct = async () => {
+  const k = cleanKey(($('#licKey') || {}).value);
+  if (!k) { toast('Collez la clé de licence reçue par e-mail'); return; }
+  const p = await verifyKey(k);
+  if (!p) { toast("Cette clé n'est pas valable. Vérifiez qu'elle a été copiée en entier."); return; }
+  const t = licToday();
+  try { localStorage.setItem(LIC_KEY, k); } catch (e) { /* rien */ }
+  S.licence = k; LIC.seen = k; LIC.key = k; LIC.p = p; LIC.checking = false;
+  document.body.dataset.lic = licStatus().s;
+  if (UI.licScreen) UI.view = 'accueil';
+  commit();
+  toast(t < p.d ? 'Clé enregistrée : elle sera active le ' + fmtDate(p.d) : t > p.f ? 'Cette licence est déjà terminée' : (p.t === 'S' ? 'Pass Saison activé' : 'Licence Événement activée') + '. Bonne fête !');
+};
+
+/* ---------- Événements ---------- */
+document.addEventListener('click', e => {
+  if (e.target.id === 'modal') { A.close(); return; }
+  const el = e.target.closest('[data-a]');
+  if (!el || el.disabled) return;
+  const f = A[el.dataset.a];
+  if (f) { e.preventDefault(); f(el.dataset, el, 'click'); }
+});
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset) return;
+  if (el.dataset.bind && el.type !== 'checkbox' && el.tagName !== 'SELECT') bind(el);
+  if (el.dataset.score) {
+    const c = cur(); const f = c && findM(c, el.dataset.m);
+    if (f && !f.m.fini) { const v = el.value.trim() === '' ? null : parseInt(el.value, 10); f.m[el.dataset.score] = v == null || isNaN(v) ? null : Math.max(0, v); pend.push({cid: c.id, mid: f.m.id, f: el.dataset.score, v: f.m[el.dataset.score]}); saveSoon(); }
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'fileIn') { const file = el.files && el.files[0]; if (!file) return; const rd = new FileReader(); rd.onload = () => handleImport(String(rd.result)); rd.onerror = () => toast('Lecture du fichier impossible'); rd.readAsText(file); return; }
+  if (!el.dataset) return;
+  if (el.dataset.bind && (el.type === 'checkbox' || el.tagName === 'SELECT')) bind(el);
+  if (el.dataset.ch && A[el.dataset.ch]) A[el.dataset.ch](el.dataset, el);
+});
+document.addEventListener('keydown', e => {
+  if (isTV) { if (e.key === 'Escape' && !document.fullscreenElement && !window.opener) location.hash = ''; return; }
+  if (UI.modal && UI.modal.k === 'cash' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (/^[0-9]$/.test(e.key)) { A.kp({k: e.key}); e.preventDefault(); return; }
+    if (e.key === ',' || e.key === '.') { A.kp({k: ','}); e.preventDefault(); return; }
+    if (e.key === 'Backspace') { A.kp({k: '⌫'}); e.preventDefault(); return; }
+    if (e.key === 'Enter') { A.cashOk(); e.preventDefault(); return; }
+  }
+  if (UI.modal && UI.modal.k === 'pin' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (/^[0-9]$/.test(e.key)) { A.pinKey({k: e.key}); e.preventDefault(); return; }
+    if (e.key === 'Backspace') { A.pinKey({k: '⌫'}); e.preventDefault(); return; }
+    if (e.key === 'Enter') { A.pinOk(); e.preventDefault(); return; }
+  }
+  if (e.key === 'Escape' && UI.modal) { A.close(); return; }
+  if (e.key === 'Enter') {
+    const el = e.target;
+    if (el && el.dataset && el.dataset.enter && A[el.dataset.enter]) { e.preventDefault(); A[el.dataset.enter](el.dataset, el, 'enter'); }
+  }
+});
+$('#tvroot').addEventListener('click', e => {
+  if (e.target.closest('#tvExit')) return;
+  try { if (!document.fullscreenElement) { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } else { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } } catch (err) { /* plein écran refusé */ }
+});
+let mvT = 0;
+document.addEventListener('mousemove', () => { if (!isTV) return; document.body.classList.add('mv'); clearTimeout(mvT); mvT = setTimeout(() => document.body.classList.remove('mv'), 2500); });
+window.addEventListener('resize', () => { if (isTV) layoutTV(); else { const p = $('#tvPrev'); if (p) paintTV(p); } });
+window.addEventListener('hashchange', setMode);
+window.addEventListener('beforeunload', () => { if (!isTV) { clearTimeout(saveT); save(); } });
+/* Plusieurs fenêtres sur le même ordinateur (ex. buvette sur un écran, concours sur l'autre) :
+   chaque fenêtre reprend aussitôt les changements faits dans l'autre, pour ne jamais les écraser. */
+function adopt(s) {
+  if (!s || typeof s !== 'object') return;
+  if (isTV) { S = normalize(s); paintTV($('#tvStage')); if (SYN.leader) push(); licenceMaybeChanged(); return; }
+  if ((s.maj || 0) <= (S.maj || 0)) return;
+  const mine = pend; clearTimeout(saveT); saveT = 0; pend = [];
+  S = normalize(s);
+  mine.forEach(o => {
+    try {
+      if (o.path) setPath(S, o.path, o.v);
+      else { const c = S.concours.find(x => x.id === o.cid), f = c && findM(c, o.mid); if (f && !f.m.fini) f.m[o.f] = o.v; }
+    } catch (e) { /* chemin disparu */ }
+  });
+  if (mine.length) save();
+  UI.panier = UI.panier.filter(l => prod(l.pid));
+  if (UI.modal && UI.modal.k === 'cash') renderModal();
+  render(true);
+  if (SYN.leader) push();
+  licenceMaybeChanged();
+}
+if (bc) bc.onmessage = e => {
+  const d = e.data || {};
+  if (d.t === 'state') adopt(d.s);
+  else if (d.t === 'hello' && !isTV) { try { bc.postMessage({t: 'state', s: S}); } catch (err) { /* rien */ } }
+  else if (d.t === 'sync' && !SYN.leader) { SYN.remoteInfo = d.i; paintStatus(); }
+};
+window.addEventListener('storage', e => {
+  if (e.key === KEY && e.newValue) { try { adopt(JSON.parse(e.newValue)); } catch (err) { /* rien */ } }
+  if (e.key === SYNC_KEY && !bootTV) {
+    const o = loadSY(), changed = o.code !== SY.code || JSON.stringify(o.cfg) !== JSON.stringify(SY.cfg);
+    if (SYN.leader && !changed) return; // la fenêtre qui synchronise garde sa propre copie
+    SY = o; if (changed) { stopSync(); startSync(); if (!isTV) render(); } else paintStatus();
+  }
+});
+setInterval(() => { if (isTV) paintTV($('#tvStage')); else { const p = $('#tvPrev'); if (p) paintTV(p); } }, 1000);
+
+/* ---------- Démarrage ---------- */
+setMode();
+startSync();
+recheckLicence();
+if (getPoste() === 'tv' && !isTV) location.hash = 'tv'; // appareil dédié à la télévision : il démarre directement sur l'écran TV
+// Compteur d'utilisation pour Lymna.fr : un signal par appareil et par jour, sans aucune donnée de la fête ni donnée personnelle.
+(function signal() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  let vu = null, deja = null; try { vu = localStorage.getItem('lymnaFetes.signal'); deja = localStorage.getItem('lymnaFetes.installe'); } catch (e) { return; }
+  const t = todayISO(); if (vu === t) return;
+  setTimeout(() => {
+    const b = new URLSearchParams({n: deja ? '0' : '1', l: licOK() ? '1' : '0'});
+    fetch('/fetes-public.php', {method: 'POST', body: b, credentials: 'omit', keepalive: true}).then(r => {
+      if (r.status === 204) { try { localStorage.setItem('lymnaFetes.signal', t); localStorage.setItem('lymnaFetes.installe', '1'); } catch (e) { /* rien */ } }
+    }).catch(() => {});
+  }, 4000);
+})();
+setInterval(() => { if (!LIC.checking && document.body.dataset.lic !== licStatus().s) { if (isTV) paintTV($('#tvStage')); else render(); } }, 60000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lymna.fr — Sites Web IA, Automatisations & Applications sur Mesure</title>
+  <meta name="description" content="Lymna.fr conçoit des sites web intelligents, automatise vos tâches administratives et commerciales, et développe vos applications métier et divertissement sur mesure. Basé en Dordogne, partout en France." />
+  <meta name="theme-color" content="#050810" />
+  <link rel="canonical" href="https://lymna.fr/" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Lymna.fr" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lymna.fr — Sites Web IA, Automatisations & Applications sur Mesure" />
+  <meta property="og:description" content="Propulsez votre activité grâce aux sites web pilotés par l'IA, à l'automatisation des devis/relances et aux applications sur mesure." />
+  <meta property="og:url" content="https://lymna.fr/" />
+  <meta property="og:image" content="https://lymna.fr/assets/og.jpg?v=2" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=2" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" />
+
+  <!-- Polices Space Grotesk, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+
+  <!-- Firebase Compat & Pont Central Lymna.fr -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="/assets/firebase-bridge.js"></script>
+  <script>
+    if (!window.getLymnaFirestore) {
+      window.LYMNA_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyAxjWlsEYprSAVqDJOVECYBceJvqgThIe4",
+        authDomain: "lymna-c469f.firebaseapp.com",
+        projectId: "lymna-c469f",
+        storageBucket: "lymna-c469f.firebasestorage.app",
+        messagingSenderId: "300354545407",
+        appId: "1:300354545407:web:28183808184a7bceeb4eca"
+      };
+      window.getLymnaFirestore = function () {
+        try {
+          if (typeof window.firebase === "undefined") return null;
+          const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(window.LYMNA_FIREBASE_CONFIG);
+          return firebase.firestore(app);
+        } catch (e) { return null; }
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #050810;
+      --neon-cyan: #00F2FE;
+      --neon-blue: #00C6FF;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(0, 242, 254, 0.11), transparent 38%),
+        radial-gradient(circle at 85% 28%, rgba(16, 185, 129, 0.07), transparent 36%),
+        radial-gradient(circle at 50% 75%, rgba(0, 198, 255, 0.06), transparent 45%);
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .grid-bg {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    .text-neon { color: #00F2FE; }
+    .text-mute { color: #94a3b8; }
+
+    .glass {
+      background: rgba(10, 16, 32, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* En-tête solide pour éliminer tout carré visible autour du logo */
+    .header-solid {
+      background: rgba(5, 8, 16, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(14, 22, 42, 0.86) 0%, rgba(8, 13, 26, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 242, 254, 0.48);
+      box-shadow: 0 24px 48px -18px rgba(0, 242, 254, 0.24);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00F2FE 0%, #00C6FF 100%);
+      color: #050810;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 30px -8px rgba(0, 242, 254, 0.5);
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(0, 242, 254, 0.55);
+      background: rgba(0, 242, 254, 0.08);
+      color: #00F2FE;
+    }
+
+    .lym-input {
+      background: rgba(5, 8, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #f8fafc;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lym-input:focus {
+      outline: none;
+      border-color: #00F2FE;
+      box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.14);
+    }
+
+    /* Fusion parfaite du fond sombre de l'image avec le fond #050810 */
+    .logo-seamless {
+      mix-blend-mode: lighten;
+      filter: brightness(1.08) contrast(1.22);
+    }
+
+    .dd { position: relative; }
+    .dd .menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      padding-top: 0.75rem;
+      min-width: 270px;
+      z-index: 60;
+    }
+    .dd:hover .menu, .dd:focus-within .menu { display: block; }
+    .dd .menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.95rem;
+      border-radius: 0.8rem;
+      font-size: 0.875rem;
+      color: #e2e8f0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .dd .menu a:hover {
+      background: rgba(0, 242, 254, 0.12);
+      color: #00F2FE;
+    }
+
+    input[type="range"].lym-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+    input[type="range"].lym-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #00F2FE;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 242, 254, 0.8);
+      border: 2px solid #050810;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+  </style>
+<!-- Tailwind CSS compilé (remplace cdn.tailwindcss.com, déconseillé en production) -->
+  <link rel="stylesheet" href="/assets/accueil.css?v=4" />
+</head>
+<body class="grid-bg min-h-screen flex flex-col justify-between antialiased">
+
+  <div id="site-toast" class="fixed top-28 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl glass border-cyan-400/50 text-xs font-semibold text-white shadow-2xl"></div>
+
+  <!-- EN-TÊTE FIXE -->
+  <header class="fixed left-0 right-0 z-50 header-solid" style="top:0;padding-top:env(safe-area-inset-top,0px);border-radius:0 0 1.5rem 1.5rem">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 h-[86px] sm:h-[94px] flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 group shrink-0" aria-label="Lymna.fr, accueil">
+        <img
+          src="/assets/logo-lymna.png?v=2"
+          alt="Lymna.fr"
+          width="690" height="335"
+          class="h-[62px] sm:h-[72px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+        />
+        <span style="display:none" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white">Lymna<span class="text-neon">.fr</span></span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm text-slate-200" aria-label="Navigation principale">
+        <div class="dd">
+          <button type="button" class="hover:text-neon transition-colors inline-flex items-center gap-1" aria-haspopup="true">
+            Solutions <span class="text-xs text-neon">▾</span>
+          </button>
+          <div class="menu">
+            <div class="glass rounded-2xl p-2 grid gap-0.5 shadow-2xl">
+              <a href="/sites/"><span>Sites Web IA</span><span class="text-[11px] font-mono text-neon">299 €+</span></a>
+              <a href="/automatisations/"><span>Automatisations</span><span class="text-[11px] font-mono text-neon">499 €+</span></a>
+              <a href="/applications/"><span>Applications métier</span><span class="text-[11px] font-mono text-neon">699 €+</span></a>
+              <a href="/divertissement/"><span>Applications divertissement</span><span class="text-[11px] font-mono text-slate-400">Jeux &amp; Musique</span></a>
+              <a href="/marketing/"><span>Marketing &amp; Communication</span><span class="text-[11px] font-mono text-slate-400">Image &amp; Local</span></a>
+              <a href="/maintenance/"><span>Maintenance &amp; Suivi</span><span class="text-[11px] font-mono text-emerald-400">29 €/m+</span></a>
+            </div>
+          </div>
+        </div>
+        <a class="hover:text-neon transition-colors" href="#simulateur">Simulateur</a>
+        <a class="hover:text-neon transition-colors" href="/tarifs/">Tarifs</a>
+        <a class="hover:text-neon transition-colors" href="/store/">Store</a>
+        <a class="hover:text-neon transition-colors" href="/actualites/">Actualités IA</a>
+        <a class="hover:text-neon transition-colors" href="#rdv">Visio 30 min</a>
+        <a class="hover:text-neon transition-colors" href="#contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#rdv" class="btn-secondary hidden xl:inline-flex rounded-full px-4 py-2.5 text-xs">
+          📅 Réserver une visio
+        </a>
+        <a href="#contact" class="btn-primary hidden sm:inline-flex rounded-full px-5 py-2.5 text-sm">
+          Auditer mon projet
+        </a>
+        <button id="burger" type="button" class="lg:hidden p-2.5 rounded-xl border border-white/10 text-white" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile" class="hidden lg:hidden px-5 pb-6 flex-col gap-3.5 text-sm text-slate-200 border-t border-white/10 pt-4" aria-label="Navigation mobile">
+      <a href="/sites/" class="hover:text-neon">Sites Web IA</a>
+      <a href="/automatisations/" class="hover:text-neon">Automatisations Admin &amp; Commerciales</a>
+      <a href="/applications/" class="hover:text-neon">Applications métier</a>
+      <a href="/divertissement/" class="hover:text-neon">Applications divertissement</a>
+      <a href="/marketing/" class="hover:text-neon">Marketing &amp; Communication</a>
+      <a href="/maintenance/" class="hover:text-neon">Maintenance &amp; Accompagnement</a>
+      <a href="/store/" class="hover:text-neon">Store : nos applications</a>
+      <a href="/actualites/" class="hover:text-neon">Actualités IA</a>
+      <a href="/tarifs/" class="hover:text-neon">Tarifs</a>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <a href="#rdv" class="btn-secondary rounded-full py-2.5 text-xs text-center">📅 Visio 30 min</a>
+        <a href="#contact" class="btn-primary rounded-full py-2.5 text-xs text-center">Auditer mon projet</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- 1. SECTION HÉRO -->
+    <section class="mx-auto max-w-7xl px-5 pt-36 sm:pt-40 pb-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="live-availability-text" class="font-mono font-semibold text-emerald-300">2 places disponibles ce mois-ci</span>
+            <span class="text-slate-500">•</span>
+            <span class="text-slate-300">Dordogne &amp; France entière</span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] text-white leading-[1.08] tracking-tight">
+            Propulsez votre activité avec des <span class="text-neon">sites web IA</span> et des <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-400">outils sur mesure</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-mute max-w-2xl leading-relaxed">
+            Lymna.fr conçoit des sites vitrines rapides qui convertissent vos visiteurs, automatise vos devis, factures et relances 24h/24, et développe vos applications métier privées sans abonnements lourds.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#contact" class="btn-primary rounded-full px-7 py-4 text-sm sm:text-base shadow-lg">
+              Démarrer mon projet →
+            </a>
+            <a href="#rdv" class="btn-secondary rounded-full px-6 py-4 text-sm sm:text-base">
+              📅 Échanger 30 min en visio
+            </a>
+          </div>
+
+          <div class="pt-4 grid grid-cols-3 gap-4 max-w-xl border-t border-white/10">
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-white">299&nbsp;€</div>
+              <div class="text-xs text-mute">Site vitrine IA à partir de</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-neon">24h/24</div>
+              <div class="text-xs text-mute">Devis, RDV &amp; relances auto</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-emerald-400">100 %</div>
+              <div class="text-xs text-mute">Interlocuteur dédié en France</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4 animate-float border-cyan-400/30 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-1.5 font-mono text-[11px] text-slate-400">lymna.engine • v2026</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono text-[10px] font-bold">● ACTIF</span>
+            </div>
+
+            <!-- Chiffres réels, mis à jour automatiquement (moteur.php et rdv.php?libres) -->
+            <div class="space-y-2.5 text-xs">
+              <a href="/store/" class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3 hover:border-purple-400/70 transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-base">🎛️</span>
+                  <div>
+                    <div class="font-bold text-white">Applications du Store</div>
+                    <div id="eng-applis-noms" class="text-[11px] text-mute">VoltDJ, Lymna Caisse, Lymna Fêtes…</div>
+                  </div>
+                </div>
+                <span class="font-mono text-purple-300 font-bold whitespace-nowrap"><span id="eng-applis">5</span> applis</span>
+              </a>
+
+              <a href="#rdv" class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3 hover:border-emerald-400/70 transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-base">📅</span>
+                  <div>
+                    <div class="font-bold text-white">Visio découverte · 30 min</div>
+                    <div class="text-[11px] text-mute">Créneaux libres sur les 7 prochains jours</div>
+                  </div>
+                </div>
+                <span class="font-mono text-emerald-400 font-bold whitespace-nowrap"><span id="eng-creneaux">…</span> créneaux</span>
+              </a>
+
+              <div id="eng-projets-ligne" class="hidden p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-base">🚀</span>
+                  <div>
+                    <div class="font-bold text-white">Projets Lymna en cours</div>
+                    <div class="text-[11px] text-mute">Nos propres applis &amp; outils en développement</div>
+                  </div>
+                </div>
+                <span class="font-mono text-neon font-bold whitespace-nowrap"><span id="eng-projets">…</span> <span id="eng-projets-mot">projets</span></span>
+              </div>
+
+              <a id="eng-nouv-ligne" href="/actualites/" class="hidden p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-amber-400/40 transition items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-base">🆕</span>
+                  <div class="min-w-0">
+                    <div class="font-bold text-white">Dernière nouveauté</div>
+                    <div id="eng-nouv-titre" class="text-[11px] text-mute truncate">…</div>
+                  </div>
+                </div>
+                <span id="eng-nouv-date" class="font-mono text-amber-300 font-bold whitespace-nowrap text-xs">…</span>
+              </a>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-[11px] text-mute">⚡ Chargement de cette page</div>
+                  <div class="font-mono text-neon font-bold mt-1"><span id="eng-vitesse">…</span></div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-[11px] text-mute">💬 Délai de réponse</div>
+                  <div class="font-mono text-emerald-400 font-bold mt-1">sous 24 h</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-cyan-500/15 to-emerald-500/10 border border-cyan-400/30 flex items-center justify-between gap-3">
+              <div class="text-xs">
+                <div class="font-bold text-white">Audit gratuit de votre site actuel</div>
+                <div class="text-[11px] text-slate-300">Comparatif PDF + maquette de refonte</div>
+              </div>
+              <a href="#contact" class="px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs shrink-0 hover:opacity-90">
+                Demander →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NOS 6 PÔLES D'EXPERTISE -->
+    <section id="solutions" class="mx-auto max-w-7xl px-5 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-neon font-semibold">Nos 6 Pôles d’Expertise</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            Une approche modulaire pour moderniser votre entreprise
+          </h2>
+        </div>
+        <a href="/tarifs/" class="btn-secondary rounded-full px-5 py-2.5 text-xs">
+          Consulter tous les tarifs →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-xl">🌐</span>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-cyan-500/10 text-neon font-semibold">Dès 299 €</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Sites Web Automatisés</h3>
+            <p class="text-sm text-mute leading-relaxed">
+              Création sur mesure ou refonte complète : des vitrines modernes, ultra-rapides et pilotées par l’IA pour transformer vos visiteurs en clients.
+            </p>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-1">
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> Design sur mesure &amp; 100 % mobile-first</li>
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> SEO technique &amp; référencement local Google</li>
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> Prise de RDV et qualification de prospects intégrées</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <a href="/sites/" class="text-neon font-semibold hover:underline">Voir le détail du pôle →</a>
+            <button type="button" onclick="selectProjectCategory('Création / Refonte de Site Web')" class="text-slate-300 hover:text-white font-medium">Chiffrer</button>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xl">⚡</span>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 font-semibold">Dès 499 €</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Automatisation Admin &amp; Commerciale</h3>
+            <p class="text-sm text-mute leading-relaxed">
+              Éliminez les tâches répétitives et fluidifiez votre gestion quotidienne grâce à des workflows fiables actifs 24h/24.
+            </p>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-1">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Génération de devis, factures &amp; relances impayés</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Synchronisation agenda, e-mails &amp; suivi prospects</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Lecture et classement automatique de documents</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <a href="/automatisations/" class="text-emerald-400 font-semibold hover:underline">Voir le détail du pôle →</a>
+            <button type="button" onclick="selectProjectCategory('Automatisation Admin & Commerciale')" class="text-slate-300 hover:text-white font-medium">Chiffrer</button>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-xl">📊</span>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-sky-500/10 text-sky-300 font-semibold">Dès 699 €</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Applications Privées Métiers</h3>
+            <p class="text-sm text-mute leading-relaxed">
+              Vos propres logiciels internes, légers, sécurisés et adaptés à 100 % à votre terrain, sans abonnements mensuels lourds.
+            </p>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-1">
+              <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Tableaux de bord de pilotage en temps réel</li>
+              <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Portails clients, suivi de chantiers ou d’équipes</li>
+              <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Données maîtrisées et hébergement souverain</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <a href="/applications/" class="text-sky-400 font-semibold hover:underline">Voir le détail du pôle →</a>
+            <button type="button" onclick="selectProjectCategory('Application Privée Sur-Mesure')" class="text-slate-300 hover:text-white font-medium">Chiffrer</button>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-xl">🎮</span>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 font-semibold">Jeux &amp; Audio</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Applications Divertissement</h3>
+            <p class="text-sm text-mute leading-relaxed">
+              Jeux de réflexion, applications scolaires ludiques et logiciels musicaux créatifs (comme notre console DJ <strong>VoltDJ</strong>).
+            </p>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-1">
+              <li class="flex items-center gap-2"><span class="text-purple-400">✓</span> Prototypes jouables rapides &amp; jeux sur navigateur</li>
+              <li class="flex items-center gap-2"><span class="text-purple-400">✓</span> Applications éducatives &amp; révisions interactives</li>
+              <li class="flex items-center gap-2"><span class="text-purple-400">✓</span> Outils audio, karaoké &amp; création musicale</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <a href="/divertissement/" class="text-purple-400 font-semibold hover:underline">Voir le détail du pôle →</a>
+            <button type="button" onclick="selectProjectCategory('Application Divertissement')" class="text-slate-300 hover:text-white font-medium">Chiffrer</button>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-xl">🎨</span>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 font-semibold">Image &amp; Local</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Marketing &amp; Communication</h3>
+            <p class="text-sm text-mute leading-relaxed">
+              Une identité cohérente, des contenus qui donnent envie et une visibilité locale forte sur Google et les réseaux sociaux.
+            </p>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-1">
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Logo, charte graphique &amp; supports imprimés</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Fiche Google Business, avis clients &amp; SEO local</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Visuels réseaux sociaux, vidéos courtes &amp; emailing</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <a href="/marketing/" class="text-amber-400 font-semibold hover:underline">Voir le détail du pôle →</a>
+            <button type="button" onclick="selectProjectCategory('Marketing & Communication')" class="text-slate-300 hover:text-white font-medium">Chiffrer</button>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-xl">🛡️</span>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-teal-500/10 text-teal-300 font-semibold">29 € à 149 €/m</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Maintenance &amp; Accompagnement</h3>
+            <p class="text-sm text-mute leading-relaxed">
+              Gardez votre site ou votre application à jour, sécurisé et évolutif avec un interlocuteur dédié à vos côtés après la mise en ligne.
+            </p>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-1">
+              <li class="flex items-center gap-2"><span class="text-teal-400">✓</span> Mises à jour, sécurité HTTPS &amp; sauvegardes auto</li>
+              <li class="flex items-center gap-2"><span class="text-teal-400">✓</span> Modifications de textes, photos et tarifs incluses</li>
+              <li class="flex items-center gap-2"><span class="text-teal-400">✓</span> 3 formules claires : Essentiel, Confort, Sérénité</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <a href="/maintenance/" class="text-teal-400 font-semibold hover:underline">Comparer les formules →</a>
+            <button type="button" onclick="selectProjectCategory('Maintenance & accompagnement')" class="text-slate-300 hover:text-white font-medium">Souscrire</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STORE LYMNA.FR -->
+    <section id="store" class="mx-auto max-w-7xl px-5 py-14">
+      <div class="glass rounded-3xl p-6 sm:p-10 overflow-hidden relative" style="border-color:rgba(0,242,254,.25)">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="text-neon text-sm font-semibold">Store Lymna.fr</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Nos applications, prêtes à l’emploi</h2>
+            <p class="text-slate-300 mt-3">Des logiciels créés par Lymna.fr en Dordogne : à acheter, installer et utiliser tout de suite, avec une assistance humaine.</p>
+          </div>
+          <a href="/store/" class="btn-primary rounded-full px-6 py-3 text-sm font-semibold self-start lg:self-auto">Visiter le Store →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+          <a href="/store/musique/" class="group rounded-2xl overflow-hidden border border-white/10 hover:border-violet-400/70 transition bg-slate-950/60">
+            <div class="aspect-[16/9] overflow-hidden"><img src="/store/voltdj/img/vignette.webp" alt="Aperçu de VoltDJ" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></div>
+            <div class="p-5"><p class="text-white font-display font-bold text-lg">🎧 Applications musicales</p><p class="text-slate-400 text-sm mt-1">VoltDJ, la console DJ à deux platines · 9,90 €</p></div>
+          </a>
+          <a href="/store/restauration/" class="group rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-400/70 transition bg-slate-950/60">
+            <div class="aspect-[16/9] overflow-hidden"><img src="/store/lymna-caisse/img/02b_caisse_propre.webp" alt="Aperçu de Lymna Caisse" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></div>
+            <div class="p-5"><p class="text-white font-display font-bold text-lg">🍽️ Restauration &amp; commerce</p><p class="text-slate-400 text-sm mt-1">Lymna Caisse, la caisse tactile pour restaurants</p></div>
+          </a>
+          <a href="/store/famille/" class="group rounded-2xl overflow-hidden border border-white/10 hover:border-emerald-400/70 transition bg-slate-950/60">
+            <div class="aspect-[16/9] overflow-hidden grid grid-cols-2"><img src="/images/cap-sur-la-6e.webp" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" style="object-position:center 30%"><img src="/images/quiz-famille-tv.webp" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" style="object-position:center 30%"></div>
+            <div class="p-5"><p class="text-white font-display font-bold text-lg">🎲 Famille &amp; éducation</p><p class="text-slate-400 text-sm mt-1">Cap sur la 6e et Quiz Famille TV · gratuits</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SIMULATEUR INTERACTIF -->
+    <section id="simulateur" class="mx-auto max-w-6xl px-5 py-14">
+      <div class="glass rounded-3xl p-6 sm:p-10 border-cyan-400/25">
+        <div class="max-w-2xl mb-8">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-neon font-semibold">Simulateur Instantané</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1.5">
+            Estimez le budget de votre projet en 20 secondes
+          </h2>
+          <p class="text-sm text-mute mt-2">
+            Sélectionnez votre besoin principal et les options souhaitées pour obtenir une première fourchette transparente (TVA non applicable, art. 293 B du CGI).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <label class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2.5">1. Type de réalisation</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="sim-type-buttons">
+                <button type="button" onclick="setSimType('site', 299, 'Création / Refonte de Site Web')" data-sim="site" class="sim-type-btn p-3.5 rounded-2xl border border-cyan-400 bg-cyan-500/15 text-left transition">
+                  <div class="font-display font-bold text-sm text-white">Site Web IA</div>
+                  <div class="text-[11px] text-neon font-mono mt-0.5">Base 299 €</div>
+                </button>
+                <button type="button" onclick="setSimType('auto', 499, 'Automatisation Admin & Commerciale')" data-sim="auto" class="sim-type-btn p-3.5 rounded-2xl border border-white/10 bg-white/[0.02] text-left transition hover:border-white/25">
+                  <div class="font-display font-bold text-sm text-white">Automatisation</div>
+                  <div class="text-[11px] text-mute font-mono mt-0.5">Base 499 €</div>
+                </button>
+                <button type="button" onclick="setSimType('app', 699, 'Application Privée Sur-Mesure')" data-sim="app" class="sim-type-btn p-3.5 rounded-2xl border border-white/10 bg-white/[0.02] text-left transition hover:border-white/25">
+                  <div class="font-display font-bold text-sm text-white">Application Métier</div>
+                  <div class="text-[11px] text-mute font-mono mt-0.5">Base 699 €</div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-2">
+                <span class="font-mono uppercase tracking-wider text-slate-300">2. Envergure &amp; personnalisation</span>
+                <span id="sim-scope-label" class="font-bold text-neon">Essentiel (Vitrine rapide / 1 workflow)</span>
+              </div>
+              <input id="sim-scope" type="range" min="1" max="3" step="1" value="1" oninput="updateSimulator()" class="w-full lym-slider" />
+              <div class="flex justify-between text-[11px] text-mute mt-1.5">
+                <span>Essentiel (1-3 pages / 1 flux)</span>
+                <span>Complet (Multi-pages / Sur-mesure)</span>
+                <span>Avancé (Portail / Espace connecté)</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2.5">3. Accompagnement &amp; Maintenance mensuelle</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" id="sim-pack-buttons">
+                <button type="button" onclick="setSimPack(0, 'Sans abonnement')" data-pack="0" class="sim-pack-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/[0.02] text-slate-300">Aucun (0 €)</button>
+                <button type="button" onclick="setSimPack(29, 'Essentiel (29 €/mois)')" data-pack="29" class="sim-pack-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/[0.02] text-slate-300">Essentiel · 29€</button>
+                <button type="button" onclick="setSimPack(69, 'Confort (69 €/mois)')" data-pack="69" class="sim-pack-btn py-2.5 px-3 rounded-xl border border-cyan-400 bg-cyan-500/15 text-neon font-bold">Confort · 69€</button>
+                <button type="button" onclick="setSimPack(149, 'Sérénité (149 €/mois)')" data-pack="149" class="sim-pack-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/[0.02] text-slate-300">Sérénité · 149€</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl p-6 sm:p-7 space-y-5" style="background:rgba(0,242,254,0.06);border:1px solid rgba(0,242,254,0.35)">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-neon">Estimation indicative</span>
+              <div id="sim-total-price" class="font-display font-bold text-2xl sm:text-3xl xl:text-[2.15rem] text-white mt-1.5 whitespace-nowrap tracking-tight">299&nbsp;€ – 430&nbsp;€</div>
+              <p id="sim-pack-summary" class="text-xs text-emerald-300 mt-2 font-medium">+ Maintenance Confort (69 €/mois)</p>
+            </div>
+
+            <div class="space-y-1.5 text-xs text-slate-300 border-t border-white/10 pt-4">
+              <div class="flex justify-between"><span>Audit &amp; maquette de démonstration</span><strong class="text-emerald-400">Offert</strong></div>
+              <div class="flex justify-between"><span>Délai moyen de mise en ligne</span><strong class="text-white">5 à 14 jours</strong></div>
+              <div class="flex justify-between"><span>TVA (art. 293 B du CGI)</span><strong class="text-white">Non applicable</strong></div>
+            </div>
+
+            <button type="button" onclick="transferSimulatorToContact()" class="btn-primary w-full rounded-full py-3.5 px-5 text-sm">
+              Recevoir mon devis précis gratuit →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MAINTENANCE & ACCOMPAGNEMENT -->
+    <section id="maintenance" class="mx-auto max-w-6xl px-5 py-14">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-neon font-semibold">Sérénité Après Mise en Ligne</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+          Trois formules d’accompagnement mensuel
+        </h2>
+        <p class="text-sm text-mute mt-2">
+          Concentrez-vous sur votre métier, Lymna.fr veille sur la sécurité, les sauvegardes et les évolutions de vos outils.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-mono uppercase text-slate-400">Formule 01</span>
+              <h3 class="font-display font-bold text-2xl text-white mt-0.5">Essentiel</h3>
+              <p class="text-xs text-mute mt-1">Pour garder un site sain, rapide et protégé.</p>
+            </div>
+            <div class="font-display font-bold text-4xl text-white whitespace-nowrap">29&nbsp;€<span class="text-sm font-normal text-mute"> / mois</span></div>
+            <ul class="space-y-2.5 text-sm text-slate-200 pt-2 border-t border-white/10">
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> Mises à jour techniques &amp; certificat HTTPS</li>
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> Sauvegardes régulières automatisées</li>
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> Support réactif par e-mail</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectMaintenancePack('Formule Essentiel (29 €/mois)')" class="btn-secondary w-full rounded-full py-3 text-xs">
+            Choisir Essentiel
+          </button>
+        </div>
+
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6 relative" style="border-color:rgba(0,242,254,0.55);box-shadow:0 24px 50px -18px rgba(0,242,254,0.28)">
+          <span class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-mono text-[10px] font-bold uppercase">Recommandé</span>
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-mono uppercase text-neon">Formule 02</span>
+              <h3 class="font-display font-bold text-2xl text-white mt-0.5">Confort</h3>
+              <p class="text-xs text-mute mt-1">Pour un site vivant qui évolue au fil de votre activité.</p>
+            </div>
+            <div class="font-display font-bold text-4xl text-white whitespace-nowrap">69&nbsp;€<span class="text-sm font-normal text-mute"> / mois</span></div>
+            <ul class="space-y-2.5 text-sm text-slate-200 pt-2 border-t border-white/10">
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> <strong>Tout le pack Essentiel inclus</strong></li>
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> Modifications de textes, photos &amp; tarifs à la demande</li>
+              <li class="flex items-center gap-2"><span class="text-neon">✓</span> Bilan mensuel de fréquentation &amp; conseils SEO</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectMaintenancePack('Formule Confort (69 €/mois)')" class="btn-primary w-full rounded-full py-3 text-xs">
+            Choisir Confort →
+          </button>
+        </div>
+
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-mono uppercase text-emerald-400">Formule 03</span>
+              <h3 class="font-display font-bold text-2xl text-white mt-0.5">Sérénité</h3>
+              <p class="text-xs text-mute mt-1">Un accompagnement continu et des évolutions régulières.</p>
+            </div>
+            <div class="font-display font-bold text-4xl text-white whitespace-nowrap">149&nbsp;€<span class="text-sm font-normal text-mute"> / mois</span></div>
+            <ul class="space-y-2.5 text-sm text-slate-200 pt-2 border-t border-white/10">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> <strong>Tout le pack Confort inclus</strong></li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Nouvelles pages, fonctionnalités &amp; automatisations</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Rendez-vous stratégique en visio dédié</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectMaintenancePack('Formule Sérénité (149 €/mois)')" class="btn-secondary w-full rounded-full py-3 text-xs">
+            Choisir Sérénité
+          </button>
+        </div>
+      </div>
+      <p class="text-center text-xs text-mute mt-5">Tarifs mensuels, TVA non applicable (art. 293 B du CGI). Détails précisés dans le contrat de maintenance.</p>
+    </section>
+
+    <!-- 5. RÉSERVATION VISIO 30 MIN (#rdv) — lien Google Meet permanent défini par LIEN_MEET dans rdv.php -->
+    <section id="rdv" class="mx-auto max-w-6xl px-5 py-14">
+      <div class="glass rounded-3xl p-6 sm:p-10 border-cyan-400/25">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono">
+              🎥 Rendez-vous Google Meet · 30 minutes
+            </span>
+            <h2 class="font-display font-bold text-3xl text-white leading-tight">
+              Réservez un échange découverte gratuit
+            </h2>
+            <p class="text-sm text-mute leading-relaxed">
+              Choisissez le jour et le créneau qui vous conviennent. Dès validation, vous recevez votre lien Google Meet, l'ajout direct à votre agenda avec <strong>rappel automatique 1h avant</strong> et la confirmation par e-mail.
+            </p>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 text-xs text-slate-300">
+              <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Lien de visio &amp; ajout Google Agenda / .ics immédiat</div>
+              <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Alerte rappel programmée 1h avant la visio</div>
+              <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Contact direct : <a href="mailto:contact@lymna.fr" class="text-neon hover:underline">contact@lymna.fr</a></div>
+            </div>
+          </div>
+
+          <form onsubmit="submitVisioBooking(event)" class="lg:col-span-7 space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1.5">1. Choisissez une date *</label>
+                <input id="rdv-date" type="date" required class="w-full lym-input rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1.5">2. Choisissez un créneau *</label>
+                <select id="rdv-time" required class="w-full lym-input rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="09:30">09:30 — Matin</option>
+                  <option value="11:00">11:00 — Matin</option>
+                  <option value="14:00" selected>14:00 — Après-midi</option>
+                  <option value="15:30">15:30 — Après-midi</option>
+                  <option value="17:00">17:00 — Fin de journée</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1.5">Nom / Entreprise *</label>
+                <input id="rdv-name" type="text" required placeholder="Ex: Atelier Dupont" class="w-full lym-input rounded-xl px-3.5 py-2.5" />
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1.5">E-mail *</label>
+                <input id="rdv-email" type="email" required placeholder="vous@entreprise.fr" class="w-full lym-input rounded-xl px-3.5 py-2.5" />
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1.5">Téléphone</label>
+                <input id="rdv-phone" type="tel" placeholder="06 00 00 00 00" class="w-full lym-input rounded-xl px-3.5 py-2.5" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1.5">De quoi souhaitez-vous parler ?</label>
+              <textarea id="rdv-topic" rows="2" placeholder="Refonte de mon site, automatisation de mes devis, création d'une application..." class="w-full lym-input rounded-xl p-3"></textarea>
+            </div>
+
+            <label class="flex items-start gap-2.5 text-[11px] text-mute cursor-pointer">
+              <input type="checkbox" id="rdv-accord" required class="mt-0.5 accent-cyan-400" />
+              <span>J’accepte que ces informations soient utilisées pour organiser ce rendez-vous en visio, et que la réunion soit <strong>enregistrée et retranscrite</strong> par l’assistant de prise de notes Fathom (<a href="/confidentialite/" class="text-neon hover:underline">politique de confidentialité</a>).</span>
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button type="submit" id="rdv-submit-btn" class="btn-primary rounded-full px-6 py-3.5 text-sm">
+                Confirmer mon rendez-vous visio →
+              </button>
+              <span class="text-[11px] text-mute">Ou écrivez à <a href="mailto:contact@lymna.fr" class="text-neon hover:underline">contact@lymna.fr</a></span>
+            </div>
+
+            <div id="rdv-confirmation-box" class="hidden p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-xs space-y-3">
+              <div class="font-bold text-emerald-300 text-sm">✅ Votre rendez-vous visio est confirmé !</div>
+              <p id="rdv-confirmation-details" class="text-slate-200 leading-relaxed"></p>
+              <div class="flex flex-wrap gap-2">
+                <a id="rdv-meet-link" href="https://meet.google.com/new" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-400 text-slate-950 font-bold">
+                  🎥 Rejoindre Google Meet ↗
+                </a>
+                <a id="rdv-gcal-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 font-bold">
+                  📅 Ajouter à Google Agenda ↗
+                </a>
+                <button type="button" id="rdv-ics-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white font-semibold hover:border-cyan-400">
+                  🔔 Fichier Agenda .ics (Rappel 1h avant)
+                </button>
+                <a id="rdv-email-copy-link" href="#" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-cyan-300 font-semibold hover:border-cyan-400">
+                  ✉️ Recevoir le récapitulatif par e-mail
+                </a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FORMULAIRE DE DEVIS & CONTACT -->
+    <section id="contact" class="mx-auto max-w-6xl px-5 pt-10 pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-neon font-semibold">Audit &amp; Devis Gratuit</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+            Parlons de votre projet
+          </h2>
+          <p class="text-sm text-mute leading-relaxed">
+            Quelques questions pour préparer votre proposition personnalisée : nous revenons vers vous sous 24h avec une première estimation claire et sans engagement.
+          </p>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3 text-xs">
+            <div class="font-display font-bold text-sm text-white">Coordonnées directes</div>
+            <div class="space-y-1.5 text-slate-300">
+              <div>📧 E-mail : <a href="mailto:contact@lymna.fr" class="text-neon hover:underline font-semibold">contact@lymna.fr</a></div>
+              <div>📞 Téléphone : <a href="tel:+33765652212" class="text-white hover:text-neon font-semibold">07 65 65 22 12</a></div>
+              <div>📍 Basé en Dordogne (Bergerac / Thénac) • Interventions France entière</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <a href="https://www.facebook.com/profile.php?id=61596504137752" target="_blank" rel="noopener noreferrer" class="btn-secondary rounded-full px-4 py-2 text-xs">
+              Facebook Lymna.fr ↗
+            </a>
+            <a href="https://www.instagram.com/lymna.ai/" target="_blank" rel="noopener noreferrer" class="btn-secondary rounded-full px-4 py-2 text-xs">
+              Instagram ↗
+            </a>
+          </div>
+        </div>
+
+        <form onsubmit="submitProjectContact(event)" class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8 space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1.5">Nom / Entreprise *</label>
+              <input id="ct-name" type="text" required placeholder="Votre nom ou société" class="w-full lym-input rounded-xl px-3.5 py-2.5" />
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1.5">E-mail professionnel *</label>
+              <input id="ct-email" type="email" required placeholder="contact@societe.fr" class="w-full lym-input rounded-xl px-3.5 py-2.5" />
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1.5">Téléphone (facultatif)</label>
+              <input id="ct-phone" type="tel" placeholder="06 00 00 00 00" class="w-full lym-input rounded-xl px-3.5 py-2.5" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1.5">Catégorie du projet *</label>
+              <select id="ct-category" class="w-full lym-input rounded-xl px-3 py-2.5">
+                <option value="Création / Refonte de Site Web">Création / Refonte de Site Web</option>
+                <option value="Automatisation Admin & Commerciale">Automatisation Admin &amp; Commerciale</option>
+                <option value="Application Privée Sur-Mesure">Application Privée Sur-Mesure</option>
+                <option value="Application Divertissement">Application Divertissement</option>
+                <option value="Marketing & Communication">Marketing &amp; Communication</option>
+                <option value="Maintenance & accompagnement">Maintenance &amp; accompagnement</option>
+                <option value="Projet Global">Projet Global</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1.5">Budget envisagé</label>
+              <select id="ct-budget" class="w-full lym-input rounded-xl px-3 py-2.5">
+                <option value="À préciser plus tard">À préciser plus tard</option>
+                <option value="Moins de 500 €">Moins de 500 €</option>
+                <option value="500 à 1 500 €">500 à 1 500 €</option>
+                <option value="1 500 à 5 000 €">1 500 à 5 000 €</option>
+                <option value="Plus de 5 000 €">Plus de 5 000 €</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1.5">Délai souhaité</label>
+              <select id="ct-delay" class="w-full lym-input rounded-xl px-3 py-2.5">
+                <option value="Dès que possible">Dès que possible</option>
+                <option value="Sous 1 à 2 mois">Sous 1 à 2 mois</option>
+                <option value="Dans plusieurs mois">Dans plusieurs mois</option>
+                <option value="Pas de date précise">Pas de date précise</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1.5">Votre projet en quelques lignes *</label>
+            <textarea id="ct-message" rows="4" required placeholder="Décrivez votre activité, le lien de votre site actuel si vous en avez un, et vos objectifs..." class="w-full lym-input rounded-xl p-3.5"></textarea>
+          </div>
+
+          <p class="text-[11px] text-mute">
+            En envoyant ce formulaire, vous acceptez que vos données soient utilisées pour répondre à votre demande (<a href="/confidentialite/" class="text-neon hover:underline">politique de confidentialité</a>).
+          </p>
+
+          <button type="submit" class="btn-primary w-full sm:w-auto rounded-full px-8 py-4 text-sm">
+            Envoyer ma demande d’audit gratuit →
+          </button>
+
+          <div id="ct-confirmation-box" class="hidden p-4 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-xs text-slate-100">
+            ✅ <strong>Merci ! Votre demande a bien été transmise à Lymna.fr.</strong> Nous revenons vers vous très rapidement à l’adresse indiquée.
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="border-t border-white/10 bg-[#050810]">
+    <div class="mx-auto max-w-7xl px-5 py-12 grid md:grid-cols-3 gap-8 text-sm text-mute">
+      <div>
+        <a href="/" class="inline-flex items-center text-white group" aria-label="Lymna.fr, accueil">
+          <img
+            src="/assets/logo-lymna.png?v=2"
+            alt="Lymna.fr"
+            width="690" height="335"
+            class="h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+          />
+          <span style="display:none" class="font-display font-bold text-2xl">Lymna<span class="text-neon">.fr</span></span>
+        </a>
+        <p class="mt-3 max-w-xs text-xs leading-relaxed">
+          Sites web intelligents, automatisation, applications métier et divertissement.
+        </p>
+        <p class="mt-2 text-xs text-slate-300">
+          Loïc MICHEL (EI) • 24240 Thénac • SIRET 753 571 736 00044
+        </p>
+        <p class="mt-1 text-xs text-slate-400">
+          <a href="mailto:contact@lymna.fr" class="hover:text-neon">contact@lymna.fr</a> • <a href="tel:+33765652212" class="hover:text-neon">07 65 65 22 12</a>
+        </p>
+      </div>
+
+      <nav aria-label="Pôles d’expertise" class="grid gap-2 text-xs">
+        <a class="hover:text-neon" href="/sites/">Sites Web IA</a>
+        <a class="hover:text-neon" href="/automatisations/">Automatisation Admin &amp; Commerciale</a>
+        <a class="hover:text-neon" href="/applications/">Applications métier</a>
+        <a class="hover:text-neon" href="/divertissement/">Applications divertissement</a>
+        <a class="hover:text-neon" href="/marketing/">Marketing &amp; Communication</a>
+        <a class="hover:text-neon" href="/maintenance/">Maintenance &amp; accompagnement</a>
+        <a class="hover:text-neon" href="/store/">Store : nos applications</a>
+        <a class="hover:text-neon" href="/actualites/">Actualités IA</a>
+        <a class="hover:text-neon" href="/tarifs/">Tarifs</a>
+      </nav>
+
+      <div class="grid gap-2 md:justify-items-end content-start text-xs">
+        <nav aria-label="Liens légaux" class="flex flex-wrap gap-5">
+          <a class="hover:text-neon" href="/mentions-legales/">Mentions légales</a>
+          <a class="hover:text-neon" href="/cgv/">Conditions générales de vente</a>
+          <a class="hover:text-neon" href="/confidentialite/">Politique de confidentialité</a>
+      <a class="hover:text-neon" href="/remboursement/">Remboursement</a>
+      <a class="hover:text-neon" href="/store/retractation/">Renoncer au contrat ici</a>
+        </nav>
+        <p class="text-slate-400">TVA non applicable, art. 293 B du CGI.</p>
+        <p>© 2026 Lymna.fr — Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS INTERACTIFS & CONNEXION FIREBASE -->
+  <script>
+    (function () {
+      const b = document.getElementById('burger');
+      const m = document.getElementById('mobile');
+      if (b && m) {
+        b.addEventListener('click', () => {
+          const open = m.classList.toggle('hidden') === false;
+          m.classList.toggle('flex', open);
+          b.setAttribute('aria-expanded', String(open));
+        });
+        m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }));
+      }
+
+      const rdvDate = document.getElementById('rdv-date');
+      if (rdvDate) {
+        const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+        rdvDate.min = new Date().toISOString().slice(0, 10);
+        rdvDate.value = tomorrow;
+        rdvDate.addEventListener('change', () => loadRdvSlots(rdvDate.value));
+        // Créneaux réels : ceux du serveur (rdv.php), sans les heures déjà prises
+        fetch('/rdv.php', { headers: { 'X-Requested-With': 'fetch' } }).then(r => r.json()).then(j => {
+          const dates = (j && j.dates) || [];
+          window.__rdvDates = dates;
+          if (dates.length) { rdvDate.min = dates[0]; rdvDate.max = dates[dates.length - 1]; if (!dates.includes(rdvDate.value)) rdvDate.value = dates[0]; }
+          loadRdvSlots(rdvDate.value);
+        }).catch(() => {});
+      }
+    })();
+
+    // Temps passé sur la page : le serveur ignore les envois trop rapides (robots)
+    window.__lymnaT0 = Date.now();
+    function lymnaPost(url, fields) {
+      const fd = new FormData();
+      Object.entries(fields).forEach(([k, v]) => fd.append(k, v == null ? '' : String(v)));
+      fd.append('website', '');
+      fd.append('t', String(Date.now() - window.__lymnaT0));
+      return fetch(url, { method: 'POST', body: fd, headers: { 'X-Requested-With': 'fetch' } })
+        .then(r => r.json().catch(() => ({ ok: false, message: 'Le serveur ne répond pas correctement.' })))
+        .catch(() => ({ ok: false, message: 'Connexion impossible. Vérifiez votre connexion internet.' }));
+    }
+    async function loadRdvSlots(date) {
+      const sel = document.getElementById('rdv-time');
+      if (!sel || !date) return;
+      sel.innerHTML = '<option value="">Chargement…</option>';
+      let slots = [];
+      try { const j = await (await fetch('/rdv.php?date=' + encodeURIComponent(date), { headers: { 'X-Requested-With': 'fetch' } })).json(); slots = (j && j.slots) || []; } catch (e) {}
+      sel.innerHTML = slots.length
+        ? slots.map(h => `<option value="${h}">${h}</option>`).join('')
+        : '<option value="">Aucun créneau libre ce jour-là</option>';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('site-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 4500);
+    }
+
+    let simState = { type: 'site', base: 299, category: 'Création / Refonte de Site Web', pack: 69, packLabel: 'Confort (69 €/mois)' };
+
+    function setSimType(type, base, category) {
+      simState.type = type;
+      simState.base = base;
+      simState.category = category;
+      document.querySelectorAll('.sim-type-btn').forEach(btn => {
+        const active = btn.dataset.sim === type;
+        btn.className = active
+          ? 'sim-type-btn p-3.5 rounded-2xl border border-cyan-400 bg-cyan-500/15 text-left transition'
+          : 'sim-type-btn p-3.5 rounded-2xl border border-white/10 bg-white/[0.02] text-left transition hover:border-white/25';
+      });
+      updateSimulator();
+    }
+
+    function setSimPack(price, label) {
+      simState.pack = price;
+      simState.packLabel = label;
+      document.querySelectorAll('.sim-pack-btn').forEach(btn => {
+        const active = Number(btn.dataset.pack) === price;
+        btn.className = active
+          ? 'sim-pack-btn py-2.5 px-3 rounded-xl border border-cyan-400 bg-cyan-500/15 text-neon font-bold'
+          : 'sim-pack-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/[0.02] text-slate-300';
+      });
+      updateSimulator();
+    }
+
+    function formatPriceSpaced(val) {
+      return String(val).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+    }
+
+    function updateSimulator() {
+      const scope = Number(document.getElementById('sim-scope')?.value || 1);
+      const labels = {
+        1: 'Essentiel (Vitrine rapide / 1 workflow)',
+        2: 'Complet (Multi-pages / Automatisations liées)',
+        3: 'Avancé (Portail client / Application complète)'
+      };
+      document.getElementById('sim-scope-label').textContent = labels[scope];
+
+      const mult = scope === 1 ? 1 : scope === 2 ? 1.65 : 2.5;
+      const min = Math.round((simState.base * mult) / 10) * 10;
+      const max = Math.round((min * 1.45) / 10) * 10;
+      document.getElementById('sim-total-price').textContent = `${formatPriceSpaced(min)}\u00A0€ – ${formatPriceSpaced(max)}\u00A0€`;
+      document.getElementById('sim-pack-summary').textContent = simState.pack > 0
+        ? `+ Maintenance ${simState.packLabel}`
+        : 'Sans abonnement mensuel (prestation ponctuelle)';
+    }
+
+    function transferSimulatorToContact() {
+      const catEl = document.getElementById('ct-category');
+      const msgEl = document.getElementById('ct-message');
+      const est = document.getElementById('sim-total-price').textContent;
+      if (catEl) catEl.value = simState.category;
+      if (msgEl && !msgEl.value.trim()) {
+        msgEl.value = `Bonjour, j'ai réalisé une estimation sur votre simulateur (${simState.category} — fourchette ${est}, maintenance : ${simState.packLabel}). Pouvons-nous en discuter ?`;
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectProjectCategory(cat) {
+      const catEl = document.getElementById('ct-category');
+      if (catEl) catEl.value = cat;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectMaintenancePack(packDesc) {
+      const catEl = document.getElementById('ct-category');
+      const msgEl = document.getElementById('ct-message');
+      if (catEl) catEl.value = 'Maintenance & accompagnement';
+      if (msgEl) msgEl.value = `Bonjour, je souhaite souscrire ou obtenir des informations sur la ${packDesc}.`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function triggerDownloadClientICS(rdvId, title, date, time, meetLink, topic) {
+      const start = new Date(`${date}T${time}:00`);
+      const end = new Date(start.getTime() + 30 * 60000);
+      const fmtICS = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      const desc = `Visioconference Lymna.fr\\nRejoindre la visio : ${meetLink}\\nObjet : ${topic || 'Echange decouverte 30 min'}\\nContact : 07 65 65 22 12 - contact@lymna.fr`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Lymna.fr//Rendez-vous Visio//FR',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${rdvId}@lymna.fr`,
+        `DTSTAMP:${fmtICS(new Date())}`,
+        `DTSTART:${fmtICS(start)}`,
+        `DTEND:${fmtICS(end)}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${desc}`,
+        `LOCATION:${meetLink}`,
+        `URL:${meetLink}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT60M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Rappel : Votre visio avec Lymna.fr commence dans 1 heure',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `Visio-Lymna-${date}.ics`;
+      a.click();
+    }
+
+    async function submitVisioBooking(e) {
+      e.preventDefault();
+      const date = document.getElementById('rdv-date').value;
+      const time = document.getElementById('rdv-time').value;
+      const name = document.getElementById('rdv-name').value.trim();
+      const email = document.getElementById('rdv-email').value.trim();
+      const phone = document.getElementById('rdv-phone').value.trim();
+      const topic = document.getElementById('rdv-topic').value.trim();
+      const btn = document.getElementById('rdv-submit-btn');
+      if (!time) { showToast('Choisissez un créneau libre.'); return; }
+      const accordBox = document.getElementById('rdv-accord');
+      if (accordBox && !accordBox.checked) { showToast('Merci d’accepter l’enregistrement et la retranscription de la réunion.'); return; }
+      if (btn) btn.disabled = true;
+      const res = await lymnaPost('/rdv.php', { nom: name, email, tel: phone, date, heure: time, sujet: topic, accord: accordBox && accordBox.checked ? '1' : '' });
+      if (btn) btn.disabled = false;
+      if (!res.ok) { showToast(res.message || 'La réservation a échoué. Écrivez-nous à contact@lymna.fr.'); loadRdvSlots(date); return; }
+
+      let meetLink = res.lien || 'https://meet.google.com/new';
+      try {
+        const raw = localStorage.getItem('lymna_command_center_v6');
+        if (raw) {
+          const cc = JSON.parse(raw);
+          if (!res.lien && cc.siteControl && cc.siteControl.defaultMeetLink) {
+            meetLink = cc.siteControl.defaultMeetLink;
+          }
+        }
+      } catch (e) {}
+
+      const rdvId = 'rdv_web_' + Date.now();
+      const title = `Visio 30 min — ${name}`;
+      const rdvPayload = {
+        title,
+        date,
+        time,
+        type: 'visio',
+        source: 'Formulaire lymna.fr',
+        contact: `${email}${phone ? ' • ' + phone : ''}`,
+        link: meetLink,
+        fathomLink: '',
+        notes: topic || 'Échange découverte 30 min (visio)'
+      };
+
+      try {
+        const raw = localStorage.getItem('lymna_command_center_v6');
+        if (raw) {
+          const cc = JSON.parse(raw);
+          cc.rdvs = cc.rdvs || [];
+          cc.rdvs.push({ id: rdvId, ...rdvPayload });
+          localStorage.setItem('lymna_command_center_v6', JSON.stringify(cc));
+        }
+      } catch (e) {}
+
+      let savedInCloud = false;
+      const db = window.getLymnaFirestore ? window.getLymnaFirestore() : null;
+      if (db) {
+        try {
+          await db.collection('lymna_rdv').doc(rdvId).set({
+            ...rdvPayload,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          savedInCloud = true;
+        } catch (err) {
+          console.error('[Lymna RDV Firebase] Échec écriture Firestore :', err);
+        }
+      }
+
+      const start = new Date(`${date}T${time}:00`);
+      const end = new Date(start.getTime() + 30 * 60000);
+      const fmtGCal = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      const gcalDetails = `Visioconférence Lymna.fr\nLien de la visio : ${meetLink}\n${topic ? 'Sujet : ' + topic : ''}`;
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmtGCal(start)}/${fmtGCal(end)}&details=${encodeURIComponent(gcalDetails)}&location=${encodeURIComponent(meetLink)}&add=${encodeURIComponent('contact@lymna.fr')}`;
+
+      const dateFr = date.split('-').reverse().join('/');
+      const mailSubject = `Confirmation RDV visio le ${dateFr} à ${time} — Lymna.fr`;
+      const mailBody = `Bonjour,\n\nJe confirme mon rendez-vous en visioconférence avec Lymna.fr :\n• Date : ${dateFr} à ${time}\n• Lien de la visio : ${meetLink}\n• Sujet : ${topic || 'Échange découverte 30 min'}\n\nÀ très bientôt,\n${name}${phone ? ' (' + phone + ')' : ''}`;
+      const mailtoHref = `mailto:${encodeURIComponent(email)}?cc=${encodeURIComponent('contact@lymna.fr')}&subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+      const box = document.getElementById('rdv-confirmation-box');
+      const details = document.getElementById('rdv-confirmation-details');
+      const linkBtn = document.getElementById('rdv-meet-link');
+      const gcalBtn = document.getElementById('rdv-gcal-link');
+      const icsBtn = document.getElementById('rdv-ics-btn');
+      const mailBtn = document.getElementById('rdv-email-copy-link');
+
+      if (box && details && linkBtn) {
+        details.textContent = `Créneau réservé pour ${name} (${email}) le ${dateFr} à ${time} en visio. Ajoutez-le à votre agenda ci-dessous pour activer le rappel automatique 1h avant :`;
+        linkBtn.href = meetLink;
+        if (gcalBtn) gcalBtn.href = gcalUrl;
+        if (icsBtn) icsBtn.onclick = () => triggerDownloadClientICS(rdvId, title, date, time, meetLink, topic);
+        if (mailBtn) mailBtn.href = mailtoHref;
+        box.classList.remove('hidden');
+      }
+
+      if (savedInCloud) {
+        showToast('✅ Rendez-vous visio confirmé et synchronisé !');
+      }
+    }
+
+    async function submitProjectContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('ct-name').value.trim();
+      const email = document.getElementById('ct-email').value.trim();
+      const phone = document.getElementById('ct-phone').value.trim();
+      const category = document.getElementById('ct-category').value;
+      const budget = document.getElementById('ct-budget').value;
+      const delay = document.getElementById('ct-delay').value;
+      const message = document.getElementById('ct-message').value.trim();
+
+      // Envoi par e-mail à contact@lymna.fr (contact.php) : c'est lui qui fait foi
+      const cats = { 'Création / Refonte de Site Web': 'site', 'Automatisation Admin & Commerciale': 'auto', 'Application Privée Sur-Mesure': 'app', 'Application Divertissement': 'div', 'Marketing & Communication': 'mkt', 'Maintenance & accompagnement': 'maint', 'Projet Global': 'global' };
+      const budgets = { 'Moins de 500 €': 'b0', '500 à 1 500 €': 'b1', '1 500 à 5 000 €': 'b2', 'Plus de 5 000 €': 'b3', 'À préciser plus tard': 'bx' };
+      const delais = { 'Dès que possible': 'd0', 'Sous 1 à 2 mois': 'd1', 'Dans plusieurs mois': 'd2', 'Pas de date précise': 'dx' };
+      const btn = e.submitter || e.target.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      const res = await lymnaPost('/contact.php', { nom: name, email, tel: phone, categorie: cats[category] || '', budget: budgets[budget] || 'bx', delai: delais[delay] || 'dx', besoin: message });
+      if (btn) btn.disabled = false;
+      if (!res.ok) { showToast(res.message || 'L’envoi a échoué. Écrivez-nous à contact@lymna.fr.'); return; }
+
+      const db = window.getLymnaFirestore ? window.getLymnaFirestore() : null;
+      if (db) {
+        try {
+          await db.collection('lymna_contacts').add({
+            name, email, phone, category, budget, delay, message,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        } catch (err) {}
+      }
+
+      document.getElementById('ct-confirmation-box')?.classList.remove('hidden');
+      showToast('Demande envoyée ! Lymna.fr vous répond sous 24h.');
+    }
+  </script>
+<script>(function(){try{var q=location.search;if(q.indexOf("nostat=1")>-1)localStorage.setItem("nostat","1");if(q.indexOf("nostat=0")>-1)localStorage.removeItem("nostat");if(localStorage.getItem("nostat")||navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;var d=new FormData();d.append("p",location.pathname);d.append("r",document.referrer);navigator.sendBeacon("/t.php",d)}catch(e){}})()</script>
+<script>
+  // Bloc « lymna.engine » : chiffres réels (applis du Store, créneaux libres, projets saisis dans le Centre, dernière nouveauté, vitesse de la page)
+  (function () {
+    const fmt = n => Number(n).toLocaleString('fr-FR');
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    fetch('/moteur.php', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || !d.ok) return;
+      set('eng-applis', fmt(d.applis));
+      if (Array.isArray(d.noms) && d.noms.length) set('eng-applis-noms', d.noms.slice(0, 3).join(', ') + (d.noms.length > 3 ? '…' : ''));
+      if (typeof d.projets === 'number') {
+        set('eng-projets', fmt(d.projets)); set('eng-projets-mot', d.projets > 1 ? 'projets' : 'projet');
+        const l = document.getElementById('eng-projets-ligne'); if (l) { l.classList.remove('hidden'); l.classList.add('flex'); }
+      }
+      if (d.dispo) set('live-availability-text', d.dispo);
+      const n = d.nouveaute;
+      if (n && n.titre && n.url && n.url.charAt(0) === '/') {
+        const l = document.getElementById('eng-nouv-ligne');
+        if (l) { l.href = n.url; l.classList.remove('hidden'); l.classList.add('flex'); }
+        set('eng-nouv-titre', (n.type ? n.type + ' · ' : '') + n.titre);
+        const dt = new Date(n.date + 'T12:00:00');
+        set('eng-nouv-date', isNaN(dt) ? '' : dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }));
+      }
+    }).catch(() => {});
+    // Vitesse réelle : temps de chargement de cette page, mesuré dans le navigateur du visiteur
+    const vitesse = () => {
+      const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      const ms = nav ? (nav.loadEventEnd > 0 ? nav.loadEventEnd : nav.domContentLoadedEventEnd) : (performance.timing.loadEventEnd - performance.timing.navigationStart);
+      if (ms > 0) set('eng-vitesse', (ms / 1000).toFixed(1).replace('.', ',') + ' s');
+    };
+    if (document.readyState === 'complete') setTimeout(vitesse, 0); else window.addEventListener('load', () => setTimeout(vitesse, 0));
+    fetch('/rdv.php?libres=1', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+      if (d && typeof d.libres === 'number') set('eng-creneaux', fmt(d.libres));
+    }).catch(() => {});
+  })();
+</script>
+</body>
+</html>
