@@ -1,23 +1,48 @@
 <?php
-// Sitemap d'actualités de lymna.fr — version corrigée (15 décembre 2026).
+// Sitemap d'actualités de lymna.fr — génération automatique (16 décembre 2026).
 //
-// La version précédemment en ligne renvoyait un <urlset> vide : aucun article
-// n'était déclaré à Google. Ce fichier génère le sitemap au format
-// « sitemap d'actualités » de Google à partir du tableau $articles ci-dessous.
+// Ce fichier scanne le dossier actualites/ : chaque sous-dossier contenant un
+// index.html est un article publié (publication via admin-page.php). Le titre
+// et la date sont lus dans le HTML de l'article (balise <title> et champ
+// datePublished des données structurées). Aucune mise à jour manuelle n'est
+// nécessaire : tout nouvel article publié apparaît automatiquement ici.
 //
-// À terme, alimenter $articles depuis la source réelle des articles du site
-// (base de données ou fichiers générés par actu-auto.php) plutôt qu'à la main.
-// Rappel Google : un sitemap d'actualités ne doit contenir que les articles
-// publiés au cours des 2 derniers jours pour Google Actualités ; les articles
-// plus anciens restent référencés par sitemap.xml.
+// Format : sitemap d'actualités Google (news:news), articles triés du plus
+// récent au plus ancien.
 
-$articles = [
-    // ['url' => 'https://lymna.fr/actualites/exemple/', 'titre' => 'Titre de l’article', 'date' => '2026-12-15'],
-    ['url' => 'https://lymna.fr/actualites/gpt-6-2-gemini-4-neon-introduction-bourse-anthropic/', 'titre' => 'GPT-6.2, Gemini 4, Neon, introduction en bourse d’Anthropic', 'date' => '2026-11-23'],
-    ['url' => 'https://lymna.fr/actualites/claude-fable-gemini-4-chatgpt-wallet-claude-meetings/', 'titre' => 'Claude Fable, Gemini 4, ChatGPT Wallet, Claude Meetings', 'date' => '2026-11-16'],
-    ['url' => 'https://lymna.fr/actualites/chatgpt-images-quotas-partages-meta/', 'titre' => 'ChatGPT Images, quotas partagés, Meta', 'date' => '2026-11-09'],
-    ['url' => 'https://lymna.fr/actualites/mistral-large-4-poids-ouverts/', 'titre' => 'Mistral Large 4 en poids ouverts', 'date' => '2026-11-02'],
-];
+$base = __DIR__ . '/actualites';
+$articles = [];
+
+foreach (glob($base . '/*/index.html') ?: [] as $fichier) {
+    $slug = basename(dirname($fichier));
+    $html = file_get_contents($fichier);
+    if ($html === false) {
+        continue;
+    }
+
+    // Date de publication : données structurées, sinon date de modification du fichier.
+    $date = null;
+    if (preg_match('/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/', $html, $m)) {
+        $date = $m[1];
+    } else {
+        $date = date('Y-m-d', filemtime($fichier));
+    }
+
+    // Titre : balise <title>, suffixe « | Lymna.fr » retiré.
+    $titre = $slug;
+    if (preg_match('/<title>(.*?)<\/title>/s', $html, $m)) {
+        $titre = html_entity_decode(trim($m[1]), ENT_QUOTES, 'UTF-8');
+        $titre = preg_replace('/\s*\|\s*Lymna\.fr\s*$/i', '', $titre);
+    }
+
+    $articles[] = [
+        'url'   => 'https://lymna.fr/actualites/' . $slug . '/',
+        'titre' => $titre,
+        'date'  => $date,
+    ];
+}
+
+usort($articles, fn($a, $b) => strcmp($b['date'], $a['date']));
 
 header('Content-Type: application/xml; charset=UTF-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
