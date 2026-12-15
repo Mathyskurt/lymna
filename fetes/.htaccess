@@ -1,0 +1,7 @@
+# Lymna Fêtes : l'application a besoin de Firebase (synchronisation en direct entre les appareils).
+# Cette politique remplace celle de la racine, uniquement pour le dossier /fetes/.
+<IfModule mod_headers.c>
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com wss://*.firebaseio.com https://*.firebaseio.com https://www.gstatic.com https://cdn.jsdelivr.net; frame-src https://lymna-fetes.firebaseapp.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)"
+Header set Cache-Control "no-cache"
+</IfModule>

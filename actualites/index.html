@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Actualités IA & Veille Technologique | Lymna.fr</title>
+<meta name="description" content="La veille Intelligence Artificielle sélectionnée et décryptée par Lymna.fr pour les professionnels, artisans et PME.">
+<meta name="theme-color" content="#050810">
+<link rel="canonical" href="https://lymna.fr/actualites/">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS : feuille compilée /assets/actualites.css (en bas de l’en-tête) -->
+
+<!-- Firebase Compat & Pont Central Lymna.fr -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/assets/firebase-bridge.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    background-color: #050810;
+    background-image:
+      radial-gradient(circle at 20% 12%, rgba(0, 242, 254, 0.08), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(0, 198, 255, 0.06), transparent 45%);
+    color: #f8fafc;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+  .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+  .text-neon { color: #00F2FE; }
+  .text-mute { color: #94a3b8; }
+  .glass {
+    background: rgba(10, 16, 32, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .news-card {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .news-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 242, 254, 0.45);
+    box-shadow: 0 20px 40px -15px rgba(0, 242, 254, 0.2);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #00F2FE 0%, #00C6FF 100%);
+    color: #050810;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.15s ease;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .dd { position: relative; }
+  .dd .menu { display: none; position: absolute; top: 100%; left: 0; padding-top: 0.75rem; min-width: 240px; z-index: 60; }
+  .dd:hover .menu, .dd:focus-within .menu { display: block; }
+  .dd .menu a { display: block; padding: 0.55rem 0.9rem; border-radius: 0.75rem; font-size: 0.875rem; color: #e2e8f0; transition: background 0.15s ease, color 0.15s ease; }
+  .dd .menu a:hover { background: rgba(0, 242, 254, 0.12); color: #00F2FE; }
+  .soc { width: 38px; height: 38px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.12); display: inline-flex; align-items: center; justify-content: center; color: #cbd5e1; transition: border-color 0.15s ease, color 0.15s ease; }
+  .soc:hover { border-color: #00F2FE; color: #00F2FE; }
+</style>
+<link rel="stylesheet" href="/assets/actualites.css?v=2">
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00F2FE"/><stop offset="1" stop-color="#00C6FF" stop-opacity=".75"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 64 48">
+      <g fill="none" stroke="url(#lg)" stroke-linecap="round">
+        <path d="M10 41 C10 26 18 11 36 3" stroke-width="2" opacity=".5"/>
+        <path d="M16 41 C16 28 24 15 40 7" stroke-width="2.6" opacity=".7"/>
+        <path d="M22 40 C24 28 32 18 44 12" stroke-width="3.2" opacity=".85"/>
+        <path d="M5 38 C1 44 14 46 30 42 C44 39 53 36 56 28" stroke-width="5"/>
+        <path d="M26 38 C32 20 46 10 56 18 C60 22 59 28 57 32" stroke-width="6.5"/>
+      </g>
+      <path d="M52 31 C46 35 40 33 40 28 C40 24 46 23 48 26" fill="none" stroke="#00F2FE" stroke-width="2.4" stroke-linecap="round"/>
+      <g fill="#050810"><circle cx="50" cy="32" r="1"/><circle cx="46" cy="34" r="1"/><circle cx="42" cy="32" r=".9"/><circle cx="40.5" cy="28" r=".9"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="fixed left-0 right-0 z-50 glass" style="top:0;padding-top:env(safe-area-inset-top,0px);border-width:0 0 1px 0;border-radius:0 0 1.75rem 1.75rem">
+  <div class="mx-auto max-w-7xl px-5 h-[72px] flex items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2" aria-label="Lymna.fr, accueil">
+      <img src="/assets/logo-lymna.png?v=2" width="690" height="335" alt="Lymna.fr" style="height:56px;width:auto;flex:none">
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-sm text-slate-200" aria-label="Navigation principale">
+      <div class="dd">
+        <button type="button" class="hover:text-neon transition-colors" aria-haspopup="true">Solutions ▾</button>
+        <div class="menu"><div class="glass rounded-2xl p-2 grid">
+          <a href="/sites/">Sites Web IA</a><a href="/automatisations/">Automatisations</a><a href="/applications/">Applications métier</a><a href="/divertissement/">Applications divertissement</a><a href="/marketing/">Marketing &amp; Communication</a><a href="/maintenance/">Maintenance</a>
+        </div></div>
+      </div>
+      <a class="hover:text-neon transition-colors" href="/store/">Store</a>
+      <a class="text-neon font-semibold" href="/actualites/">Actualités</a>
+      <a class="hover:text-neon transition-colors" href="/tarifs/">Tarifs</a>
+      <a class="hover:text-neon transition-colors" href="/#rdv">Rendez-vous</a>
+      <a class="hover:text-neon transition-colors" href="/#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="/#contact" class="btn-primary hidden sm:inline-flex rounded-full px-5 py-2.5 text-sm font-semibold">Auditer mon projet</a>
+      <button id="burger" type="button" class="lg:hidden p-2 rounded-xl border border-white/10" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile" class="hidden lg:hidden px-5 pb-6 flex-col gap-4 text-slate-200" aria-label="Navigation mobile">
+    <a href="/sites/">Sites Web IA</a><a href="/automatisations/">Automatisations</a><a href="/applications/">Applications métier</a><a href="/divertissement/">Applications divertissement</a><a href="/marketing/">Marketing &amp; Communication</a><a href="/maintenance/">Maintenance</a><a href="/actualites/" class="text-neon font-semibold">Actualités</a><a href="/#rdv">Rendez-vous</a><a href="/tarifs/">Tarifs</a><a href="/#contact">Contact</a>
+    <a href="/#contact" class="btn-primary rounded-full px-5 py-3 text-center font-semibold">Auditer mon projet</a>
+  </nav>
+</header>
+
+<main class="flex-1">
+  <section class="mx-auto max-w-6xl px-5 pt-36 pb-20">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-neon text-xs font-mono-tech uppercase tracking-wider">
+        Veille IA Lymna.fr
+      </span>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3 text-white leading-tight">
+        Actualités &amp; Décryptages IA
+      </h1>
+      <p class="mt-4 text-mute text-base">
+        Les avancées majeures de l’intelligence artificielle sélectionnées et résumées pour les entrepreneurs, artisans et commerçants.
+      </p>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-2 text-xs" id="news-filters">
+      <button type="button" onclick="filterNews('ALL')" data-cat="ALL" class="filter-btn px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-neon font-semibold">Toutes les actus</button>
+      <button type="button" onclick="filterNews('Modèles & LLM')" data-cat="Modèles & LLM" class="filter-btn px-4 py-2 rounded-full glass text-slate-300 hover:text-white">Modèles &amp; LLM</button>
+      <button type="button" onclick="filterNews('Agents & Dev')" data-cat="Agents & Dev" class="filter-btn px-4 py-2 rounded-full glass text-slate-300 hover:text-white">Agents &amp; Dev</button>
+      <button type="button" onclick="filterNews('Business & France')" data-cat="Business & France" class="filter-btn px-4 py-2 rounded-full glass text-slate-300 hover:text-white">Business &amp; France</button>
+      <button type="button" onclick="filterNews('Sécurité & Crypto')" data-cat="Sécurité & Crypto" class="filter-btn px-4 py-2 rounded-full glass text-slate-300 hover:text-white">Sécurité &amp; Données</button>
+    </div>
+
+    <div id="actualites-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Dossiers de la semaine (pages fixes, visibles même sans JavaScript) -->
+    <h2 class="font-display font-bold text-2xl text-white mt-16">Dossiers de la semaine</h2>
+    <p class="mt-2 text-sm text-mute">Chaque semaine, l’essentiel de l’actualité IA décrypté pour les entreprises.</p>
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a href="/actualites/gpt-6-2-gemini-4-neon-introduction-bourse-anthropic/" class="glass news-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs mb-3">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-neon font-medium">Semaine 47</span>
+            <span class="text-mute font-mono-tech text-[11px]">23 novembre 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white leading-snug">GPT-6.2, Gemini 4 Neon et l’entrée en Bourse d’Anthropic</h3>
+          <p class="mt-3 text-sm text-mute leading-relaxed">Deux nouveaux modèles chez OpenAI, un modèle intermédiaire chez Google et la plus grosse introduction en Bourse de l’histoire américaine.</p>
+        </div>
+        <span class="mt-6 pt-4 border-t border-white/10 text-xs text-neon font-semibold">Lire le dossier →</span>
+      </a>
+      <a href="/actualites/claude-fable-gemini-4-chatgpt-wallet-claude-meetings/" class="glass news-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs mb-3">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-neon font-medium">Semaine 46</span>
+            <span class="text-mute font-mono-tech text-[11px]">16 novembre 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white leading-snug">Nouveaux modèles, assistants en réunion et agents qui paient</h3>
+          <p class="mt-3 text-sm text-mute leading-relaxed">Claude et Gemini changent de génération, ChatGPT apprend à acheter pour vous et l’IA s’invite dans vos visioconférences.</p>
+        </div>
+        <span class="mt-6 pt-4 border-t border-white/10 text-xs text-neon font-semibold">Lire le dossier →</span>
+      </a>
+      <a href="/actualites/chatgpt-images-quotas-partages-meta/" class="glass news-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs mb-3">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-neon font-medium">Semaine 45</span>
+            <span class="text-mute font-mono-tech text-[11px]">9 novembre 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white leading-snug">Images animées, quotas partagés et pause sur le moissonnage de données</h3>
+          <p class="mt-3 text-sm text-mute leading-relaxed">Une semaine plus calme, avec quelques annonces utiles pour la communication visuelle et pour la protection de vos contenus.</p>
+        </div>
+        <span class="mt-6 pt-4 border-t border-white/10 text-xs text-neon font-semibold">Lire le dossier →</span>
+      </a>
+      <a href="/actualites/mistral-large-4-poids-ouverts/" class="glass news-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs mb-3">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-neon font-medium">Semaine 44</span>
+            <span class="text-mute font-mono-tech text-[11px]">2 novembre 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white leading-snug">Mistral Large 4 : le modèle français à poids ouverts est disponible</h3>
+          <p class="mt-3 text-sm text-mute leading-relaxed">Mistral AI a publié les poids de son modèle phare, d’environ mille milliards de paramètres, que n’importe quelle organisation peut héberger elle-même.</p>
+        </div>
+        <span class="mt-6 pt-4 border-t border-white/10 text-xs text-neon font-semibold">Lire le dossier →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Modale de lecture complète d'un article sur Lymna.fr -->
+<div id="article-reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+  <div class="glass rounded-3xl max-w-3xl w-full p-6 sm:p-8 my-auto relative border border-cyan-400/30 shadow-2xl space-y-5">
+    <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="reader-category" class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-neon text-xs font-medium"></span>
+        <span id="reader-date" class="text-xs text-mute font-mono-tech"></span>
+      </div>
+      <button type="button" onclick="closeArticleReader()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center transition" aria-label="Fermer l'article">✕</button>
+    </div>
+
+    <article class="space-y-4">
+      <h2 id="reader-title" class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight"></h2>
+      <div id="reader-body" class="space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed"></div>
+      <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-400/25 space-y-1.5">
+        <div class="text-xs font-mono-tech uppercase tracking-wider text-neon font-semibold">Ce qu'il faut retenir pour votre activité</div>
+        <p id="reader-takeaway" class="text-sm text-slate-200 leading-relaxed"></p>
+      </div>
+    </article>
+
+    <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div class="text-slate-300">
+        Source d'origine : <strong id="reader-source-name" class="text-white"></strong>
+        <a id="reader-source-link" href="#" target="_blank" rel="noopener noreferrer" class="ml-2 text-neon hover:underline font-medium">Consulter la publication originale ↗</a>
+      </div>
+      <a href="/#contact" class="btn-primary rounded-full px-5 py-2.5 text-xs font-semibold">Discuter de ce sujet avec Lymna.fr</a>
+    </div>
+  </div>
+</div>
+
+<footer class="border-t border-white/10">
+  <div class="mx-auto max-w-7xl px-5 py-12 grid md:grid-cols-3 gap-8 text-sm text-mute">
+    <div>
+      <a href="/" class="inline-flex items-center gap-2 text-white" aria-label="Lymna.fr">
+        <img src="/assets/logo-lymna.png?v=2" width="690" height="335" alt="Lymna.fr" style="height:52px;width:auto;flex:none">
+      </a>
+      <p class="mt-3 max-w-xs">Sites web intelligents, automatisation, applications métier et divertissement.</p>
+      <div class="flex gap-3 mt-4">
+        <a class="soc" href="https://www.facebook.com/profile.php?id=61596504137752" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Lymna.fr">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.7V21z"/></svg>
+        </a>
+        <a class="soc" href="https://www.instagram.com/lymna.ai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Lymna.fr">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Pôles d’expertise" class="grid gap-2">
+      <a class="hover:text-neon" href="/sites/">Sites Web IA</a>
+      <a class="hover:text-neon" href="/automatisations/">Automatisation Admin &amp; Commerciale</a>
+      <a class="hover:text-neon" href="/applications/">Applications métier</a>
+      <a class="hover:text-neon" href="/divertissement/">Applications divertissement</a>
+      <a class="hover:text-neon" href="/marketing/">Marketing &amp; Communication</a>
+      <a class="hover:text-neon" href="/maintenance/">Maintenance &amp; accompagnement</a>
+      <a class="hover:text-neon" href="/store/">Store : nos applications</a>
+      <a class="hover:text-neon" href="/actualites/">Actualités IA</a>
+      <a class="hover:text-neon" href="/tarifs/">Tarifs</a>
+    </nav>
+    <div class="grid gap-2 md:justify-items-end content-start">
+      <nav aria-label="Liens légaux" class="flex flex-wrap gap-5">
+        <a class="hover:text-neon" href="/mentions-legales/">Mentions légales</a>
+        <a class="hover:text-neon" href="/cgv/">Conditions générales de vente</a>
+        <a class="hover:text-neon" href="/confidentialite/">Politique de confidentialité</a>
+      <a class="hover:text-neon" href="/remboursement/">Remboursement</a>
+      <a class="hover:text-neon" href="/store/retractation/">Renoncer au contrat ici</a>
+      </nav>
+      <p>© 2026 Lymna.fr — Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var b = document.getElementById('burger');
+  var m = document.getElementById('mobile');
+  if (b && m) {
+    b.addEventListener('click', function() {
+      var isOpen = m.classList.toggle('hidden') === false;
+      m.classList.toggle('flex', isOpen);
+      b.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  const FALLBACK_ARTICLES = [
+    {
+      id: 'init-1',
+      title: 'Mistral Large 4 & Studio : l’IA souveraine française accélère pour les PME',
+      category: 'Business & France',
+      source: 'Mistral AI / Shattered',
+      dateLabel: '30 novembre 2026',
+      summary: 'Avec des coûts d’utilisation divisés par trois et un hébergement européen conforme au RGPD, les entreprises françaises disposent d’une alternative performante et maîtrisée.',
+      content: 'Le champion français de l’intelligence artificielle dévoile Mistral Large 4 accompagné de son environnement géré Mistral Studio. Cette nouvelle génération réduit de 47 % le volume de tokens nécessaires sur les tâches complexes tout en abaissant le tarif d’accès API à 0,70 $ par million de tokens.\n\nPour les entreprises européennes, l’enjeu est double : bénéficier d’un niveau de raisonnement équivalent aux meilleurs modèles mondiaux tout en conservant un hébergement souverain respectueux de la confidentialité des données.',
+      takeaway: 'Les PME et artisans français peuvent désormais automatiser leurs devis, e-mails et analyses documentaires avec une IA française rapide, économique et conforme au RGPD.',
+      url: 'https://shattered.io/fr/ia-europeenne-entreprise-mistral-large-4-gemini-4-carbon-fable-5-2-olala-2026/'
+    },
+    {
+      id: 'init-2',
+      title: 'AG-UI 1.0 : connecter des assistants IA interactifs directement aux sites web',
+      category: 'Agents & Dev',
+      source: 'CopilotKit / ExplainX',
+      dateLabel: '30 novembre 2026',
+      summary: 'Ce nouveau standard open-source permet d’intégrer des assistants capables de guider vos visiteurs, préparer un devis ou qualifier une demande en temps réel.',
+      content: 'Publié sous licence open-source MIT avec 31 types d’événements standardisés, le protocole AG-UI 1.0 établit un langage commun entre les moteurs d’agents IA (LangChain, Google ADK, Microsoft) et les interfaces web.\n\nConcrètement, un assistant IA ne se limite plus à une simple fenêtre de discussion textuelle : il peut désormais interagir avec les formulaires d’un site vitrine, mettre à jour une estimation tarifaire en direct ou orienter un client vers le bon créneau de rendez-vous.',
+      takeaway: 'Vos sites web deviennent interactifs : un assistant intégré peut pré-remplir une demande de devis ou guider vos clients 24h/24.',
+      url: 'https://explainx.ai/catch-up-on-ai/2026-11-30'
+    },
+    {
+      id: 'init-3',
+      title: 'Google Gemini 4 Carbon prend la tête des classements mondiaux d’IA générative',
+      category: 'Modèles & LLM',
+      source: 'Blog du Modérateur / Text Arena',
+      dateLabel: '30 novembre 2026',
+      summary: 'La nouvelle génération de modèles multimodaux gagne en rapidité et en précision pour l’analyse documentaire et la création de contenus professionnels.',
+      content: 'Google s’installe en tête du classement international Text Arena grâce à sa nouvelle famille Gemini 4 (Carbon, Argon et Neon), alliant haute précision de raisonnement et coût d’exécution maîtrisé entre 0,03 $ et 0,08 $ par tâche complexe.\n\nCette avancée améliore nettement la compréhension de documents longs, la génération de code web et l’analyse multimodale (texte, image et audio combinés).',
+      takeaway: 'Des outils d’aide à la rédaction, d’analyse et de création encore plus fiables pour accélérer vos projets digitaux.',
+      url: 'https://www.blogdumoderateur.com/top-20-modeles-ia-performants-novembre-2026/'
+    }
+  ];
+
+  let allArticles = [...FALLBACK_ARTICLES];
+  let activeCategory = 'ALL';
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function renderArticles() {
+    const grid = document.getElementById('actualites-grid');
+    if (!grid) return;
+
+    const filtered = activeCategory === 'ALL'
+      ? allArticles
+      : allArticles.filter(a => a.category === activeCategory);
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="col-span-full glass rounded-3xl p-8 text-center text-sm text-mute">Aucun article publié dans cette rubrique pour le moment.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(art => `
+      <article class="glass news-card rounded-3xl p-6 flex flex-col justify-between cursor-pointer" onclick="openArticleReader('${escapeHtml(art.id)}')">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs mb-3">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-neon font-medium">${escapeHtml(art.category || 'Veille IA')}</span>
+            <span class="text-mute font-mono-tech text-[11px]">${escapeHtml(art.dateLabel || '')}</span>
+          </div>
+          <h2 class="font-display font-bold text-xl text-white leading-snug">${escapeHtml(art.title)}</h2>
+          <p class="mt-3 text-sm text-mute leading-relaxed">${escapeHtml(art.summary)}</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+          <span class="text-slate-400 truncate">Source : <strong class="text-slate-200">${escapeHtml(art.source || 'Presse spécialisée')}</strong></span>
+          <button type="button" onclick="event.stopPropagation(); openArticleReader('${escapeHtml(art.id)}')" class="text-neon font-semibold hover:underline shrink-0">Lire l’article →</button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  window.openArticleReader = function(articleId) {
+    const art = allArticles.find(a => String(a.id) === String(articleId));
+    if (!art) return;
+
+    document.getElementById('reader-category').textContent = art.category || 'Actualité IA';
+    document.getElementById('reader-date').textContent = art.dateLabel || '';
+    document.getElementById('reader-title').textContent = art.title || '';
+
+    const fullText = art.content || art.summary || '';
+    const lignes = fullText.split(/\n+/).map(l => l.trim()).filter(Boolean);
+    let html = '', liste = [];
+    const fermer = () => { if (liste.length) { html += '<ul class="list-disc pl-5 space-y-1.5">' + liste.map(l => `<li>${escapeHtml(l)}</li>`).join('') + '</ul>'; liste = []; } };
+    lignes.forEach(l => {
+      if (/^[•\-–]\s+/.test(l)) { liste.push(l.replace(/^[•\-–]\s+/, '')); return; }
+      fermer();
+      const titre = /^([^.!?]{3,60}?)\s*:$/.exec(l);
+      if (titre) html += `<h3 class="font-display font-semibold text-lg text-white pt-3">${escapeHtml(titre[1])}</h3>`;
+      else html += `<p>${escapeHtml(l)}</p>`;
+    });
+    fermer();
+    document.getElementById('reader-body').innerHTML = html;
+
+    document.getElementById('reader-takeaway').textContent = art.takeaway || art.summary || '';
+    document.getElementById('reader-source-name').textContent = art.source || 'Publication officielle';
+
+    const sourceLink = document.getElementById('reader-source-link');
+    if (art.url) {
+      sourceLink.href = art.url;
+      sourceLink.classList.remove('hidden');
+    } else {
+      sourceLink.classList.add('hidden');
+    }
+
+    const modal = document.getElementById('article-reader-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeArticleReader = function() {
+    const modal = document.getElementById('article-reader-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  document.getElementById('article-reader-modal')?.addEventListener('click', function(e) {
+    if (e.target === this) closeArticleReader();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeArticleReader();
+  });
+
+  window.filterNews = function(cat) {
+    activeCategory = cat;
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      const isSelected = btn.dataset.cat === cat;
+      btn.className = isSelected
+        ? 'filter-btn px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-neon font-semibold'
+        : 'filter-btn px-4 py-2 rounded-full glass text-slate-300 hover:text-white';
+    });
+    renderArticles();
+  };
+
+  // Connexion automatique via le pont central /assets/firebase-bridge.js
+  let loadedFromFirebase = false;
+  const db = window.getLymnaFirestore ? window.getLymnaFirestore() : null;
+  if (db) {
+    db.collection('lymna_actualites').orderBy('publishedAt', 'desc').limit(30).onSnapshot(snap => {
+      if (!snap.empty) {
+        loadedFromFirebase = true;
+        allArticles = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderArticles();
+      }
+    });
+  }
+
+  if (!loadedFromFirebase) {
+    fetch('./actualites-data.json?t=' + Date.now())
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && Array.isArray(data.articles) && data.articles.length > 0) {
+          allArticles = data.articles;
+          renderArticles();
+        }
+      })
+      .catch(() => {});
+  }
+
+  renderArticles();
+})();
+</script>
+<script>(function(){try{var q=location.search;if(q.indexOf("nostat=1")>-1)localStorage.setItem("nostat","1");if(q.indexOf("nostat=0")>-1)localStorage.removeItem("nostat");if(localStorage.getItem("nostat")||navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;var d=new FormData();d.append("p",location.pathname);d.append("r",document.referrer);navigator.sendBeacon("/t.php",d)}catch(e){}})()</script>
+</body>
+</html>

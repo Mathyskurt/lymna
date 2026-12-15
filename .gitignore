@@ -1,0 +1,21 @@
+# Fichiers contenant des secrets ou des données — ne jamais versionner
+*-config.php
+actu-auto.php
+rdv.php
+stats.php
+*-data/
+lymna-caisse/cuisine-data/
+lymna-caisse/licences-data/
+lymna-caisse/sauvegardes-data/
+*.bak
+*.zip
+
+# Médias et binaires (hébergés sur le serveur, hors dépôt)
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.woff2
+*.pdf

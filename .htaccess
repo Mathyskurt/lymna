@@ -1,0 +1,88 @@
+# ===== Lymna.fr — configuration Apache (Amen) =====
+# Fichier à placer à la racine du site (à côté de index.html).
+# ATTENTION (vérifié le 11/12/2026) : l'hébergement actuel répond via nginx et N'APPLIQUE PAS ce fichier
+# (aucun en-tête de sécurité, aucune réécriture, aucun blocage). La protection réelle des données repose
+# sur les fichiers .php commençant par <?php exit; ?>. Ce fichier ne sert que si Apache est activé.
+
+Options -Indexes
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+# --- Redirection HTTPS ---
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# --- Nouvelle adresse : lymna-ai.fr et www.lymna.fr redirigent vers https://lymna.fr (301, garde le chemin) ---
+# Restent joignables à l'ancienne adresse le temps de la transition : la caisse (transfert des données),
+# le centre de commandement (export de sa sauvegarde), le webhook Stripe et l'application VoltDJ installée (licence.php).
+RewriteCond %{HTTP_HOST} ^(www\.)?lymna-ai\.fr$ [NC]
+RewriteCond %{REQUEST_URI} !^/(lymna-caisse/|admin\.html|admin-acces\.php|stripe-webhook\.php|stripe-public\.php|licence\.php|store/voltdj/app/|store/lymna-caisse/demo/) [NC]
+RewriteRule ^(.*)$ https://lymna.fr/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.lymna\.fr$ [NC]
+RewriteRule ^(.*)$ https://lymna.fr/$1 [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# Centre de Commandement : toujours derrière le mot de passe (admin-acces.php sert _admin.html après connexion)
+RewriteRule ^admin\.html$ admin-acces.php [L]
+# Les anciennes ancres du type /#sites restent gérées par la page d'accueil ; /index.html redirige vers /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] 
+RewriteRule ^index\.html$ / [R=301,L]
+# Flash info (générés automatiquement) et leur plan du site
+RewriteRule ^actualites/flash/([a-z0-9-]+)/?$ /actualites/flash.php?s=$1 [L,QSA]
+RewriteRule ^sitemap-actus\.xml$ /sitemap-actus.php [L]
+</IfModule>
+
+# --- En-têtes de sécurité ---
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+Header always set Cross-Origin-Opener-Policy "same-origin"
+Header always set Strict-Transport-Security "max-age=31536000"
+# Politique de contenu : le site ne charge que ses propres fichiers + les polices Google
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+</IfModule>
+
+# --- Fichiers et dossiers sensibles ---
+<IfModule mod_authz_core.c>
+<FilesMatch "^(lib\.php|actu-lib\.php|stats-lib\.php|paddle-lib\.php|paddle-config\.php|stripe-config\.php|mail-lib\.php|chat-config\.php|auto-lib\.php|centre-lib\.php|priv-lib\.php|veille-lib\.php|sav-cle\.php|sav-cle\.json|LISEZ-?MOI.*\.txt|LISEZMOI.*\.txt|_.*\.html|\.htaccess|.*\.(log|json|bak|old|md|txt\.gz))$">
+Require all denied
+</FilesMatch>
+# sitemap.xml et robots.txt doivent rester publics, ainsi que version.json (mises à jour de la caisse) et actualites-data.json
+# sav-cle.json reste bloqué : la clé publique est servie par sav.php?cle=1
+<FilesMatch "^(robots\.txt|sitemap\.xml|version\.json|actualites-data\.json)$">
+Require all granted
+</FilesMatch>
+</IfModule>
+RedirectMatch 404 ^/(rdv-data|chat-data|sec-data|actu-data|stats-data|retract-data|paddle-data)(/|$)
+
+# --- Type des manifestes d'application ---
+AddType application/manifest+json .webmanifest
+
+# --- Compression ---
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# --- Cache navigateur : fichiers statiques gardés longtemps (le ?v= du CSS force la mise à jour) ---
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresDefault "access plus 0 seconds"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType text/html "access plus 10 minutes"
+ExpiresByType application/xml "access plus 1 day"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(webp|png|jpg|ico|css)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.php$">
+Header set Cache-Control "no-store"
+</FilesMatch>
+</IfModule>

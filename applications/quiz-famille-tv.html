@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Quiz Famille TV">
+    <title>Quiz Famille TV - Édition Grand Format</title>
+<meta name="description" content="Quiz Famille TV : un jeu de questions-réponses à jouer en famille sur la télévision, créé par Lymna.fr.">
+<link rel="canonical" href="https://lymna.fr/applications/quiz-famille-tv.html">
+
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 65%, #020617 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .tv-mode {
+            font-size: 1.15rem;
+        }
+        .tv-mode .tv-question-text {
+            font-size: 2.1rem;
+            line-height: 1.3;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.7)); }
+            50% { filter: drop-shadow(0 0 18px rgba(250, 204, 21, 1)); }
+        }
+        .valid-move-ring {
+            animation: pulseGlow 1.2s infinite ease-in-out;
+            cursor: pointer;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes diceShake {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-18deg) scale(1.12); }
+            50% { transform: rotate(18deg) scale(1.15); }
+            75% { transform: rotate(-10deg) scale(1.08); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .dice-rolling {
+            animation: diceShake 0.45s ease-in-out;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-900">
+
+    <!-- BARRE SUPÉRIEURE (CAST TV, PWA, SON, CHRONO PARTIE) -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-700/70 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+        <div class="flex items-center gap-3">
+            <!-- NOUVEAU LOGO QUIZ FAMILLE TV -->
+            <div class="w-12 h-11 rounded-2xl bg-white/95 p-1 flex items-center justify-center shadow-md border-2 border-amber-400/80 shrink-0">
+                <svg viewBox="0 0 220 175" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="tvBodyGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#22c55e"/>
+                            <stop offset="45%" stop-color="#f59e0b"/>
+                            <stop offset="100%" stop-color="#ec4899"/>
+                        </linearGradient>
+                        <linearGradient id="tvScreenGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#1d4ed8"/>
+                        </linearGradient>
+                        <linearGradient id="textGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fde047"/>
+                            <stop offset="55%" stop-color="#fb923c"/>
+                            <stop offset="100%" stop-color="#ef4444"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Antennes -->
+                    <line x1="104" y1="36" x2="80" y2="12" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="78" cy="10" r="6" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+                    <polyline points="116,36 128,22 122,17 136,8" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="138" cy="7" r="6" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
+                    <!-- Base antenne -->
+                    <path d="M96 42 Q110 28 124 42 Z" fill="#ef4444" stroke="#1e293b" stroke-width="3.5"/>
+                    <!-- Boîtier TV -->
+                    <rect x="64" y="40" width="92" height="68" rx="18" fill="url(#tvBodyGrad)" stroke="#1e293b" stroke-width="4.5"/>
+                    <!-- Écran TV -->
+                    <rect x="73" y="49" width="58" height="50" rx="11" fill="url(#tvScreenGrad)" stroke="#1e293b" stroke-width="4"/>
+                    <path d="M80 57 Q92 53 102 57" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+                    <!-- Boutons TV -->
+                    <circle cx="143" cy="63" r="6" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+                    <circle cx="143" cy="82" r="6" fill="#22c55e" stroke="#1e293b" stroke-width="3"/>
+                    <!-- Jetons colorés autour -->
+                    <ellipse cx="42" cy="42" rx="14" ry="8" transform="rotate(-25 42 42)" fill="#0ea5e9" stroke="#1e293b" stroke-width="3"/>
+                    <ellipse cx="26" cy="74" rx="14" ry="8" transform="rotate(-15 26 74)" fill="#22c55e" stroke="#1e293b" stroke-width="3"/>
+                    <ellipse cx="34" cy="112" rx="14" ry="8" transform="rotate(20 34 112)" fill="#f97316" stroke="#1e293b" stroke-width="3"/>
+                    <ellipse cx="178" cy="40" rx="14" ry="8" transform="rotate(25 178 40)" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+                    <ellipse cx="192" cy="76" rx="14" ry="8" transform="rotate(15 192 76)" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
+                    <ellipse cx="186" cy="112" rx="14" ry="8" transform="rotate(-20 186 112)" fill="#a855f7" stroke="#1e293b" stroke-width="3"/>
+                    <!-- Texte QUIZ -->
+                    <text x="110" y="124" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="900" font-size="38" fill="#1e293b" stroke="#1e293b" stroke-width="9" stroke-linejoin="round">QUIZ</text>
+                    <text x="110" y="124" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="900" font-size="38" fill="url(#textGrad)">QUIZ</text>
+                    <!-- Texte FAMILLE TV -->
+                    <text x="110" y="156" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="900" font-size="27" fill="#1e293b" stroke="#1e293b" stroke-width="8" stroke-linejoin="round">FAMILLE TV</text>
+                    <text x="110" y="156" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="900" font-size="27" fill="url(#textGrad)">FAMILLE TV</text>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-amber-300 via-orange-300 to-pink-400 bg-clip-text text-transparent">
+                    QUIZ FAMILLE TV
+                </h1>
+                <p class="text-xs text-slate-400 hidden sm:block">Édition Multi-Âges • 4 à 10 Joueurs • IA & Hors-ligne</p>
+            </div>
+        </div>
+
+        <!-- Indicateurs en partie -->
+        <div id="gameTopStats" class="hidden flex items-center gap-3 sm:gap-5 bg-slate-800/80 px-4 py-1.5 rounded-2xl border border-slate-700">
+            <div class="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-amber-300" title="Durée de la partie">
+                <span>⏱️</span>
+                <span id="partyTimerDisplay">00:00</span>
+            </div>
+            <div class="h-4 w-px bg-slate-600"></div>
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-300" title="Source des questions">
+                <span>🧠</span>
+                <span id="remainingQuestionsDisplay" class="font-bold text-emerald-400">∞ IA</span>
+            </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="flex items-center gap-2">
+            <button id="btnInstallPWA" onclick="installPWA()" class="hidden px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg transition">
+                <span>📲</span> <span class="hidden sm:inline">Installer l'Appli</span>
+            </button>
+            <button id="btnResetHistory" onclick="resetUsedQuestions()" title="Réinitialiser la mémoire des questions déjà posées" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-300 flex items-center gap-1.5 transition">
+                <span>🔄</span> <span class="hidden lg:inline">Mémoire Q.</span>
+            </button>
+            <button id="btnSoundToggle" onclick="toggleSound()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-emerald-400 flex items-center gap-1.5 transition">
+                <span id="soundIcon">🔊</span> <span class="hidden sm:inline" id="soundLabel">Sons ON</span>
+            </button>
+            <button id="btnCastTV" onclick="castToTV()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg transition">
+                <span>📡</span> <span id="castLabel">Caster sur la TV</span>
+            </button>
+            <button id="btnTvMode" onclick="toggleTvFullScreen()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg transition">
+                <span>📺</span> <span id="tvModeLabel" class="hidden md:inline">Plein Écran</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-6 py-3 rounded-2xl bg-slate-800 border-2 border-amber-400 text-white font-bold shadow-2xl text-center max-w-md animate-pop"></div>
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN 1 : CONFIGURATION DES JOUEURS (4 À 10 JOUEURS + ÂGES)           -->
+    <!-- ===================================================================== -->
+    <main id="setupScreen" class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+        <div class="bg-slate-900/80 border border-slate-700/80 rounded-3xl p-5 sm:p-8 shadow-2xl backdrop-blur-md">
+            <div class="text-center mb-6">
+                <!-- Grand Logo Centré sur l'écran d'accueil -->
+                <div class="mx-auto w-44 sm:w-52 bg-white rounded-3xl p-3 shadow-2xl border-4 border-amber-400 mb-4 transform hover:scale-105 transition">
+                    <svg viewBox="0 0 220 175" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="tvBodyGradHero" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#22c55e"/>
+                                <stop offset="45%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#ec4899"/>
+                            </linearGradient>
+                            <linearGradient id="tvScreenGradHero" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#1d4ed8"/>
+                            </linearGradient>
+                            <linearGradient id="textGradHero" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="55%" stop-color="#fb923c"/>
+                                <stop offset="100%" stop-color="#ef4444"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Confettis & étoiles -->
+                        <text x="58" y="25" font-size="12" fill="#22c55e" font-weight="bold">?</text>
+                        <text x="155" y="26" font-size="12" fill="#0ea5e9" font-weight="bold">★</text>
+                        <text x="16" y="96" font-size="13" fill="#f97316" font-weight="bold">?</text>
+                        <text x="196" y="98" font-size="13" fill="#a855f7" font-weight="bold">?</text>
+                        <!-- Antennes -->
+                        <line x1="104" y1="36" x2="80" y2="12" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="78" cy="10" r="6" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+                        <polyline points="116,36 128,22 122,17 136,8" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="138" cy="7" r="6" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Base antenne -->
+                        <path d="M96 42 Q110 28 124 42 Z" fill="#ef4444" stroke="#1e293b" stroke-width="3.5"/>
+                        <!-- Boîtier TV -->
+                        <rect x="64" y="40" width="92" height="68" rx="18" fill="url(#tvBodyGradHero)" stroke="#1e293b" stroke-width="4.5"/>
+                        <!-- Écran TV -->
+                        <rect x="73" y="49" width="58" height="50" rx="11" fill="url(#tvScreenGradHero)" stroke="#1e293b" stroke-width="4"/>
+                        <path d="M80 57 Q92 53 102 57" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                        <!-- Boutons TV -->
+                        <circle cx="143" cy="63" r="6" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+                        <circle cx="143" cy="82" r="6" fill="#22c55e" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Jetons colorés autour -->
+                        <ellipse cx="42" cy="42" rx="14" ry="8" transform="rotate(-25 42 42)" fill="#0ea5e9" stroke="#1e293b" stroke-width="3"/>
+                        <ellipse cx="26" cy="74" rx="14" ry="8" transform="rotate(-15 26 74)" fill="#22c55e" stroke="#1e293b" stroke-width="3"/>
+                        <ellipse cx="34" cy="112" rx="14" ry="8" transform="rotate(20 34 112)" fill="#f97316" stroke="#1e293b" stroke-width="3"/>
+                        <ellipse cx="178" cy="40" rx="14" ry="8" transform="rotate(25 178 40)" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+                        <ellipse cx="192" cy="76" rx="14" ry="8" transform="rotate(15 192 76)" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
+                        <ellipse cx="186" cy="112" rx="14" ry="8" transform="rotate(-20 186 112)" fill="#a855f7" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Texte QUIZ -->
+                        <text x="110" y="124" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="900" font-size="38" fill="#1e293b" stroke="#1e293b" stroke-width="9" stroke-linejoin="round">QUIZ</text>
+                        <text x="110" y="124" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="900" font-size="38" fill="url(#textGradHero)">QUIZ</text>
+                        <!-- Texte FAMILLE TV -->
+                        <text x="110" y="156" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="900" font-size="27" fill="#1e293b" stroke="#1e293b" stroke-width="8" stroke-linejoin="round">FAMILLE TV</text>
+                        <text x="110" y="156" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="900" font-size="27" fill="url(#textGradHero)">FAMILLE TV</text>
+                    </svg>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-bold text-white">Qui joue ce soir ?</h2>
+                <p class="text-slate-300 mt-1 text-sm sm:text-base">
+                    Entrez le <strong class="text-amber-300">prénom</strong> et l'<strong class="text-pink-300">âge</strong> de chaque joueur (4 à 10 joueurs). Les questions s'adaptent automatiquement à chaque génération !
+                </p>
+            </div>
+
+            <!-- Options de la partie -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 bg-slate-800/70 p-4 rounded-2xl border border-slate-700">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nombre de joueurs</label>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changePlayerCount(-1)" class="w-10 h-10 rounded-xl bg-slate-700 hover:bg-slate-600 font-bold text-xl flex items-center justify-center transition">-</button>
+                        <div id="playerCountLabel" class="flex-1 text-center font-display font-bold text-2xl text-amber-400 bg-slate-900/80 py-1.5 rounded-xl border border-slate-700">4 Joueurs</div>
+                        <button onclick="changePlayerCount(1)" class="w-10 h-10 rounded-xl bg-slate-700 hover:bg-slate-600 font-bold text-xl flex items-center justify-center transition">+</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Durée & Format de Partie</label>
+                    <select id="gameDurationMode" class="w-full h-11 px-3 rounded-xl bg-slate-900 border border-slate-600 text-white font-bold focus:outline-none focus:border-amber-400">
+                        <option value="classic">🏆 Partie Complète (6 Camemberts • ~35-50 min)</option>
+                        <option value="marathon">⏳ Défi Chrono 35 Minutes (Max de camemberts)</option>
+                        <option value="express">⚡ Partie Dynamique (4 Camemberts • ~25-30 min)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Chrono par question (TV)</label>
+                    <select id="questionTimerSetting" class="w-full h-11 px-3 rounded-xl bg-slate-900 border border-slate-600 text-white font-bold focus:outline-none focus:border-amber-400">
+                        <option value="30">⏱️ 30 secondes (Recommandé TV)</option>
+                        <option value="45">⏱️ 45 secondes (Détente)</option>
+                        <option value="0">♾️ Sans limite de temps</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Source des questions</label>
+                    <select id="questionSourceMode" onchange="toggleCustomThemeInput()" class="w-full h-11 px-3 rounded-xl bg-slate-900 border border-indigo-500/60 text-white font-bold focus:outline-none focus:border-amber-400">
+                        <option value="ai_hybrid">✨ IA Infinie + Hors-ligne</option>
+                        <option value="offline">📚 Base intégrée (150+ Q.)</option>
+                    </select>
+                    <input type="text" id="customAiTheme" placeholder="Thème bonus (ex: Disney, Années 90...)" class="mt-2 w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-600 text-xs text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                </div>
+            </div>
+
+            <!-- Liste des joueurs -->
+            <div id="playersListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-6">
+                <!-- Généré dynamiquement -->
+            </div>
+
+            <!-- Légende des catégories -->
+            <div class="mb-7 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">Les 6 Catégories de Camemberts</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs font-bold">
+                    <div class="flex items-center gap-2 bg-sky-500/20 border border-sky-500/40 px-3 py-2 rounded-xl text-sky-300">
+                        <span>🌍</span> Géographie
+                    </div>
+                    <div class="flex items-center gap-2 bg-pink-500/20 border border-pink-500/40 px-3 py-2 rounded-xl text-pink-300">
+                        <span>🎬</span> Divertissement
+                    </div>
+                    <div class="flex items-center gap-2 bg-amber-400/20 border border-amber-400/40 px-3 py-2 rounded-xl text-amber-300">
+                        <span>🏛️</span> Histoire
+                    </div>
+                    <div class="flex items-center gap-2 bg-purple-500/20 border border-purple-500/40 px-3 py-2 rounded-xl text-purple-300">
+                        <span>🎨</span> Arts & Litt.
+                    </div>
+                    <div class="flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/40 px-3 py-2 rounded-xl text-emerald-300">
+                        <span>🔬</span> Sciences & Nat.
+                    </div>
+                    <div class="flex items-center gap-2 bg-orange-500/20 border border-orange-500/40 px-3 py-2 rounded-xl text-orange-300">
+                        <span>⚽</span> Sports & Loisirs
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bouton Lancer -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 hover:from-amber-300 hover:to-pink-400 text-slate-950 font-display font-bold text-xl sm:text-2xl shadow-xl shadow-orange-500/20 transform hover:scale-105 transition flex items-center justify-center gap-3">
+                    <span>🎲</span> LANCER LA PARTIE SUR TV !
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN 2 : PLATEAU DE JEU TV                                           -->
+    <!-- ===================================================================== -->
+    <section id="gameScreen" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- COLONNE GAUCHE : PLATEAU CIRCULAIIRE SVG -->
+            <div class="lg:col-span-7 bg-slate-900/75 border border-slate-700/80 rounded-3xl p-3 sm:p-5 shadow-2xl flex flex-col items-center justify-center relative">
+                <div class="w-full flex items-center justify-between mb-2 px-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Plateau Familial</span>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-400/10 border border-amber-400/30 px-2.5 py-1 rounded-full">
+                        ⭐ Cases Étoiles = Camembert
+                    </span>
+                </div>
+
+                <!-- Conteneur SVG du plateau -->
+                <div class="w-full max-w-[600px] aspect-square relative flex items-center justify-center">
+                    <svg id="boardSvg" viewBox="0 0 600 600" class="w-full h-full drop-shadow-2xl select-none">
+                        <!-- Dessiné dynamiquement en JS -->
+                    </svg>
+                </div>
+            </div>
+
+            <!-- COLONNE DROITE : CONTRÔLES DU TOUR & SCOREBOARD CAMEMBERTS -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+
+                <!-- CARTE DU JOUEUR ACTIF & DÉ -->
+                <div id="activeTurnCard" class="bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-amber-400/80 rounded-3xl p-5 shadow-2xl">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <div id="activePlayerAvatar" class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow-lg border-2 border-white/30">
+                                🦊
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Au tour de</span>
+                                    <span id="activePlayerAgeBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">Adulte</span>
+                                </div>
+                                <h2 id="activePlayerName" class="text-2xl sm:text-3xl font-bold text-white leading-tight">Joueur 1</h2>
+                            </div>
+                        </div>
+
+                        <!-- Dé interactif -->
+                        <button id="rollDiceBtn" onclick="rollDice()" class="group relative w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950 shadow-xl flex flex-col items-center justify-center transform hover:scale-105 active:scale-95 transition border-2 border-white">
+                            <span id="diceFace" class="text-4xl font-display font-extrabold leading-none">🎲</span>
+                            <span id="diceHint" class="text-[10px] font-extrabold uppercase tracking-wider mt-1">Lancer</span>
+                        </button>
+                    </div>
+
+                    <!-- Message d'instruction dynamique -->
+                    <div id="turnInstructionBox" class="bg-slate-950/80 border border-slate-700 rounded-2xl p-3.5 text-center">
+                        <p id="turnInstructionText" class="text-base sm:text-lg font-bold text-amber-200">
+                            Cliquez sur le dé pour lancer !
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CLASSEMENT & CAMEMBERTS DE TOUS LES JOUEURS -->
+                <div class="bg-slate-900/85 border border-slate-700/80 rounded-3xl p-4 sm:p-5 shadow-xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <span>🏆</span> Camemberts & Joueurs
+                        </h3>
+                        <button onclick="confirmQuitGame()" class="text-xs font-bold text-slate-400 hover:text-rose-400 underline">
+                            Quitter la partie
+                        </button>
+                    </div>
+
+                    <div id="scoreboardList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE 1 : QUESTION GRAND FORMAT TV                                   -->
+    <!-- ===================================================================== -->
+    <div id="questionModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-3xl bg-slate-900 border-2 border-slate-600 rounded-3xl overflow-hidden shadow-2xl animate-pop">
+            <!-- En-tête catégorie -->
+            <div id="qModalHeader" class="px-6 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-3">
+                    <span id="qCategoryIcon" class="text-3xl sm:text-4xl">🌍</span>
+                    <div>
+                        <p id="qCategoryName" class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide">Géographie</p>
+                        <p id="qPlayerTarget" class="text-xs sm:text-sm font-semibold opacity-90">Pour Lucas • Niveau Enfant</p>
+                    </div>
+                </div>
+
+                <!-- Badges Enjeu & Chrono -->
+                <div class="flex items-center gap-2">
+                    <span id="qWedgeBadge" class="hidden px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm uppercase shadow">
+                        ⭐ Camembert en jeu !
+                    </span>
+                    <span id="qFinalBadge" class="hidden px-3 py-1 rounded-full bg-rose-500 text-white font-extrabold text-xs sm:text-sm uppercase shadow">
+                        👑 Question Finale !
+                    </span>
+                    <div id="qTimerBox" class="px-3.5 py-1.5 rounded-2xl bg-slate-950/70 border border-white/20 font-display font-bold text-xl sm:text-2xl text-amber-300">
+                        <span id="qTimerValue">30</span>s
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corps de la question -->
+            <div class="p-6 sm:p-8">
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 sm:p-7 mb-6 text-center shadow-inner min-h-[130px] flex items-center justify-center">
+                    <p id="qText" class="tv-question-text text-xl sm:text-2xl md:text-3xl font-bold text-white leading-snug">
+                        Chargement de la question...
+                    </p>
+                </div>
+
+                <!-- Zone de réponse cachée puis révélée -->
+                <div id="qAnswerBox" class="hidden mb-6 bg-emerald-950/70 border-2 border-emerald-400 rounded-2xl p-5 text-center animate-pop">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Bonne réponse</p>
+                    <p id="qAnswerText" class="text-2xl sm:text-3xl font-display font-bold text-white">
+                        Paris
+                    </p>
+                </div>
+
+                <!-- Bouton Révéler -->
+                <div id="qRevealControls" class="flex justify-center">
+                    <button onclick="revealAnswer()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-display font-bold text-xl shadow-lg transform hover:scale-105 transition">
+                        👁️ Révéler la réponse
+                    </button>
+                </div>
+
+                <!-- Boutons Validation (Bonne / Mauvaise réponse) -->
+                <div id="qValidationControls" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="handleAnswerResult(false)" class="py-4 px-6 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-xl shadow-lg flex items-center justify-center gap-2 transition">
+                        <span>❌</span> Mauvaise réponse
+                    </button>
+                    <button onclick="handleAnswerResult(true)" class="py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xl shadow-lg flex items-center justify-center gap-2 transition">
+                        <span>✅</span> Bonne réponse !
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE 2 : CHOIX DE CATÉGORIE (CASE CENTRALE OU FINALE)               -->
+    <!-- ===================================================================== -->
+    <div id="categoryChoiceModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-xl bg-slate-900 border-2 border-amber-400 rounded-3xl p-6 sm:p-8 shadow-2xl animate-pop text-center">
+            <h3 id="catChoiceTitle" class="text-2xl sm:text-3xl font-bold text-white mb-2">Choisissez une catégorie</h3>
+            <p id="catChoiceSubtitle" class="text-slate-300 text-sm sm:text-base mb-6">
+                Les adversaires choisissent la catégorie de la question finale !
+            </p>
+            <div id="catChoiceButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Généré dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE 3 : VICTOIRE / FIN DE PARTIE                                   -->
+    <!-- ===================================================================== -->
+    <div id="victoryModal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-lg flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-amber-400 rounded-3xl p-6 sm:p-10 text-center shadow-2xl animate-pop">
+            <div class="text-6xl sm:text-7xl mb-4">🏆🎉👑</div>
+            <h2 class="text-3xl sm:text-5xl font-bold bg-gradient-to-r from-amber-300 via-pink-300 to-emerald-300 bg-clip-text text-transparent mb-2">
+                VICTOIRE !
+            </h2>
+            <p id="winnerAnnouncement" class="text-xl sm:text-2xl font-bold text-white mb-6">
+                Bravo à toute la famille !
+            </p>
+            <div id="finalPodiumList" class="bg-slate-950/70 rounded-2xl p-4 mb-6 text-left space-y-2 max-h-60 overflow-y-auto border border-slate-700">
+                <!-- Podium -->
+            </div>
+            <button onclick="returnToSetup()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-display font-bold text-xl shadow-xl hover:scale-105 transition">
+                🔄 Rejouer une nouvelle partie
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE DE CONFIRMATION PERSONNALISÉE (SANS ALERT/CONFIRM)             -->
+    <!-- ===================================================================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-600 rounded-3xl p-6 max-w-md w-full text-center shadow-2xl animate-pop">
+            <h3 id="confirmTitle" class="text-xl font-bold text-white mb-2">Confirmation</h3>
+            <p id="confirmMessage" class="text-slate-300 text-sm mb-6">Voulez-vous vraiment continuer ?</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 font-bold text-white">Annuler</button>
+                <button id="confirmYesBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 font-bold text-white">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+/**
+ * ============================================================================
+ * 1. MOTEUR SONORE SYNTHÉTISÉ (WEB AUDIO API - ZÉRO FICHIER EXTERNE)
+ * ============================================================================
+ */
+class SoundEngine {
+    constructor() {
+        this.enabled = true;
+        this.ctx = null;
+    }
+
+    init() {
+        if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+        }
+    }
+
+    playTone(freq, type, duration, delay = 0, gainVal = 0.15) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+    }
+
+    diceRoll() {
+        for (let i = 0; i < 6; i++) {
+            this.playTone(220 + Math.random() * 280, 'triangle', 0.06, i * 0.055, 0.12);
+        }
+    }
+
+    stepMove() {
+        this.playTone(520, 'sine', 0.08, 0, 0.1);
+    }
+
+    correct() {
+        this.playTone(523.25, 'triangle', 0.15, 0, 0.18);
+        this.playTone(659.25, 'triangle', 0.15, 0.1, 0.18);
+        this.playTone(783.99, 'triangle', 0.3, 0.2, 0.2);
+    }
+
+    wedgeWon() {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, idx) => this.playTone(n, 'triangle', 0.25, idx * 0.1, 0.22));
+    }
+
+    wrong() {
+        this.playTone(300, 'sawtooth', 0.2, 0, 0.14);
+        this.playTone(220, 'sawtooth', 0.35, 0.18, 0.14);
+    }
+
+    tick() {
+        this.playTone(880, 'sine', 0.05, 0, 0.08);
+    }
+
+    victory() {
+        const melody = [523.25, 523.25, 523.25, 659.25, 783.99, 659.25, 1046.50];
+        const times = [0, 0.15, 0.3, 0.45, 0.65, 0.85, 1.05];
+        melody.forEach((n, i) => this.playTone(n, 'triangle', 0.3, times[i], 0.22));
+    }
+}
+
+const sfx = new SoundEngine();
+
+function toggleSound() {
+    sfx.enabled = !sfx.enabled;
+    if (sfx.enabled) sfx.init();
+    document.getElementById('soundIcon').textContent = sfx.enabled ? '🔊' : '🔇';
+    document.getElementById('soundLabel').textContent = sfx.enabled ? 'Sons ON' : 'Sons OFF';
+    showToast(sfx.enabled ? '🔊 Effets sonores activés' : '🔇 Effets sonores coupés');
+}
+
+/**
+ * ============================================================================
+ * 2. CATÉGORIES & BASE DE QUESTIONS MULTI-ÂGES (150+ QUESTIONS INTÉGRÉES)
+ * ============================================================================
+ */
+const CATEGORIES = {
+    geo: { id: 'geo', name: 'Géographie', color: '#0ea5e9', bgHeader: 'bg-sky-600', icon: '🌍' },
+    ent: { id: 'ent', name: 'Divertissement', color: '#ec4899', bgHeader: 'bg-pink-600', icon: '🎬' },
+    his: { id: 'his', name: 'Histoire', color: '#f59e0b', bgHeader: 'bg-amber-600', icon: '🏛️' },
+    art: { id: 'art', name: 'Arts & Littérature', color: '#a855f7', bgHeader: 'bg-purple-600', icon: '🎨' },
+    sci: { id: 'sci', name: 'Sciences & Nature', color: '#10b981', bgHeader: 'bg-emerald-600', icon: '🔬' },
+    spo: { id: 'spo', name: 'Sports & Loisirs', color: '#f97316', bgHeader: 'bg-orange-600', icon: '⚽' }
+};
+
+const CATEGORY_KEYS = Object.keys(CATEGORIES);
+
+const QUESTIONS_DB = [
+    // --- GÉOGRAPHIE ---
+    { id: 'g1', cat: 'geo', lvl: 'kid', q: "Quelle est la capitale de la France ?", a: "Paris" },
+    { id: 'g2', cat: 'geo', lvl: 'kid', q: "Sur quel continent se trouvent les lions et les girafes à l'état sauvage ?", a: "L'Afrique" },
+    { id: 'g3', cat: 'geo', lvl: 'kid', q: "Quel grand océan borde l'ouest de la France ?", a: "L'océan Atlantique" },
+    { id: 'g4', cat: 'geo', lvl: 'kid', q: "Quel pays a la forme d'une botte sur la carte de l'Europe ?", a: "L'Italie" },
+    { id: 'g5', cat: 'geo', lvl: 'kid', q: "Quelle est la plus haute montagne de France ?", a: "Le Mont-Blanc" },
+    { id: 'g6', cat: 'geo', lvl: 'kid', q: "Dans quel pays se trouve la Tour de Pise ?", a: "En Italie" },
+    { id: 'g7', cat: 'geo', lvl: 'kid', q: "Quel fleuve traverse Paris ?", a: "La Seine" },
+    { id: 'g8', cat: 'geo', lvl: 'kid', q: "De quelle couleur est le fond du drapeau du Japon avec son cercle rouge ?", a: "Blanc" },
+    { id: 'g9', cat: 'geo', lvl: 'teen', q: "Quelle est la capitale du Canada ?", a: "Ottawa" },
+    { id: 'g10', cat: 'geo', lvl: 'teen', q: "Quel est le plus grand désert chaud du monde ?", a: "Le Sahara" },
+    { id: 'g11', cat: 'geo', lvl: 'teen', q: "Dans quel pays se trouve le Machu Picchu ?", a: "Au Pérou" },
+    { id: 'g12', cat: 'geo', lvl: 'teen', q: "Quelle mer sépare l'Europe de l'Afrique ?", a: "La mer Méditerranée" },
+    { id: 'g13', cat: 'geo', lvl: 'teen', q: "Quelle est la capitale de l'Australie ?", a: "Canberra" },
+    { id: 'g14', cat: 'geo', lvl: 'teen', q: "Quel fleuve traverse l'Égypte du sud au nord ?", a: "Le Nil" },
+    { id: 'g15', cat: 'geo', lvl: 'teen', q: "Quel est le plus petit pays du monde en superficie ?", a: "Le Vatican" },
+    { id: 'g16', cat: 'geo', lvl: 'teen', q: "Quelle chaîne de montagnes sépare la France de l'Espagne ?", a: "Les Pyrénées" },
+    { id: 'g17', cat: 'geo', lvl: 'adult', q: "Quelle est la capitale de la Nouvelle-Zélande ?", a: "Wellington" },
+    { id: 'g18', cat: 'geo', lvl: 'adult', q: "Quel détroit sépare l'Asie de l'Amérique du Nord ?", a: "Le détroit de Béring" },
+    { id: 'g19', cat: 'geo', lvl: 'adult', q: "Quel pays possède le plus grand nombre d'îles au monde ?", a: "La Suède (plus de 260 000 îles)" },
+    { id: 'g20', cat: 'geo', lvl: 'adult', q: "Quelle est la capitale de l'Islande ?", a: "Reykjavik" },
+    { id: 'g21', cat: 'geo', lvl: 'adult', q: "Dans quel pays se trouve le désert d'Atacama ?", a: "Au Chili" },
+    { id: 'g22', cat: 'geo', lvl: 'adult', q: "Quel fleuve traverse le plus grand nombre de pays en Europe ?", a: "Le Danube (10 pays)" },
+    { id: 'g23', cat: 'geo', lvl: 'adult', q: "Quelle est la capitale du Maroc ?", a: "Rabat" },
+    { id: 'g24', cat: 'geo', lvl: 'adult', q: "Quel lac d'Afrique est le deuxième plus grand lac d'eau douce au monde ?", a: "Le lac Victoria" },
+
+    // --- DIVERTISSEMENT ---
+    { id: 'e1', cat: 'ent', lvl: 'kid', q: "Comment s'appelle le bonhomme de neige qui adore les câlins dans La Reine des Neiges ?", a: "Olaf" },
+    { id: 'e2', cat: 'ent', lvl: 'kid', q: "Quel plombier moustachu porte une casquette rouge dans les jeux vidéo ?", a: "Mario" },
+    { id: 'e3', cat: 'ent', lvl: 'kid', q: "Comment s'appelle le poisson-clown perdu dans le dessin animé de Pixar ?", a: "Nemo" },
+    { id: 'e4', cat: 'ent', lvl: 'kid', q: "Quel animal est Simba dans Le Roi Lion ?", a: "Un lion" },
+    { id: 'e5', cat: 'ent', lvl: 'kid', q: "De quelle couleur est Pikachu dans Pokémon ?", a: "Jaune" },
+    { id: 'e6', cat: 'ent', lvl: 'kid', q: "Comment s'appelle le cow-boy héros de Toy Story ?", a: "Woody" },
+    { id: 'e7', cat: 'ent', lvl: 'kid', q: "Quel super-héros lance des toiles d'araignée ?", a: "Spider-Man" },
+    { id: 'e8', cat: 'ent', lvl: 'kid', q: "Dans quel dessin animé trouve-t-on Chase, Marcus et Stella ?", a: "La Pat' Patrouille" },
+    { id: 'e9', cat: 'ent', lvl: 'teen', q: "Comment s'appelle l'école de sorcellerie fréquentée par Harry Potter ?", a: "Poudlard" },
+    { id: 'e10', cat: 'ent', lvl: 'teen', q: "Quel jeu vidéo de construction est composé entièrement de blocs cubiques ?", a: "Minecraft" },
+    { id: 'e11', cat: 'ent', lvl: 'teen', q: "Dans Star Wars, qui est le père de Luke Skywalker ?", a: "Dark Vador (Anakin Skywalker)" },
+    { id: 'e12', cat: 'ent', lvl: 'teen', q: "Quelle série Netflix se déroule dans la ville fictive d'Hawkins avec le Monde à l'Envers ?", a: "Stranger Things" },
+    { id: 'e13', cat: 'ent', lvl: 'teen', q: "Quel chanteur belge a interprété « Papaoutai » et « Alors on danse » ?", a: "Stromae" },
+    { id: 'e14', cat: 'ent', lvl: 'teen', q: "Quel studio d'animation japonais a réalisé « Le Voyage de Chihiro » ?", a: "Le Studio Ghibli" },
+    { id: 'e15', cat: 'ent', lvl: 'teen', q: "Comment s'appelle le marteau enchanté de Thor chez Marvel ?", a: "Mjöllnir" },
+    { id: 'e16', cat: 'ent', lvl: 'teen', q: "Dans quel film un ogre vert vit-il dans un marais avec un âne bavard ?", a: "Shrek" },
+    { id: 'e17', cat: 'ent', lvl: 'adult', q: "Qui a réalisé le film « Titanic » en 1997 ?", a: "James Cameron" },
+    { id: 'e18', cat: 'ent', lvl: 'adult', q: "Quel groupe britannique a chanté « Bohemian Rhapsody » ?", a: "Queen" },
+    { id: 'e19', cat: 'ent', lvl: 'adult', q: "Dans quelle ville se déroule la série « La Casa de Papel » ?", a: "Madrid" },
+    { id: 'e20', cat: 'ent', lvl: 'adult', q: "Quel acteur français joue le rôle principal dans la série « Lupin » sur Netflix ?", a: "Omar Sy" },
+    { id: 'e21', cat: 'ent', lvl: 'adult', q: "Quel film français avec Jean Dujardin a remporté 5 Oscars en 2012 ?", a: "The Artist" },
+    { id: 'e22', cat: 'ent', lvl: 'adult', q: "Qui est le compositeur des musiques de « Star Wars », « Indiana Jones » et « Jurassic Park » ?", a: "John Williams" },
+    { id: 'e23', cat: 'ent', lvl: 'adult', q: "Dans la série « Friends », comment s'appelle le café où se retrouvent les personnages ?", a: "Central Perk" },
+    { id: 'e24', cat: 'ent', lvl: 'adult', q: "Quel réalisateur est célèbre pour « Pulp Fiction » et « Kill Bill » ?", a: "Quentin Tarantino" },
+
+    // --- HISTOIRE ---
+    { id: 'h1', cat: 'his', lvl: 'kid', q: "Qui habitait dans les châteaux forts au Moyen Âge avec des chevaliers ?", a: "Les rois et les seigneurs" },
+    { id: 'h2', cat: 'his', lvl: 'kid', q: "Quel peuple de l'Antiquité a construit les grandes pyramides ?", a: "Les Égyptiens" },
+    { id: 'h3', cat: 'his', lvl: 'kid', q: "Quel célèbre chef gaulois a résisté à Jules César à Alésia ?", a: "Vercingétorix" },
+    { id: 'h4', cat: 'his', lvl: 'kid', q: "Quel monument parisien en fer a été construit pour l'Exposition universelle de 1889 ?", a: "La Tour Eiffel" },
+    { id: 'h5', cat: 'his', lvl: 'kid', q: "Comment s'appelaient les grands guerriers scandinaves qui naviguaient sur des drakkars ?", a: "Les Vikings" },
+    { id: 'h6', cat: 'his', lvl: 'kid', q: "Quel roi de France était surnommé le « Roi-Soleil » ?", a: "Louis XIV" },
+    { id: 'h7', cat: 'his', lvl: 'kid', q: "Quel navigateur a atteint l'Amérique en 1492 ?", a: "Christophe Colomb" },
+    { id: 'h8', cat: 'his', lvl: 'kid', q: "En quel mois fête-t-on la fête nationale française du 14 ?", a: "En juillet (14 juillet)" },
+    { id: 'h9', cat: 'his', lvl: 'teen', q: "En quelle année a eu lieu la Révolution française avec la prise de la Bastille ?", a: "1789" },
+    { id: 'h10', cat: 'his', lvl: 'teen', q: "Qui a été le premier homme à marcher sur la Lune en 1969 ?", a: "Neil Armstrong" },
+    { id: 'h11', cat: 'his', lvl: 'teen', q: "Quelle jeune héroïne française a libéré Orléans pendant la guerre de Cent Ans ?", a: "Jeanne d'Arc" },
+    { id: 'h12', cat: 'his', lvl: 'teen', q: "En quelle année s'est terminée la Seconde Guerre mondiale ?", a: "1945" },
+    { id: 'h13', cat: 'his', lvl: 'teen', q: "Quel empereur français a été exilé sur l'île de Sainte-Hélène ?", a: "Napoléon Bonaparte" },
+    { id: 'h14', cat: 'his', lvl: 'teen', q: "Quel mur séparant une capitale européenne est tombé en novembre 1989 ?", a: "Le mur de Berlin" },
+    { id: 'h15', cat: 'his', lvl: 'teen', q: "Quelle célèbre reine d'Égypte a séduit Jules César puis Marc Antoine ?", a: "Cléopâtre" },
+    { id: 'h16', cat: 'his', lvl: 'teen', q: "En quelle année a débuté la Première Guerre mondiale ?", a: "1914" },
+    { id: 'h17', cat: 'his', lvl: 'adult', q: "Quel traité signé en 1992 a institué l'Union européenne et préparé l'euro ?", a: "Le traité de Maastricht" },
+    { id: 'h18', cat: 'his', lvl: 'adult', q: "En quelle année la Ve République française a-t-elle été proclamée ?", a: "1958" },
+    { id: 'h19', cat: 'his', lvl: 'adult', q: "Quel roi de France a signé l'édit de Nantes en 1598 ?", a: "Henri IV" },
+    { id: 'h20', cat: 'his', lvl: 'adult', q: "Quelle civilisation précolombienne avait pour capitale Tenochtitlan ?", a: "Les Aztèques" },
+    { id: 'h21', cat: 'his', lvl: 'adult', q: "En quelle année l'abolition de la peine de mort a-t-elle été votée en France ?", a: "1981" },
+    { id: 'h22', cat: 'his', lvl: 'adult', q: "Quel pharaon avait un tombeau découvert intact en 1922 par Howard Carter ?", a: "Toutânkhamon" },
+    { id: 'h23', cat: 'his', lvl: 'adult', q: "Quelle bataille de 1815 a marqué la défaite définitive de Napoléon Ier ?", a: "La bataille de Waterloo" },
+    { id: 'h24', cat: 'his', lvl: 'adult', q: "Qui était le premier président de la Ve République française ?", a: "Charles de Gaulle" },
+
+    // --- ARTS & LITTÉRATURE ---
+    { id: 'a1', cat: 'art', lvl: 'kid', q: "De quelle couleur devient un mélange de peinture bleue et jaune ?", a: "Vert" },
+    { id: 'a2', cat: 'art', lvl: 'kid', q: "Quel pantin en bois voit son nez s'allonger quand il ment ?", a: "Pinocchio" },
+    { id: 'a3', cat: 'art', lvl: 'kid', q: "Combien y a-t-il de nains autour de Blanche-Neige ?", a: "Sept" },
+    { id: 'a4', cat: 'art', lvl: 'kid', q: "Quel petit garçon blond vient d'une minuscule planète avec sa rose ?", a: "Le Petit Prince" },
+    { id: 'a5', cat: 'art', lvl: 'kid', q: "Quel animal gagne la course contre le lièvre dans la fable de Jean de La Fontaine ?", a: "La tortue" },
+    { id: 'a6', cat: 'art', lvl: 'kid', q: "Comment s'appelle le célèbre reporter belge à la houppe accompagné de Milou ?", a: "Tintin" },
+    { id: 'a7', cat: 'art', lvl: 'kid', q: "Quel instrument de musique possède des touches noires et blanches ?", a: "Le piano" },
+    { id: 'a8', cat: 'art', lvl: 'kid', q: "Dans quel conte une jeune fille perd-elle sa pantoufle de verre à minuit ?", a: "Cendrillon" },
+    { id: 'a9', cat: 'art', lvl: 'teen', q: "Qui a peint le célèbre tableau de « La Joconde » ?", a: "Léonard de Vinci" },
+    { id: 'a10', cat: 'art', lvl: 'teen', q: "Dans quel grand musée parisien peut-on admirer La Joconde ?", a: "Le musée du Louvre" },
+    { id: 'a11', cat: 'art', lvl: 'teen', q: "Qui a écrit « Les Misérables » et « Notre-Dame de Paris » ?", a: "Victor Hugo" },
+    { id: 'a12', cat: 'art', lvl: 'teen', q: "Quel dramaturge anglais a écrit « Roméo et Juliette » ?", a: "William Shakespeare" },
+    { id: 'a13', cat: 'art', lvl: 'teen', q: "Quel peintre néerlandais s'est coupé une partie de l'oreille ?", a: "Vincent van Gogh" },
+    { id: 'a14', cat: 'art', lvl: 'teen', q: "Qui a créé la bande dessinée « Astérix » avec Albert Uderzo ?", a: "René Goscinny" },
+    { id: 'a15', cat: 'art', lvl: 'teen', q: "Comment appelle-t-on les bandes dessinées japonaises ?", a: "Les mangas" },
+    { id: 'a16', cat: 'art', lvl: 'teen', q: "Qui a écrit « Le Petit Prince » ?", a: "Antoine de Saint-Exupéry" },
+    { id: 'a17', cat: 'art', lvl: 'adult', q: "Quel peintre espagnol est le cofondateur du cubisme et a peint « Guernica » ?", a: "Pablo Picasso" },
+    { id: 'a18', cat: 'art', lvl: 'adult', q: "Quel écrivain français a rédigé « À la recherche du temps perdu » ?", a: "Marcel Proust" },
+    { id: 'a19', cat: 'art', lvl: 'adult', q: "Quel mouvement artistique tire son nom d'un tableau de Claude Monet ?", a: "L'impressionnisme" },
+    { id: 'a20', cat: 'art', lvl: 'adult', q: "Qui a sculpté « Le Penseur » ?", a: "Auguste Rodin" },
+    { id: 'a21', cat: 'art', lvl: 'adult', q: "Quel auteur a créé le détective privé Sherlock Holmes ?", a: "Arthur Conan Doyle" },
+    { id: 'a22', cat: 'art', lvl: 'adult', q: "Quel peintre surréaliste est célèbre pour ses montres molles ?", a: "Salvador Dalí" },
+    { id: 'a23', cat: 'art', lvl: 'adult', q: "Qui a écrit « L'Étranger » et « La Peste » ?", a: "Albert Camus" },
+    { id: 'a24', cat: 'art', lvl: 'adult', q: "Combien de cordes possède un violon classique ?", a: "4 cordes" },
+
+    // --- SCIENCES & NATURE ---
+    { id: 's1', cat: 'sci', lvl: 'kid', q: "Combien de pattes possède une araignée ?", a: "8 pattes" },
+    { id: 's2', cat: 'sci', lvl: 'kid', q: "Quelle planète est la plus proche du Soleil ?", a: "Mercure" },
+    { id: 's3', cat: 'sci', lvl: 'kid', q: "Quel est le plus grand mammifère marin vivant sur Terre ?", a: "La baleine bleue" },
+    { id: 's4', cat: 'sci', lvl: 'kid', q: "De quoi les abeilles ont-elles besoin dans les fleurs pour fabriquer du miel ?", a: "Le nectar" },
+    { id: 's5', cat: 'sci', lvl: 'kid', q: "En quoi se transforme la chenille dans son cocon ?", a: "En papillon" },
+    { id: 's6', cat: 'sci', lvl: 'kid', q: "Combien y a-t-il de planètes dans notre système solaire ?", a: "8 planètes" },
+    { id: 's7', cat: 'sci', lvl: 'kid', q: "Quel gaz respirons-nous pour vivre ?", a: "L'oxygène (dioxygène)" },
+    { id: 's8', cat: 'sci', lvl: 'kid', q: "À quelle température l'eau gèle-t-elle pour devenir de la glace ?", a: "0 degré Celsius" },
+    { id: 's9', cat: 'sci', lvl: 'teen', q: "Quelle est la formule chimique de l'eau ?", a: "H2O" },
+    { id: 's10', cat: 'sci', lvl: 'teen', q: "Quelle planète du système solaire est surnommée la « planète rouge » ?", a: "Mars" },
+    { id: 's11', cat: 'sci', lvl: 'teen', q: "Quel organe du corps humain pompe le sang ?", a: "Le cœur" },
+    { id: 's12', cat: 'sci', lvl: 'teen', q: "Quelle est la vitesse approximative de la lumière dans le vide ?", a: "300 000 km/s" },
+    { id: 's13', cat: 'sci', lvl: 'teen', q: "Quel scientifique a découvert la gravité en observant une pomme tomber ?", a: "Isaac Newton" },
+    { id: 's14', cat: 'sci', lvl: 'teen', q: "Quelle est la plus grande planète du système solaire ?", a: "Jupiter" },
+    { id: 's15', cat: 'sci', lvl: 'teen', q: "Comment appelle-t-on un animal qui mange à la fois des plantes et de la viande ?", a: "Un omnivore" },
+    { id: 's16', cat: 'sci', lvl: 'teen', q: "Quel métal est liquide à température ambiante ?", a: "Le mercure" },
+    { id: 's17', cat: 'sci', lvl: 'adult', q: "Quel est le symbole chimique de l'or dans le tableau périodique ?", a: "Au" },
+    { id: 's18', cat: 'sci', lvl: 'adult', q: "Qui a découvert le vaccin contre la rage en 1885 ?", a: "Louis Pasteur" },
+    { id: 's19', cat: 'sci', lvl: 'adult', q: "Combien d'os compte environ le squelette d'un être humain adulte ?", a: "206 os" },
+    { id: 's20', cat: 'sci', lvl: 'adult', q: "Quelle scientifique a reçu deux prix Nobel (Physique et Chimie) ?", a: "Marie Curie" },
+    { id: 's21', cat: 'sci', lvl: 'adult', q: "Quel gaz est le plus abondant dans l'atmosphère terrestre ?", a: "L'azote (diazote, ~78%)" },
+    { id: 's22', cat: 'sci', lvl: 'adult', q: "Quelle particule subatomique porte une charge électrique négative ?", a: "L'électron" },
+    { id: 's23', cat: 'sci', lvl: 'adult', q: "Quel est l'organe le plus lourd et le plus grand du corps humain ?", a: "La peau" },
+    { id: 's24', cat: 'sci', lvl: 'adult', q: "Quelle hormone régule le taux de sucre dans le sang ?", a: "L'insuline" },
+
+    // --- SPORTS & LOISIRS ---
+    { id: 'p1', cat: 'spo', lvl: 'kid', q: "Combien de joueurs d'une même équipe sont sur le terrain au football ?", a: "11 joueurs" },
+    { id: 'p2', cat: 'spo', lvl: 'kid', q: "Avec quoi frappe-t-on la balle au tennis ?", a: "Une raquette" },
+    { id: 'p3', cat: 'spo', lvl: 'kid', q: "De quelle couleur sont les 5 anneaux des Jeux Olympiques ?", a: "Bleu, jaune, noir, vert et rouge" },
+    { id: 'p4', cat: 'spo', lvl: 'kid', q: "Dans quel sport marque-t-on des paniers ?", a: "Le basket-ball" },
+    { id: 'p5', cat: 'spo', lvl: 'kid', q: "Quelle est la forme d'un ballon de rugby ?", a: "Ovale" },
+    { id: 'p6', cat: 'spo', lvl: 'kid', q: "Quel jeu de société consiste à acheter des rues et des gares pour ruiner ses adversaires ?", a: "Le Monopoly" },
+    { id: 'p7', cat: 'spo', lvl: 'kid', q: "Combien de quilles faut-il faire tomber au bowling pour faire un strike ?", a: "10 quilles" },
+    { id: 'p8', cat: 'spo', lvl: 'kid', q: "Dans quel sport utilise-t-on un volant au lieu d'une balle ?", a: "Le badminton" },
+    { id: 'p9', cat: 'spo', lvl: 'teen', q: "Quelle couleur de maillot porte le leader du classement général du Tour de France ?", a: "Le maillot jaune" },
+    { id: 'p10', cat: 'spo', lvl: 'teen', q: "En quelle année la France a-t-elle remporté sa deuxième Coupe du monde de football ?", a: "2018" },
+    { id: 'p11', cat: 'spo', lvl: 'teen', q: "Combien de cases comporte un plateau de jeu d'échecs ?", a: "64 cases" },
+    { id: 'p12', cat: 'spo', lvl: 'teen', q: "Quel tournoi de tennis du Grand Chelem se joue sur terre battue à Paris ?", a: "Roland-Garros" },
+    { id: 'p13', cat: 'spo', lvl: 'teen', q: "Quelle distance exacte parcourt-on lors d'un marathon ?", a: "42,195 km" },
+    { id: 'p14', cat: 'spo', lvl: 'teen', q: "Quel judoka français est multiple champion olympique des poids lourds ?", a: "Teddy Riner" },
+    { id: 'p15', cat: 'spo', lvl: 'teen', q: "Combien de joueurs composent une équipe de volley-ball sur le terrain ?", a: "6 joueurs" },
+    { id: 'p16', cat: 'spo', lvl: 'teen', q: "Dans quel pays se sont déroulés les Jeux Olympiques d'été en 2024 ?", a: "En France (Paris)" },
+    { id: 'p17', cat: 'spo', lvl: 'adult', q: "Quel joueur de tennis détient le record de titres remportés à Roland-Garros ?", a: "Rafael Nadal (14 titres)" },
+    { id: 'p18', cat: 'spo', lvl: 'adult', q: "Combien de points vaut un essai transformé au rugby à XV ?", a: "7 points (5 + 2)" },
+    { id: 'p19', cat: 'spo', lvl: 'adult', q: "Quel pilote de Formule 1 partage avec Michael Schumacher le record de 7 titres mondiaux ?", a: "Lewis Hamilton" },
+    { id: 'p20', cat: 'spo', lvl: 'adult', q: "Dans quelle ville ont eu lieu les premiers Jeux Olympiques modernes en 1896 ?", a: "Athènes" },
+    { id: 'p21', cat: 'spo', lvl: 'adult', q: "Quel nageur américain détient le record absolu de médailles olympiques ?", a: "Michael Phelps (28 médailles)" },
+    { id: 'p22', cat: 'spo', lvl: 'adult', q: "Combien de trous comporte un parcours standard de golf ?", a: "18 trous" },
+    { id: 'p23', cat: 'spo', lvl: 'adult', q: "Quel pays a remporté le plus grand nombre de Coupes du monde de football ?", a: "Le Brésil (5 titres)" },
+    { id: 'p24', cat: 'spo', lvl: 'adult', q: "Au billard français, combien de billes se trouvent sur le tapis ?", a: "3 billes" }
+];
+
+// Mémoire anti-répétition
+let usedQuestionIds = new Set();
+try {
+    const saved = localStorage.getItem('trivial_famille_used_q');
+    if (saved) usedQuestionIds = new Set(JSON.parse(saved));
+} catch (e) {}
+
+function saveUsedQuestions() {
+    try {
+        localStorage.setItem('trivial_famille_used_q', JSON.stringify([...usedQuestionIds]));
+    } catch (e) {}
+    updateRemainingCounter();
+}
+
+function resetUsedQuestions() {
+    usedQuestionIds.clear();
+    aiAskedHistory.length = 0;
+    try {
+        localStorage.removeItem('trivial_famille_used_q');
+    } catch (e) {}
+    updateRemainingCounter();
+    showToast("🔄 Mémoire des questions réinitialisée !");
+}
+
+function updateRemainingCounter() {
+    const el = document.getElementById('remainingQuestionsDisplay');
+    if (el) {
+        if (gameState && gameState.sourceMode === 'ai_hybrid') {
+            el.textContent = "∞ IA + Hors-ligne";
+        } else {
+            const rem = Math.max(0, QUESTIONS_DB.length - usedQuestionIds.size);
+            el.textContent = `${rem} / ${QUESTIONS_DB.length}`;
+        }
+    }
+}
+
+function toggleCustomThemeInput() {
+    const mode = document.getElementById('questionSourceMode').value;
+    const input = document.getElementById('customAiTheme');
+    if (input) input.classList.toggle('hidden', mode !== 'ai_hybrid');
+}
+
+const aiAskedHistory = [];
+
+async function generateAIQuestion(categoryId, playerAge, customTheme = '') {
+    const catName = CATEGORIES[categoryId].name;
+    const ageGroup = playerAge <= 12
+        ? `un enfant de ${playerAge} ans (vocabulaire simple, ludique, accessible à son âge)`
+        : playerAge <= 17
+        ? `un adolescent de ${playerAge} ans (culture générale collège/lycée, pop culture actuelle)`
+        : `un adulte de ${playerAge} ans (culture générale riche, stimulante et variée)`;
+
+    const themeInstruction = customTheme.trim()
+        ? `Intègre si possible une touche ou un clin d'œil au thème "${customTheme.trim()}" tout en respectant la catégorie ${catName}.`
+        : '';
+
+    const recentList = aiAskedHistory.slice(-15).join(' | ');
+    const prompt = `Génère UNE question de quiz originale de type Trivial Pursuit en français.
+Catégorie : ${catName}.
+Public cible : ${ageGroup}.
+${themeInstruction}
+${recentList ? `Ne pose aucune question similaire à celles-ci : ${recentList}` : ''}
+La question doit être claire, amusante à lire à voix haute sur une télévision en famille, et avoir une réponse courte et précise.`;
+
+    const apiKey = "";
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+    const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+                type: "OBJECT",
+                properties: {
+                    q: { type: "STRING" },
+                    a: { type: "STRING" }
+                },
+                required: ["q", "a"]
+            }
+        }
+    };
+
+    const delays = [800, 1600, 3200];
+    for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const result = await response.json();
+            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!text) throw new Error('Empty response');
+            const parsed = JSON.parse(text);
+            if (parsed.q && parsed.a) {
+                aiAskedHistory.push(parsed.q);
+                return { cat: categoryId, q: parsed.q, a: parsed.a, isAI: true };
+            }
+        } catch (err) {
+            if (attempt === delays.length) return null;
+            await new Promise(res => setTimeout(res, delays[attempt]));
+        }
+    }
+    return null;
+}
+
+function getAgeTier(age) {
+    if (age <= 12) return 'kid';
+    if (age <= 17) return 'teen';
+    return 'adult';
+}
+
+function getAgeTierLabel(age) {
+    if (age <= 12) return `Enfant (${age} ans)`;
+    if (age <= 17) return `Ado (${age} ans)`;
+    return `Adulte (${age} ans)`;
+}
+
+function pickRandomQuestion(catId, playerAge) {
+    const tier = getAgeTier(playerAge);
+    let pool = QUESTIONS_DB.filter(q => q.cat === catId && q.lvl === tier && !usedQuestionIds.has(q.id));
+
+    if (pool.length === 0) {
+        pool = QUESTIONS_DB.filter(q => q.cat === catId && !usedQuestionIds.has(q.id));
+    }
+    if (pool.length === 0) {
+        QUESTIONS_DB.filter(q => q.cat === catId).forEach(q => usedQuestionIds.delete(q.id));
+        pool = QUESTIONS_DB.filter(q => q.cat === catId && q.lvl === tier);
+        if (pool.length === 0) pool = QUESTIONS_DB.filter(q => q.cat === catId);
+    }
+
+    const randomIndex = Math.floor(Math.random() * pool.length);
+    const chosen = pool[randomIndex];
+    usedQuestionIds.add(chosen.id);
+    saveUsedQuestions();
+    return chosen;
+}
+
+/**
+ * ============================================================================
+ * 3. CONFIGURATION DES JOUEURS (MINIMUM 4, MAXIMUM 10 JOUEURS)
+ * ============================================================================
+ */
+const PLAYER_PRESETS = [
+    { name: 'Lucas', age: 9, avatar: '🦊', color: '#38bdf8' },
+    { name: 'Emma', age: 14, avatar: '🐼', color: '#f472b6' },
+    { name: 'Maman', age: 38, avatar: '🦁', color: '#fbbf24' },
+    { name: 'Papa', age: 40, avatar: '🐯', color: '#34d399' },
+    { name: 'Mamie', age: 66, avatar: '🦉', color: '#c084fc' },
+    { name: 'Papy', age: 68, avatar: '🐢', color: '#fb923c' },
+    { name: 'Chloé', age: 11, avatar: '🦄', color: '#f87171' },
+    { name: 'Léo', age: 16, avatar: '🐺', color: '#2dd4bf' },
+    { name: 'Tatie', age: 34, avatar: '🦋', color: '#a78bfa' },
+    { name: 'Tonton', age: 36, avatar: '🦖', color: '#facc15' }
+];
+
+let setupPlayers = JSON.parse(JSON.stringify(PLAYER_PRESETS.slice(0, 4)));
+
+function changePlayerCount(delta) {
+    const newCount = setupPlayers.length + delta;
+    if (newCount < 4) {
+        showToast("⚠️ Il faut minimum 4 joueurs pour lancer la partie !");
+        return;
+    }
+    if (newCount > 10) {
+        showToast("⚠️ Maximum 10 joueurs par partie !");
+        return;
+    }
+    if (delta > 0) {
+        const preset = PLAYER_PRESETS[newCount - 1];
+        setupPlayers.push({ ...preset });
+    } else {
+        setupPlayers.pop();
+    }
+    renderPlayersForm();
+}
+
+function updateSetupPlayer(index, field, value) {
+    if (field === 'age') {
+        let num = parseInt(value);
+        if (isNaN(num) || num < 4) num = 4;
+        if (num > 110) num = 110;
+        setupPlayers[index].age = num;
+        renderPlayersForm();
+    } else {
+        setupPlayers[index][field] = value;
+    }
+}
+
+function renderPlayersForm() {
+    document.getElementById('playerCountLabel').textContent = `${setupPlayers.length} Joueurs`;
+    const container = document.getElementById('playersListContainer');
+    container.innerHTML = '';
+
+    setupPlayers.forEach((p, idx) => {
+        const tierLabel = getAgeTierLabel(p.age);
+        const tierColor = p.age <= 12
+            ? 'text-sky-300 bg-sky-500/20 border-sky-500/40'
+            : p.age <= 17
+            ? 'text-pink-300 bg-pink-500/20 border-pink-500/40'
+            : 'text-amber-300 bg-amber-500/20 border-amber-500/40';
+
+        const card = document.createElement('div');
+        card.className = 'flex items-center gap-3 bg-slate-800/90 border border-slate-700 p-3 rounded-2xl shadow';
+        card.innerHTML = `
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0 border border-white/20" style="background-color: ${p.color}33">
+                ${p.avatar}
+            </div>
+            <div class="flex-1 min-w-0">
+                <label class="block text-[10px] font-bold uppercase text-slate-400">Joueur ${idx + 1}</label>
+                <input type="text" value="${p.name}" onchange="updateSetupPlayer(${idx}, 'name', this.value)"
+                    placeholder="Prénom" maxlength="16"
+                    class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-1.5 text-white font-bold text-sm sm:text-base focus:outline-none focus:border-amber-400">
+            </div>
+            <div class="w-24 shrink-0">
+                <label class="block text-[10px] font-bold uppercase text-slate-400">Âge</label>
+                <input type="number" min="4" max="110" value="${p.age}" onchange="updateSetupPlayer(${idx}, 'age', this.value)"
+                    class="w-full bg-slate-900 border border-slate-600 rounded-xl px-2.5 py-1.5 text-center text-white font-bold text-sm sm:text-base focus:outline-none focus:border-amber-400">
+            </div>
+            <div class="hidden sm:flex flex-col items-end shrink-0 w-24">
+                <span class="text-[10px] font-bold px-2 py-1 rounded-lg border ${tierColor}">${tierLabel.split(' ')[0]}</span>
+                <div class="flex gap-1 mt-1">
+                    <button type="button" onclick="updateSetupPlayer(${idx}, 'age', 9)" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-300" title="Enfant">🧒</button>
+                    <button type="button" onclick="updateSetupPlayer(${idx}, 'age', 15)" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-300" title="Ado">🧑</button>
+                    <button type="button" onclick="updateSetupPlayer(${idx}, 'age', 35)" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-300" title="Adulte">🧔</button>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+/**
+ * ============================================================================
+ * 4. GÉOMÉTRIE DU PLATEAU DE JEU (42 CASES EN ROUE + 36 RAYONS + CENTRE)
+ * ============================================================================
+ */
+const BOARD_NODES = {};
+const RING_COUNT = 42;
+const CENTER_X = 300;
+const CENTER_Y = 300;
+const OUTER_R = 255;
+
+function buildBoardGraph() {
+    Object.keys(BOARD_NODES).forEach(k => delete BOARD_NODES[k]);
+
+    BOARD_NODES['hub'] = {
+        id: 'hub',
+        type: 'hub',
+        cat: 'hub',
+        x: CENTER_X,
+        y: CENTER_Y,
+        neighbors: []
+    };
+
+    for (let i = 0; i < RING_COUNT; i++) {
+        const angle = (i * 2 * Math.PI) / RING_COUNT - Math.PI / 2;
+        const isWedge = (i % 7 === 0);
+        const spokeIdx = Math.floor(i / 7);
+        const catKey = isWedge
+            ? CATEGORY_KEYS[spokeIdx]
+            : CATEGORY_KEYS[(i + spokeIdx) % CATEGORY_KEYS.length];
+
+        const id = `r_${i}`;
+        BOARD_NODES[id] = {
+            id,
+            type: isWedge ? 'wedge' : 'ring',
+            cat: catKey,
+            x: CENTER_X + OUTER_R * Math.cos(angle),
+            y: CENTER_Y + OUTER_R * Math.sin(angle),
+            neighbors: []
+        };
+    }
+
+    for (let i = 0; i < RING_COUNT; i++) {
+        const curr = `r_${i}`;
+        const next = `r_${(i + 1) % RING_COUNT}`;
+        const prev = `r_${(i - 1 + RING_COUNT) % RING_COUNT}`;
+        BOARD_NODES[curr].neighbors.push(next, prev);
+    }
+
+    const spokeRadii = [65, 112, 160, 208];
+    for (let s = 0; s < 6; s++) {
+        const wedgeIdx = s * 7;
+        const angle = (wedgeIdx * 2 * Math.PI) / RING_COUNT - Math.PI / 2;
+
+        for (let step = 0; step < 4; step++) {
+            const id = `s_${s}_${step}`;
+            const catKey = CATEGORY_KEYS[(s + step + 1) % CATEGORY_KEYS.length];
+            BOARD_NODES[id] = {
+                id,
+                type: 'spoke',
+                cat: catKey,
+                x: CENTER_X + spokeRadii[step] * Math.cos(angle),
+                y: CENTER_Y + spokeRadii[step] * Math.sin(angle),
+                neighbors: []
+            };
+        }
+
+        BOARD_NODES['hub'].neighbors.push(`s_${s}_0`);
+        BOARD_NODES[`s_${s}_0`].neighbors.push('hub', `s_${s}_1`);
+        BOARD_NODES[`s_${s}_1`].neighbors.push(`s_${s}_0`, `s_${s}_2`);
+        BOARD_NODES[`s_${s}_2`].neighbors.push(`s_${s}_1`, `s_${s}_3`);
+        BOARD_NODES[`s_${s}_3`].neighbors.push(`s_${s}_2`, `r_${wedgeIdx}`);
+        BOARD_NODES[`r_${wedgeIdx}`].neighbors.push(`s_${s}_3`);
+    }
+}
+
+function getReachableNodes(startId, steps) {
+    const results = new Set();
+    function dfs(currId, rem, visited) {
+        if (rem === 0) {
+            results.add(currId);
+            return;
+        }
+        for (const nextId of BOARD_NODES[currId].neighbors) {
+            if (!visited.has(nextId)) {
+                const nextVisited = new Set(visited);
+                nextVisited.add(nextId);
+                dfs(nextId, rem - 1, nextVisited);
+            }
+        }
+    }
+    dfs(startId, steps, new Set([startId]));
+    return Array.from(results);
+}
+
+/**
+ * ============================================================================
+ * 5. ÉTAT DE LA PARTIE & BOUCLE DE JEU
+ * ============================================================================
+ */
+let gameState = {
+    players: [],
+    currentPlayerIdx: 0,
+    phase: 'ROLL',
+    diceValue: 0,
+    validMoves: [],
+    mode: 'classic',
+    sourceMode: 'ai_hybrid',
+    customTheme: '',
+    targetWedges: 6,
+    questionTimeLimit: 30,
+    partySecondsElapsed: 0,
+    partyTimerInterval: null,
+    questionTimerInterval: null,
+    currentQuestion: null
+};
+
+function startGame() {
+    sfx.init();
+    gameState.mode = document.getElementById('gameDurationMode').value;
+    gameState.sourceMode = document.getElementById('questionSourceMode').value;
+    gameState.customTheme = document.getElementById('customAiTheme').value.trim();
+    gameState.questionTimeLimit = parseInt(document.getElementById('questionTimerSetting').value);
+    gameState.targetWedges = gameState.mode === 'express' ? 4 : 6;
+
+    gameState.players = setupPlayers.map((p, idx) => ({
+        id: idx,
+        name: p.name.trim() || `Joueur ${idx + 1}`,
+        age: p.age,
+        avatar: p.avatar,
+        color: p.color,
+        nodeId: 'hub',
+        wedges: []
+    }));
+
+    gameState.currentPlayerIdx = 0;
+    gameState.phase = 'ROLL';
+    gameState.validMoves = [];
+    gameState.partySecondsElapsed = 0;
+
+    buildBoardGraph();
+
+    document.getElementById('setupScreen').classList.add('hidden');
+    document.getElementById('gameScreen').classList.remove('hidden');
+    document.getElementById('gameTopStats').classList.remove('hidden');
+
+    startPartyTimer();
+    updateRemainingCounter();
+    renderAll();
+}
+
+function startPartyTimer() {
+    clearInterval(gameState.partyTimerInterval);
+    gameState.partyTimerInterval = setInterval(() => {
+        gameState.partySecondsElapsed++;
+        const mins = Math.floor(gameState.partySecondsElapsed / 60);
+        const secs = gameState.partySecondsElapsed % 60;
+        const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        if (gameState.mode === 'marathon') {
+            const totalLimit = 35 * 60;
+            const left = Math.max(0, totalLimit - gameState.partySecondsElapsed);
+            const lMins = Math.floor(left / 60);
+            const lSecs = left % 60;
+            document.getElementById('partyTimerDisplay').textContent = `-${String(lMins).padStart(2, '0')}:${String(lSecs).padStart(2, '0')}`;
+            if (left === 0 && gameState.phase !== 'VICTORY') {
+                endMarathonByTime();
+            }
+        } else {
+            document.getElementById('partyTimerDisplay').textContent = formatted;
+        }
+    }, 1000);
+}
+
+function endMarathonByTime() {
+    clearInterval(gameState.partyTimerInterval);
+    const sorted = [...gameState.players].sort((a, b) => b.wedges.length - a.wedges.length);
+    triggerVictory(sorted[0], "Fin des 35 minutes ! Le joueur avec le plus de camemberts remporte la partie :");
+}
+
+function renderAll() {
+    renderBoardSVG();
+    renderTurnPanel();
+    renderScoreboard();
+}
+
+/**
+ * ============================================================================
+ * 6. RENDU DU PLATEAU SVG & DES PIONS
+ * ============================================================================
+ */
+function renderBoardSVG() {
+    const svg = document.getElementById('boardSvg');
+    svg.innerHTML = '';
+
+    const bgCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    bgCircle.setAttribute('cx', CENTER_X);
+    bgCircle.setAttribute('cy', CENTER_Y);
+    bgCircle.setAttribute('r', 282);
+    bgCircle.setAttribute('fill', '#0f172a');
+    bgCircle.setAttribute('stroke', '#334155');
+    bgCircle.setAttribute('stroke-width', '4');
+    svg.appendChild(bgCircle);
+
+    const drawnEdges = new Set();
+    Object.values(BOARD_NODES).forEach(node => {
+        node.neighbors.forEach(nbId => {
+            const key = [node.id, nbId].sort().join('-');
+            if (!drawnEdges.has(key)) {
+                drawnEdges.add(key);
+                const nb = BOARD_NODES[nbId];
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', node.x);
+                line.setAttribute('y1', node.y);
+                line.setAttribute('x2', nb.x);
+                line.setAttribute('y2', nb.y);
+                line.setAttribute('stroke', '#334155');
+                line.setAttribute('stroke-width', '6');
+                line.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(line);
+            }
+        });
+    });
+
+    Object.values(BOARD_NODES).forEach(node => {
+        const isValid = gameState.phase === 'MOVE' && gameState.validMoves.includes(node.id);
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+        if (isValid) {
+            g.setAttribute('class', 'valid-move-ring');
+            g.onclick = () => selectDestinationNode(node.id);
+        }
+
+        if (node.type === 'hub') {
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', node.x);
+            c.setAttribute('cy', node.y);
+            c.setAttribute('r', 32);
+            c.setAttribute('fill', '#1e293b');
+            c.setAttribute('stroke', isValid ? '#facc15' : '#f8fafc');
+            c.setAttribute('stroke-width', isValid ? '5' : '3');
+            g.appendChild(c);
+
+            const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            txt.setAttribute('x', node.x);
+            txt.setAttribute('y', node.y + 8);
+            txt.setAttribute('text-anchor', 'middle');
+            txt.setAttribute('font-size', '24');
+            txt.textContent = '👑';
+            g.appendChild(txt);
+        } else {
+            const cat = CATEGORIES[node.cat];
+            const radius = node.type === 'wedge' ? 19 : 13.5;
+
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', node.x);
+            c.setAttribute('cy', node.y);
+            c.setAttribute('r', radius);
+            c.setAttribute('fill', cat.color);
+            c.setAttribute('stroke', isValid ? '#ffffff' : '#0f172a');
+            c.setAttribute('stroke-width', isValid ? '4' : '2');
+            g.appendChild(c);
+
+            if (node.type === 'wedge') {
+                const star = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                star.setAttribute('x', node.x);
+                star.setAttribute('y', node.y + 5);
+                star.setAttribute('text-anchor', 'middle');
+                star.setAttribute('font-size', '15');
+                star.setAttribute('fill', '#ffffff');
+                star.textContent = '★';
+                g.appendChild(star);
+            }
+        }
+
+        if (isValid) {
+            const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ring.setAttribute('cx', node.x);
+            ring.setAttribute('cy', node.y);
+            ring.setAttribute('r', node.type === 'hub' ? 38 : 23);
+            ring.setAttribute('fill', 'none');
+            ring.setAttribute('stroke', '#facc15');
+            ring.setAttribute('stroke-width', '3');
+            ring.setAttribute('stroke-dasharray', '5,4');
+            g.appendChild(ring);
+        }
+
+        svg.appendChild(g);
+    });
+
+    const playersByNode = {};
+    gameState.players.forEach(p => {
+        if (!playersByNode[p.nodeId]) playersByNode[p.nodeId] = [];
+        playersByNode[p.nodeId].push(p);
+    });
+
+    Object.entries(playersByNode).forEach(([nodeId, plist]) => {
+        const node = BOARD_NODES[nodeId];
+        plist.forEach((p, idx) => {
+            const isCurrent = p.id === gameState.players[gameState.currentPlayerIdx].id;
+            const offsetAngle = (idx * 2 * Math.PI) / plist.length;
+            const dist = plist.length > 1 ? 11 : 0;
+            const px = node.x + dist * Math.cos(offsetAngle);
+            const py = node.y + dist * Math.sin(offsetAngle);
+
+            const pg = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+            if (isCurrent) {
+                const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                halo.setAttribute('cx', px);
+                halo.setAttribute('cy', py);
+                halo.setAttribute('r', 18);
+                halo.setAttribute('fill', 'none');
+                halo.setAttribute('stroke', '#facc15');
+                halo.setAttribute('stroke-width', '3');
+                pg.appendChild(halo);
+            }
+
+            const token = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            token.setAttribute('cx', px);
+            token.setAttribute('cy', py);
+            token.setAttribute('r', isCurrent ? 14 : 11);
+            token.setAttribute('fill', p.color);
+            token.setAttribute('stroke', '#ffffff');
+            token.setAttribute('stroke-width', '2');
+            pg.appendChild(token);
+
+            const emoji = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            emoji.setAttribute('x', px);
+            emoji.setAttribute('y', py + 4);
+            emoji.setAttribute('text-anchor', 'middle');
+            emoji.setAttribute('font-size', isCurrent ? '14' : '11');
+            emoji.textContent = p.avatar;
+            pg.appendChild(emoji);
+
+            svg.appendChild(pg);
+        });
+    });
+}
+
+/**
+ * ============================================================================
+ * 7. PANNEAU DU TOUR & SCOREBOARD
+ * ============================================================================
+ */
+function renderTurnPanel() {
+    const activePlayer = gameState.players[gameState.currentPlayerIdx];
+    document.getElementById('activePlayerAvatar').textContent = activePlayer.avatar;
+    document.getElementById('activePlayerAvatar').style.backgroundColor = `${activePlayer.color}44`;
+    document.getElementById('activePlayerName').textContent = activePlayer.name;
+    document.getElementById('activePlayerAgeBadge').textContent = getAgeTierLabel(activePlayer.age);
+
+    const diceBtn = document.getElementById('rollDiceBtn');
+    const diceFace = document.getElementById('diceFace');
+    const diceHint = document.getElementById('diceHint');
+    const instruction = document.getElementById('turnInstructionText');
+
+    const diceEmojis = ['🎲', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣'];
+
+    if (gameState.phase === 'ROLL') {
+        diceBtn.disabled = false;
+        diceBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+        diceFace.textContent = '🎲';
+        diceHint.textContent = 'Lancer';
+        instruction.textContent = `${activePlayer.name}, cliquez sur le dé pour jouer !`;
+    } else if (gameState.phase === 'MOVE') {
+        diceBtn.disabled = true;
+        diceBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        diceFace.textContent = diceEmojis[gameState.diceValue] || gameState.diceValue;
+        diceHint.textContent = `Score : ${gameState.diceValue}`;
+        instruction.textContent = `🎯 Avancez de ${gameState.diceValue} cases : cliquez sur une case entourée en jaune !`;
+    } else {
+        diceBtn.disabled = true;
+        instruction.textContent = `❓ Répondez à la question sur l'écran TV !`;
+    }
+}
+
+function renderScoreboard() {
+    const container = document.getElementById('scoreboardList');
+    container.innerHTML = '';
+
+    gameState.players.forEach((p, idx) => {
+        const isCurrent = idx === gameState.currentPlayerIdx;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between p-3 rounded-2xl border transition ${
+            isCurrent
+                ? 'bg-slate-800 border-amber-400 shadow-md'
+                : 'bg-slate-950/60 border-slate-800'
+        }`;
+
+        const wedgesHtml = CATEGORY_KEYS.map(catKey => {
+            const hasWedge = p.wedges.includes(catKey);
+            const cat = CATEGORIES[catKey];
+            return `
+                <span title="${cat.name}" class="w-6 h-6 rounded-full flex items-center justify-center text-xs border ${
+                    hasWedge ? 'border-white shadow-sm scale-105' : 'border-slate-700 opacity-25 grayscale'
+                }" style="background-color: ${hasWedge ? cat.color : '#1e293b'}">
+                    ${cat.icon}
+                </span>
+            `;
+        }).join('');
+
+        row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 border border-white/20" style="background-color: ${p.color}33">
+                    ${p.avatar}
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-bold text-white text-sm sm:text-base truncate">${p.name}</span>
+                        <span class="text-[11px] text-slate-400">(${p.age} ans)</span>
+                    </div>
+                    <div class="text-xs font-semibold text-amber-300">
+                        ${p.wedges.length} / ${gameState.targetWedges} camemberts
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+                ${wedgesHtml}
+            </div>
+        `;
+        container.appendChild(row);
+    });
+}
+
+function rollDice() {
+    if (gameState.phase !== 'ROLL') return;
+    sfx.diceRoll();
+
+    const diceBtn = document.getElementById('rollDiceBtn');
+    diceBtn.classList.add('dice-rolling');
+
+    setTimeout(() => {
+        diceBtn.classList.remove('dice-rolling');
+        const val = Math.floor(Math.random() * 6) + 1;
+        gameState.diceValue = val;
+        const activePlayer = gameState.players[gameState.currentPlayerIdx];
+        gameState.validMoves = getReachableNodes(activePlayer.nodeId, val);
+        gameState.phase = 'MOVE';
+        renderAll();
+    }, 420);
+}
+
+function selectDestinationNode(nodeId) {
+    if (gameState.phase !== 'MOVE' || !gameState.validMoves.includes(nodeId)) return;
+    sfx.stepMove();
+
+    const activePlayer = gameState.players[gameState.currentPlayerIdx];
+    activePlayer.nodeId = nodeId;
+    gameState.validMoves = [];
+
+    const destNode = BOARD_NODES[nodeId];
+    renderAll();
+
+    if (destNode.type === 'hub') {
+        const hasAllWedges = activePlayer.wedges.length >= gameState.targetWedges;
+        openCategoryChoiceModal(hasAllWedges);
+    } else {
+        const isWedgeSpace = destNode.type === 'wedge';
+        openQuestionModal(destNode.cat, isWedgeSpace, false);
+    }
+}
+
+/**
+ * ============================================================================
+ * 8. MODALE DE QUESTION & CHRONO (IA INFINIE + SECOURS HORS-LIGNE)
+ * ============================================================================
+ */
+async function openQuestionModal(catId, isWedgeSpace, isFinalAttempt) {
+    gameState.phase = 'QUESTION';
+    const activePlayer = gameState.players[gameState.currentPlayerIdx];
+    const cat = CATEGORIES[catId];
+
+    const header = document.getElementById('qModalHeader');
+    header.className = `px-6 py-4 flex items-center justify-between text-white ${cat.bgHeader}`;
+
+    document.getElementById('qCategoryIcon').textContent = cat.icon;
+    document.getElementById('qCategoryName').textContent = cat.name;
+    document.getElementById('qPlayerTarget').textContent = `Pour ${activePlayer.name} • ${getAgeTierLabel(activePlayer.age)}`;
+
+    const wedgeBadge = document.getElementById('qWedgeBadge');
+    const finalBadge = document.getElementById('qFinalBadge');
+    wedgeBadge.classList.toggle('hidden', !isWedgeSpace || isFinalAttempt);
+    finalBadge.classList.toggle('hidden', !isFinalAttempt);
+
+    document.getElementById('qAnswerBox').classList.add('hidden');
+    document.getElementById('qRevealControls').classList.add('hidden');
+    document.getElementById('qValidationControls').classList.add('hidden');
+    document.getElementById('qTimerBox').classList.add('hidden');
+
+    document.getElementById('qText').innerHTML = `
+        <span class="inline-flex items-center gap-3 text-amber-300 animate-pulse">
+            <span>✨</span> <span>Création d'une question sur-mesure...</span>
+        </span>
+    `;
+    document.getElementById('questionModal').classList.remove('hidden');
+
+    let question = null;
+    if (gameState.sourceMode === 'ai_hybrid' && navigator.onLine) {
+        question = await generateAIQuestion(catId, activePlayer.age, gameState.customTheme);
+    }
+    if (!question) {
+        question = pickRandomQuestion(catId, activePlayer.age);
+    }
+
+    gameState.currentQuestion = { ...question, isWedgeSpace, isFinalAttempt };
+    document.getElementById('qText').textContent = question.q;
+    document.getElementById('qAnswerText').textContent = question.a;
+    document.getElementById('qRevealControls').classList.remove('hidden');
+
+    clearInterval(gameState.questionTimerInterval);
+    const timerBox = document.getElementById('qTimerBox');
+    if (gameState.questionTimeLimit > 0) {
+        timerBox.classList.remove('hidden');
+        let timeLeft = gameState.questionTimeLimit;
+        document.getElementById('qTimerValue').textContent = timeLeft;
+
+        gameState.questionTimerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('qTimerValue').textContent = Math.max(0, timeLeft);
+            if (timeLeft <= 5 && timeLeft > 0) sfx.tick();
+            if (timeLeft <= 0) {
+                clearInterval(gameState.questionTimerInterval);
+                revealAnswer();
+            }
+        }, 1000);
+    } else {
+        timerBox.classList.add('hidden');
+    }
+}
+
+function revealAnswer() {
+    clearInterval(gameState.questionTimerInterval);
+    document.getElementById('qAnswerBox').classList.remove('hidden');
+    document.getElementById('qRevealControls').classList.add('hidden');
+    document.getElementById('qValidationControls').classList.remove('hidden');
+}
+
+function handleAnswerResult(isCorrect) {
+    document.getElementById('questionModal').classList.add('hidden');
+    const activePlayer = gameState.players[gameState.currentPlayerIdx];
+    const qInfo = gameState.currentQuestion;
+
+    if (isCorrect) {
+        if (qInfo.isFinalAttempt) {
+            sfx.victory();
+            triggerVictory(activePlayer, `${activePlayer.name} a réuni tous ses camemberts et réussi la question finale !`);
+            return;
+        }
+
+        if (qInfo.isWedgeSpace && !activePlayer.wedges.includes(qInfo.cat)) {
+            activePlayer.wedges.push(qInfo.cat);
+            sfx.wedgeWon();
+            showToast(`🧀 Bravo ${activePlayer.name} ! Camembert ${CATEGORIES[qInfo.cat].name} gagné !`);
+        } else {
+            sfx.correct();
+            showToast(`✅ Bonne réponse ! ${activePlayer.name} rejoue !`);
+        }
+
+        gameState.phase = 'ROLL';
+        renderAll();
+    } else {
+        sfx.wrong();
+        showToast(`❌ Dommage ! Au tour du joueur suivant.`);
+        gameState.currentPlayerIdx = (gameState.currentPlayerIdx + 1) % gameState.players.length;
+        gameState.phase = 'ROLL';
+        renderAll();
+    }
+}
+
+function openCategoryChoiceModal(isFinalAttempt) {
+    const activePlayer = gameState.players[gameState.currentPlayerIdx];
+    document.getElementById('catChoiceTitle').textContent = isFinalAttempt
+        ? `👑 Question Finale pour ${activePlayer.name} !`
+        : `⭐ Case Centrale : Choisissez un thème`;
+
+    document.getElementById('catChoiceSubtitle').textContent = isFinalAttempt
+        ? `Les autres joueurs choisissent la catégorie que ${activePlayer.name} doit réussir pour gagner !`
+        : `${activePlayer.name}, choisissez la catégorie de votre question :`;
+
+    const container = document.getElementById('catChoiceButtons');
+    container.innerHTML = '';
+
+    CATEGORY_KEYS.forEach(catKey => {
+        const cat = CATEGORIES[catKey];
+        const btn = document.createElement('button');
+        btn.className = `p-4 rounded-2xl font-display font-bold text-lg text-white flex items-center justify-center gap-2.5 shadow-lg hover:scale-105 transition ${cat.bgHeader}`;
+        btn.innerHTML = `<span>${cat.icon}</span> <span>${cat.name}</span>`;
+        btn.onclick = () => {
+            document.getElementById('categoryChoiceModal').classList.add('hidden');
+            openQuestionModal(catKey, false, isFinalAttempt);
+        };
+        container.appendChild(btn);
+    });
+
+    document.getElementById('categoryChoiceModal').classList.remove('hidden');
+}
+
+function triggerVictory(winner, subtitleText) {
+    gameState.phase = 'VICTORY';
+    clearInterval(gameState.partyTimerInterval);
+    document.getElementById('winnerAnnouncement').textContent = subtitleText;
+
+    const podium = document.getElementById('finalPodiumList');
+    const sorted = [...gameState.players].sort((a, b) => b.wedges.length - a.wedges.length);
+    podium.innerHTML = sorted.map((p, i) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-700">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-amber-400">#${i + 1}</span>
+                <span>${p.avatar}</span>
+                <span class="font-bold text-white">${p.name}</span>
+            </div>
+            <span class="text-sm font-bold text-emerald-400">${p.wedges.length} / ${gameState.targetWedges} camemberts</span>
+        </div>
+    `).join('');
+
+    document.getElementById('victoryModal').classList.remove('hidden');
+}
+
+/**
+ * ============================================================================
+ * 9. CAST TV, PLEIN ÉCRAN, NOTIFICATIONS & UTILITAIRES
+ * ============================================================================
+ */
+async function castToTV() {
+    if ('PresentationRequest' in window) {
+        try {
+            const request = new PresentationRequest([window.location.href]);
+            const connection = await request.start();
+            showToast("📺 Diffusion TV connectée !");
+            if (!document.body.classList.contains('tv-mode')) {
+                document.body.classList.add('tv-mode');
+                document.getElementById('tvModeLabel').textContent = 'Quitter TV';
+            }
+            connection.onterminate = () => showToast("📺 Diffusion TV terminée.");
+            return;
+        } catch (err) {
+            if (err && err.name === 'NotAllowedError') return;
+        }
+    }
+    showToast("📡 Pour caster sur votre TV : cliquez sur le menu de votre navigateur (⋮) puis « Caster » (Chrome/Edge) ou AirPlay (Safari).");
+}
+
+function toggleTvFullScreen() {
+    document.body.classList.toggle('tv-mode');
+    const isTv = document.body.classList.contains('tv-mode');
+    document.getElementById('tvModeLabel').textContent = isTv ? 'Quitter TV' : 'Plein Écran';
+
+    if (isTv && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    } else if (!isTv && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+    }
+    showToast(isTv ? '📺 Mode Grand Format TV activé !' : '💻 Affichage standard rétabli');
+}
+
+let toastTimeout = null;
+function showToast(msg) {
+    const el = document.getElementById('toastNotification');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => el.classList.add('hidden'), 3800);
+}
+
+function confirmQuitGame() {
+    document.getElementById('confirmTitle').textContent = 'Quitter la partie en cours ?';
+    document.getElementById('confirmMessage').textContent = 'La progression des camemberts de cette partie sera perdue.';
+    document.getElementById('confirmYesBtn').onclick = () => {
+        closeConfirmModal();
+        returnToSetup();
+    };
+    document.getElementById('confirmModal').classList.remove('hidden');
+}
+
+function closeConfirmModal() {
+    document.getElementById('confirmModal').classList.add('hidden');
+}
+
+function returnToSetup() {
+    clearInterval(gameState.partyTimerInterval);
+    clearInterval(gameState.questionTimerInterval);
+    document.getElementById('victoryModal').classList.add('hidden');
+    document.getElementById('gameScreen').classList.add('hidden');
+    document.getElementById('gameTopStats').classList.add('hidden');
+    document.getElementById('setupScreen').classList.remove('hidden');
+    renderPlayersForm();
+}
+
+// Initialisation & Configuration PWA autonome avec le nouveau logo TV
+let deferredPWAPrompt = null;
+
+function setupPWA() {
+    try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#ffffff"/><line x1="240" y1="130" x2="180" y2="65" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/><circle cx="176" cy="60" r="16" fill="#facc15" stroke="#1e293b" stroke-width="8"/><line x1="272" y1="130" x2="332" y2="65" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/><circle cx="336" cy="60" r="16" fill="#ef4444" stroke="#1e293b" stroke-width="8"/><rect x="120" y="130" width="272" height="200" rx="45" fill="#f59e0b" stroke="#1e293b" stroke-width="14"/><rect x="148" y="158" width="165" height="144" rx="28" fill="#0ea5e9" stroke="#1e293b" stroke-width="12"/><circle cx="352" cy="200" r="18" fill="#38bdf8" stroke="#1e293b" stroke-width="10"/><circle cx="352" cy="258" r="18" fill="#22c55e" stroke="#1e293b" stroke-width="10"/><text x="256" y="425" font-family="sans-serif" font-weight="900" font-size="82" text-anchor="middle" fill="#f97316" stroke="#1e293b" stroke-width="6">QUIZ TV</text></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+        const manifest = {
+            name: "Quiz Famille TV",
+            short_name: "Quiz TV",
+            description: "Jeu de quiz familial multi-âges grand format TV",
+            start_url: window.location.href,
+            display: "standalone",
+            background_color: "#0f172a",
+            theme_color: "#0f172a",
+            icons: [
+                { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+            ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(link);
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+            const swCode = `
+                const CACHE_NAME = 'quiz-famille-tv-v1';
+                self.addEventListener('install', (e) => self.skipWaiting());
+                self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+                self.addEventListener('fetch', (e) => {
+                    if (e.request.method !== 'GET') return;
+                    e.respondWith(
+                        fetch(e.request).then(res => {
+                            const copy = res.clone();
+                            caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
+                            return res;
+                        }).catch(() => caches.match(e.request))
+                    );
+                });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+    } catch (e) {}
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPWAPrompt = e;
+    const btn = document.getElementById('btnInstallPWA');
+    if (btn) btn.classList.remove('hidden');
+});
+
+async function installPWA() {
+    if (deferredPWAPrompt) {
+        deferredPWAPrompt.prompt();
+        const { outcome } = await deferredPWAPrompt.userChoice;
+        if (outcome === 'accepted') {
+            document.getElementById('btnInstallPWA').classList.add('hidden');
+        }
+        deferredPWAPrompt = null;
+    } else {
+        showToast("📲 Sur iPhone/iPad : appuyez sur Partager (⬆️) puis « Sur l'écran d'accueil ». Sur Android/PC : menu (⋮) → « Installer l'application ».");
+    }
+}
+
+window.onload = function() {
+    setupPWA();
+    renderPlayersForm();
+    updateRemainingCounter();
+};
+</script>
+<script>(function(){try{var q=location.search;if(q.indexOf("nostat=1")>-1)localStorage.setItem("nostat","1");if(q.indexOf("nostat=0")>-1)localStorage.removeItem("nostat");if(localStorage.getItem("nostat")||navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;var d=new FormData();d.append("p",location.pathname);d.append("r",document.referrer);navigator.sendBeacon("/t.php",d)}catch(e){}})()</script>
+</body>
+</html>
