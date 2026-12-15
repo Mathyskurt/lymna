@@ -1,0 +1,37 @@
+{
+ "id": "/store/v7k3q9m2xd4p/voltdj/app/",
+ "name": "VoltDJ",
+ "short_name": "VoltDJ",
+ "description": "Console DJ à deux platines pour PC et Mac : vos morceaux, un mix qui s’enchaîne tout seul.",
+ "lang": "fr",
+ "start_url": "/store/voltdj/app/index.php",
+ "scope": "/store/voltdj/app/",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#0a0a0f",
+ "theme_color": "#0a0a0f",
+ "categories": [
+  "music",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

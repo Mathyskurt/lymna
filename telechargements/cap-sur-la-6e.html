@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cap sur la 6e ! — Mission Explorateur (CM2)</title>
+<meta name="description" content="Cap sur la 6e ! Mission Explorateur : un cahier de vacances CM2 interactif, 6 îles et 72 défis pour préparer l’entrée en 6e.">
+<link rel="canonical" href="https://lymna.fr/telechargements/cap-sur-la-6e.html">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+              950: '#082f49',
+            },
+            sand: {
+              50: '#fdfbf7',
+              100: '#fbf5e8',
+              200: '#f5e6c8',
+              300: '#ebd09e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fdfbf7;
+      background-image: 
+        radial-gradient(#bae6fd 1.5px, transparent 1.5px),
+        radial-gradient(#f5e6c8 1.5px, #fdfbf7 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    @keyframes compassWobble {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(12deg); }
+    }
+    .compass-needle {
+      transform-origin: 50px 50px;
+      animation: compassWobble 4s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes boatBob {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+    .animate-boat {
+      animation: boatBob 4.5s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-box {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-passport, #printable-passport * { visibility: visible; }
+      #printable-passport {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 4px solid #eab308 !important;
+        margin: 0 !important;
+        padding: 2rem !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col selection:bg-amber-200">
+
+  <!-- Canevas pour les confettis -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- ÉCRAN D'ACCUEIL IMMERSIF (SPLASH SCREEN COUVERTURE ILLUSTRÉE)         -->
+  <!-- ===================================================================== -->
+  <section id="welcome-screen" class="min-h-screen w-full relative overflow-hidden flex flex-col justify-between bg-gradient-to-b from-sky-400 via-sky-300 to-cyan-200">
+    
+    <!-- Décor SVG arrière-plan : Soleil, Nuages, Île tropicale avec cascade, Navire & Mer lagon -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="55%" stop-color="#7dd3fc"/>
+            <stop offset="100%" stop-color="#bae6fd"/>
+          </linearGradient>
+          <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#06b6d4"/>
+            <stop offset="50%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0c4a6e"/>
+          </linearGradient>
+          <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#854d0e"/>
+            <stop offset="60%" stop-color="#a16207"/>
+            <stop offset="100%" stop-color="#4d7c0f"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ciel -->
+        <rect width="1440" height="620" fill="url(#skyGrad)"/>
+
+        <!-- Halo solaire doux -->
+        <circle cx="1180" cy="140" r="110" fill="#fef08a" opacity="0.45"/>
+        <circle cx="1180" cy="140" r="65" fill="#fde047" opacity="0.8"/>
+
+        <!-- Nuages cotonneux -->
+        <g fill="#ffffff" opacity="0.85">
+          <path d="M120 160 Q145 120 185 135 Q215 100 260 125 Q295 125 305 160 Z"/>
+          <path d="M980 210 Q1010 175 1050 185 Q1080 155 1125 180 Q1155 185 1160 210 Z"/>
+          <path d="M520 110 Q545 80 580 90 Q605 70 635 90 Q660 95 665 110 Z" opacity="0.65"/>
+        </g>
+
+        <!-- Petites mouettes -->
+        <path d="M460 230 Q470 220 480 230 Q490 220 500 230" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M510 205 Q518 197 526 205 Q534 197 542 205" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Océan bleu lagon -->
+        <rect y="560" width="1440" height="340" fill="url(#seaGrad)"/>
+        <ellipse cx="420" cy="610" rx="340" ry="38" fill="#67e8f9" opacity="0.45"/>
+
+        <!-- Île volcanique à gauche avec cascade -->
+        <g transform="translate(0, 170)">
+          <!-- Sommets montagneux -->
+          <polygon points="40,410 180,120 310,410" fill="url(#mountainGrad)"/>
+          <polygon points="190,410 310,190 430,410" fill="#65a30d"/>
+          <!-- Végétation luxuriante -->
+          <path d="M30,410 Q110,290 220,330 Q330,270 460,410 Z" fill="#4d7c0f"/>
+          <path d="M60,410 Q160,330 280,360 Q380,320 490,410 Z" fill="#84cc16"/>
+          <!-- Cascade bleue scintillante -->
+          <path d="M168,245 Q176,315 162,385 L188,385 Q196,315 184,245 Z" fill="#bae6fd"/>
+          <ellipse cx="175" cy="388" rx="28" ry="8" fill="#ffffff" opacity="0.85"/>
+          <!-- Plage de sable doré -->
+          <path d="M0,400 Q260,375 520,425 Q320,455 0,445 Z" fill="#fde68a"/>
+        </g>
+
+        <!-- Navire d'exploration sur le lagon -->
+        <g transform="translate(470, 505)" class="animate-boat">
+          <!-- Coque -->
+          <path d="M10,55 L110,55 L95,78 L25,78 Z" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+          <rect x="20" y="50" width="80" height="6" fill="#d97706"/>
+          <!-- Mâts & Voiles -->
+          <line x1="45" y1="50" x2="45" y2="10" stroke="#451a03" stroke-width="3"/>
+          <line x1="78" y1="50" x2="78" y2="16" stroke="#451a03" stroke-width="3"/>
+          <path d="M47,12 Q68,26 47,44 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <path d="M80,18 Q98,30 80,45 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <!-- Petit drapeau rouge -->
+          <polygon points="45,10 60,14 45,18" fill="#ef4444"/>
+        </g>
+
+        <!-- Palmier de premier plan à gauche -->
+        <g transform="translate(-10, 490)">
+          <path d="M35,380 Q65,240 95,120" fill="none" stroke="#78350f" stroke-width="18" stroke-linecap="round"/>
+          <g transform="translate(95, 120)" fill="#15803d">
+            <path d="M0,0 Q-60,-20 -95,20 Q-45,10 0,0"/>
+            <path d="M0,0 Q-40,-55 -85,-45 Q-35,-25 0,0"/>
+            <path d="M0,0 Q35,-55 85,-40 Q40,-20 0,0"/>
+            <path d="M0,0 Q65,-10 95,30 Q45,12 0,0"/>
+          </g>
+        </g>
+
+        <!-- Palmier de premier plan à droite -->
+        <g transform="translate(1290, 460)">
+          <path d="M110,410 Q80,250 45,110" fill="none" stroke="#78350f" stroke-width="18" stroke-linecap="round"/>
+          <g transform="translate(45, 110)" fill="#166534">
+            <path d="M0,0 Q-65,-15 -95,25 Q-45,10 0,0"/>
+            <path d="M0,0 Q-35,-55 -80,-45 Q-35,-25 0,0"/>
+            <path d="M0,0 Q40,-55 90,-35 Q40,-20 0,0"/>
+            <path d="M0,0 Q65,-5 95,35 Q45,15 0,0"/>
+          </g>
+        </g>
+
+        <!-- Vagues douces au premier plan -->
+        <path d="M0,760 Q360,720 720,760 T1440,760 L1440,900 L0,900 Z" fill="#0369a1" opacity="0.5"/>
+        <path d="M0,810 Q360,780 720,815 T1440,805 L1440,900 L0,900 Z" fill="#0c4a6e" opacity="0.75"/>
+      </svg>
+    </div>
+
+    <!-- Barre supérieure discrète sur l'écran d'accueil -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 pt-4 flex items-center justify-between">
+      <span class="inline-flex items-center gap-2 bg-ocean-950/70 backdrop-blur-md text-amber-300 text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full border border-amber-400/50 shadow">
+        🧭 Édition Été • Spécial Passage CM2 → 6e
+      </span>
+      <button onclick="toggleSound()" class="bg-ocean-950/70 hover:bg-ocean-900 backdrop-blur-md text-white px-3.5 py-1.5 rounded-full border border-sky-300/40 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition">
+        <span id="welcome-sound-icon">🔊</span>
+        <span class="hidden sm:inline">Son</span>
+      </button>
+    </div>
+
+    <!-- Centre héroïque : Titre illustré + Carte d'embarquement + Boussole dorée & Perroquet Jack -->
+    <div class="relative z-10 max-w-5xl w-full mx-auto px-4 py-4 sm:py-6 flex flex-col items-center text-center my-auto">
+      
+      <!-- Titre emblématique façon couverture illustrée -->
+      <div class="mb-4 sm:mb-6 select-none">
+        <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight text-amber-300 drop-shadow-[0_5px_0_rgba(120,53,15,0.95)] leading-none">
+          CAP SUR LA <span class="text-orange-400">6e</span> !
+        </h1>
+        <p class="font-display font-bold text-xl sm:text-3xl text-ocean-950 mt-2 drop-shadow-[0_2px_0_rgba(255,255,255,0.8)]">
+          Mission Explorateur
+        </p>
+        <p class="font-display font-semibold text-base sm:text-xl text-ocean-900 italic">
+          Cahier de vacances interactif CM2
+        </p>
+      </div>
+
+      <!-- Carte principale d'embarquement + Illustration Boussole & Jack -->
+      <div class="w-full max-w-4xl bg-sand-50/95 backdrop-blur-md rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-amber-400 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-left">
+        
+        <!-- Colonne Gauche (7 cols) : Formulaire Explorateur & Promesses -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full border border-amber-300">
+            🏴‍☠️ La Grande Chasse au Trésor de l'Été
+          </div>
+          
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-ocean-950 leading-snug">
+            Prêt(e) à relever les 72 défis et à ouvrir le Grand Coffre de la 6e ?
+          </h2>
+
+          <!-- 3 mini-badges de promesse -->
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-2.5">
+              <span class="block text-xl sm:text-2xl">🏝️</span>
+              <span class="block font-display font-bold text-xs sm:text-sm text-ocean-900">6 Îles</span>
+              <span class="block text-[10px] sm:text-xs text-slate-600">Tout le CM2</span>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5">
+              <span class="block text-xl sm:text-2xl">⚡</span>
+              <span class="block font-display font-bold text-xs sm:text-sm text-amber-900">72 Défis</span>
+              <span class="block text-[10px] sm:text-xs text-slate-600">Étape par étape</span>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">
+              <span class="block text-xl sm:text-2xl">🎓</span>
+              <span class="block font-display font-bold text-xs sm:text-sm text-emerald-900">18 Reliques</span>
+              <span class="block text-[10px] sm:text-xs text-slate-600">+ Passeport 6e</span>
+            </div>
+          </div>
+
+          <!-- Saisie Prénom + Choix Avatar -->
+          <div class="bg-white p-4 rounded-2xl border-2 border-sand-200 space-y-3 shadow-inner">
+            <div>
+              <label for="welcome-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-ocean-800 mb-1">
+                1. Inscris ton prénom d'explorateur(trice) :
+              </label>
+              <input 
+                type="text" 
+                id="welcome-name-input" 
+                placeholder="Ex : Chloé, Léo, Inès..." 
+                maxlength="22"
+                class="w-full px-4 py-2.5 rounded-xl border-2 border-sky-300 focus:border-amber-500 focus:outline-none font-bold text-base text-ocean-950 bg-sky-50/40"
+              />
+            </div>
+
+            <div>
+              <span class="block text-xs font-extrabold uppercase tracking-wider text-ocean-800 mb-1.5">
+                2. Choisis ton compagnon d'avatar :
+              </span>
+              <div class="flex flex-wrap gap-2" id="welcome-avatar-picker">
+                <button type="button" onclick="selectWelcomeAvatar('🧭', this)" class="w-avatar-btn w-11 h-11 rounded-xl border-2 border-amber-400 bg-amber-100 text-2xl flex items-center justify-center shadow-sm transition transform hover:scale-105" data-av="🧭">🧭</button>
+                <button type="button" onclick="selectWelcomeAvatar('🦜', this)" class="w-avatar-btn w-11 h-11 rounded-xl border-2 border-slate-200 bg-slate-50 text-2xl flex items-center justify-center transition transform hover:scale-105" data-av="🦜">🦜</button>
+                <button type="button" onclick="selectWelcomeAvatar('🏴‍☠️', this)" class="w-avatar-btn w-11 h-11 rounded-xl border-2 border-slate-200 bg-slate-50 text-2xl flex items-center justify-center transition transform hover:scale-105" data-av="🏴‍☠️">🏴‍☠️</button>
+                <button type="button" onclick="selectWelcomeAvatar('🦁', this)" class="w-avatar-btn w-11 h-11 rounded-xl border-2 border-slate-200 bg-slate-50 text-2xl flex items-center justify-center transition transform hover:scale-105" data-av="🦁">🦁</button>
+                <button type="button" onclick="selectWelcomeAvatar('🐬', this)" class="w-avatar-btn w-11 h-11 rounded-xl border-2 border-slate-200 bg-slate-50 text-2xl flex items-center justify-center transition transform hover:scale-105" data-av="🐬">🐬</button>
+                <button type="button" onclick="selectWelcomeAvatar('🚀', this)" class="w-avatar-btn w-11 h-11 rounded-xl border-2 border-slate-200 bg-slate-50 text-2xl flex items-center justify-center transition transform hover:scale-105" data-av="🚀">🚀</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bouton d'entrée principal -->
+          <div class="pt-1 space-y-2">
+            <button 
+              onclick="enterAdventure()" 
+              class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 hover:from-amber-600 hover:to-orange-600 text-white font-display font-bold text-lg sm:text-xl shadow-lg border-b-4 border-orange-700 transition transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5"
+            >
+              <span id="enter-btn-text">🚀 Démarrer l'expédition !</span>
+            </button>
+            <p id="welcome-resume-hint" class="hidden text-center text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 py-1.5 px-3 rounded-xl">
+              <!-- Rempli dynamiquement si une partie est en cours -->
+            </p>
+          </div>
+        </div>
+
+        <!-- Colonne Droite (5 cols) : Illustration Boussole Dorée + Carte au trésor + Perroquet Jack -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="relative w-60 h-60 sm:w-72 sm:h-72 animate-float">
+            <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-xl overflow-visible" aria-label="Boussole dorée et perroquet Jack">
+              <!-- Parchemin carte au trésor derrière la boussole -->
+              <g transform="rotate(-8 120 130)">
+                <rect x="18" y="45" width="185" height="150" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+                <path d="M35 165 Q 75 140, 105 110 T 175 68" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+                <!-- Croix rouge du trésor -->
+                <path d="M42 152 L58 168 M58 152 L42 168" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Perroquet Jack perché sur la boussole -->
+              <g transform="translate(122, 12)">
+                <!-- Plumes de queue -->
+                <path d="M48 72 L68 95 L56 98 Z" fill="#ef4444"/>
+                <path d="M52 70 L76 86 L64 92 Z" fill="#2563eb"/>
+                <!-- Corps rouge -->
+                <ellipse cx="36" cy="54" rx="20" ry="25" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                <!-- Aile déployée bleue/jaune/rouge -->
+                <path d="M22 45 Q -8 20 -2 5 C 12 18 22 30 28 38 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+                <path d="M24 48 Q -4 34 2 22 C 14 30 22 38 28 44 Z" fill="#facc15"/>
+                <!-- Tête & Bandana pirate -->
+                <circle cx="38" cy="24" r="16" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                <path d="M23 18 Q 38 8 53 18 L 51 23 Q 38 14 25 23 Z" fill="#1e293b"/>
+                <circle cx="54" cy="20" r="3" fill="#1e293b"/>
+                <!-- Œil expressif -->
+                <circle cx="34" cy="23" r="5.5" fill="#ffffff"/>
+                <circle cx="33" cy="23" r="2.8" fill="#0f172a"/>
+                <!-- Bec jaune -->
+                <path d="M22 24 Q 10 26 14 36 Q 22 34 24 29 Z" fill="#facc15" stroke="#b45309" stroke-width="1.5"/>
+                <!-- Médaillon loupe autour du cou -->
+                <circle cx="30" cy="46" r="7" fill="#bae6fd" stroke="#eab308" stroke-width="2.5"/>
+              </g>
+
+              <!-- Grande Boussole Dorée -->
+              <g transform="translate(80, 95)">
+                <!-- Anneau supérieur -->
+                <circle cx="50" cy="-6" r="10" fill="none" stroke="#eab308" stroke-width="4"/>
+                <!-- Boîtier doré -->
+                <circle cx="50" cy="50" r="52" fill="#facc15" stroke="#a16207" stroke-width="4"/>
+                <circle cx="50" cy="50" r="44" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+                <!-- Rose des vents -->
+                <polygon points="50,12 56,44 88,50 56,56 50,88 44,56 12,50 44,44" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>
+                <!-- Aiguille animée -->
+                <g class="compass-needle">
+                  <polygon points="50,16 56,50 50,55 44,50" fill="#ef4444"/>
+                  <polygon points="50,84 56,50 50,45 44,50" fill="#0284c7"/>
+                </g>
+                <!-- Grand 6 doré au centre -->
+                <circle cx="50" cy="50" r="19" fill="#eab308" stroke="#ffffff" stroke-width="2.5"/>
+                <text x="50" y="58" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="bold" font-family="Fredoka">6</text>
+              </g>
+            </svg>
+          </div>
+          <p class="text-xs font-extrabold text-ocean-900 bg-white/80 px-3 py-1 rounded-full border border-amber-300 shadow-sm -mt-2">
+            🦜 Jack t'attend pour démarrer la chasse !
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pied de page de l'écran d'accueil -->
+    <div class="relative z-10 text-center pb-4 px-4">
+      <p class="text-xs font-bold text-white/95 drop-shadow">
+        Sauvegarde automatique sur cet appareil • Aucune connexion requise après chargement
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEUR PRINCIPAL DE L'APPLICATION (MASQUÉ TANT QU'ON EST SUR ACCUEIL) -->
+  <!-- ===================================================================== -->
+  <div id="main-app-shell" class="hidden flex-col min-h-screen">
+
+    <!-- EN-TÊTE DE NAVIGATION -->
+    <header class="bg-gradient-to-r from-ocean-950 via-ocean-800 to-cyan-800 text-white shadow-lg border-b-4 border-amber-400 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        
+        <!-- Bouton Accueil + Logo Boussole & Titre -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button 
+            onclick="showWelcomeScreen()" 
+            title="Revenir à l'écran d'accueil"
+            class="bg-ocean-900/90 hover:bg-ocean-700 text-amber-300 border border-amber-400/50 px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1 shadow transition active:scale-95"
+          >
+            <span>🏠</span>
+            <span class="hidden md:inline">Accueil</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('dashboard')">
+            <div class="relative w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 bg-sand-100 rounded-2xl p-1 shadow-md border-2 border-amber-400 transform hover:scale-105 transition">
+              <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible" aria-label="Logo Cap sur la 6e">
+                <rect x="4" y="4" width="92" height="92" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="50" cy="50" r="34" fill="#0369a1" stroke="#facc15" stroke-width="4"/>
+                <circle cx="80" cy="20" r="14" fill="#eab308" stroke="#ffffff" stroke-width="2"/>
+                <text x="80" y="25" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold" font-family="Fredoka">6e</text>
+                <g class="compass-needle">
+                  <polygon points="50,24 56,50 50,55 44,50" fill="#ef4444"/>
+                  <polygon points="50,76 56,50 50,45 44,50" fill="#f8fafc"/>
+                  <circle cx="50" cy="50" r="5" fill="#facc15"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight text-amber-300">Cap sur la 6e !</h1>
+                <span id="header-rank-badge" class="hidden sm:inline-block bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold px-2 py-0.5 rounded-full">
+                  Mousse débutant
+                </span>
+              </div>
+              <p class="text-[11px] text-sky-200 font-semibold hidden sm:block">La Grande Chasse au Trésor • 6 Îles & 72 Défis</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compteurs Explorateur -->
+        <div class="flex items-center gap-2 ml-auto">
+          <div class="flex items-center bg-ocean-900/80 border border-sky-400/40 rounded-xl px-2.5 py-1">
+            <span id="header-avatar" class="text-base mr-1">🧭</span>
+            <input 
+              type="text" 
+              id="explorer-name-input" 
+              placeholder="Ton prénom..." 
+              maxlength="22"
+              aria-label="Prénom de l'explorateur"
+              class="bg-transparent text-white placeholder-sky-300/70 text-xs sm:text-sm font-bold focus:outline-none w-24 sm:w-32"
+            />
+          </div>
+
+          <div class="flex items-center gap-1 bg-amber-400 text-ocean-950 font-extrabold px-2.5 py-1 rounded-xl shadow border-2 border-amber-200" title="Pièces d'or disponibles">
+            <span class="text-sm sm:text-base">🪙</span>
+            <span id="header-coins" class="text-xs sm:text-sm">0</span>
+          </div>
+
+          <button onclick="switchView('treasure')" class="flex items-center gap-1 bg-purple-600 hover:bg-purple-500 text-white font-extrabold px-2.5 py-1 rounded-xl shadow border border-purple-300 transition active:scale-95" title="Salle des Reliques & Grand Coffre">
+            <span class="text-sm">🏆</span>
+            <span id="header-relics-count" class="text-xs sm:text-sm">0/18</span>
+          </button>
+
+          <button onclick="toggleSound()" class="p-1.5 rounded-xl bg-ocean-800 hover:bg-ocean-700 border border-sky-400/40 text-white transition" title="Activer/couper le son">
+            <span id="sound-icon" class="text-base">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de navigation des 6 Îles + Trésors + Passeport -->
+      <nav class="bg-ocean-950/80 border-t border-sky-400/20 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-3 flex items-center gap-1 py-1.5 text-xs font-bold whitespace-nowrap">
+          <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-pill px-3 py-1.5 rounded-xl transition flex items-center gap-1 bg-amber-400 text-ocean-950 shadow">
+            🗺️ Carte
+          </button>
+          <button onclick="switchView('island-0')" id="nav-island-0" class="nav-pill px-2.5 py-1.5 rounded-xl transition text-sky-100 hover:bg-ocean-800">
+            🌴 1. Mots <span id="nav-done-0" class="hidden">✅</span>
+          </button>
+          <button onclick="switchView('island-1')" id="nav-island-1" class="nav-pill px-2.5 py-1.5 rounded-xl transition text-sky-100 hover:bg-ocean-800">
+            ⛵ 2. Conjugaison <span id="nav-done-1" class="hidden">✅</span>
+          </button>
+          <button onclick="switchView('island-2')" id="nav-island-2" class="nav-pill px-2.5 py-1.5 rounded-xl transition text-sky-100 hover:bg-ocean-800">
+            🏛️ 3. Calcul <span id="nav-done-2" class="hidden">✅</span>
+          </button>
+          <button onclick="switchView('island-3')" id="nav-island-3" class="nav-pill px-2.5 py-1.5 rounded-xl transition text-sky-100 hover:bg-ocean-800">
+            📐 4. Géométrie <span id="nav-done-3" class="hidden">✅</span>
+          </button>
+          <button onclick="switchView('island-4')" id="nav-island-4" class="nav-pill px-2.5 py-1.5 rounded-xl transition text-sky-100 hover:bg-ocean-800">
+            🔬 5. Sciences/Hist. <span id="nav-done-4" class="hidden">✅</span>
+          </button>
+          <button onclick="switchView('island-5')" id="nav-island-5" class="nav-pill px-2.5 py-1.5 rounded-xl transition text-sky-100 hover:bg-ocean-800">
+            🏝️ 6. Anglais/Logique <span id="nav-done-5" class="hidden">✅</span>
+          </button>
+          <button onclick="switchView('treasure')" id="nav-treasure" class="nav-pill px-3 py-1.5 rounded-xl transition text-amber-300 hover:bg-ocean-800 ml-auto border border-amber-400/30">
+            💎 Coffre & Reliques
+          </button>
+          <button onclick="switchView('passport')" id="nav-passport" class="nav-pill px-3 py-1.5 rounded-xl transition text-emerald-300 hover:bg-ocean-800 border border-emerald-400/30">
+            🎓 Passeport 6e
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-6">
+
+      <!-- VUE 0 : CARTE AU TRÉSOR & TABLEAU DE BORD -->
+      <section id="view-dashboard" class="tab-panel space-y-6">
+        
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-sand-200 relative overflow-hidden">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                  🏴‍☠️ Chasse au Trésor CM2 → 6e
+                </span>
+                <span id="dash-rank-pill" class="bg-sky-100 text-ocean-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                  Grade : Mousse débutant
+                </span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-ocean-950">
+                En route vers le trésor, <span id="welcome-explorer-name" class="text-orange-600 underline decoration-amber-400 decoration-4">Jeune Explorateur</span> !
+              </h2>
+              <p class="text-slate-600 text-sm sm:text-base">
+                Avance <strong>étape par étape</strong> sur chacune des <strong>6 îles</strong> (12 défis uniques par île). À chaque palier (étapes <strong>4, 8 et 12</strong>), tu gagnes une <strong>Relique Légendaire</strong> et à l'étape 8 un <strong>chiffre secret</strong> pour ouvrir le Grand Coffre !
+              </p>
+            </div>
+
+            <!-- Coffre-fort Code Maître à 6 chiffres -->
+            <div class="bg-slate-900 text-white p-4 sm:p-5 rounded-2xl border-2 border-amber-400 shadow-lg min-w-[280px]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🔐 Code Maître du Grand Coffre</span>
+                <span id="master-code-count" class="text-xs font-bold text-slate-300">0 / 6 chiffres</span>
+              </div>
+              <div class="grid grid-cols-6 gap-1.5 my-2" id="master-code-slots"></div>
+              <div class="mt-3 flex items-center justify-between text-xs">
+                <span id="global-progress-text" class="text-sky-300 font-bold">0 / 72 étapes</span>
+                <button onclick="switchView('treasure')" class="text-amber-300 hover:underline font-extrabold">Ouvrir le Coffre →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grille des 6 Îles -->
+        <div id="islands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      </section>
+
+      <!-- VUE 1 : EXPLORATION D'UNE ÎLE (PARCOURS ÉTAPE PAR ÉTAPE) -->
+      <section id="view-island" class="tab-panel hidden space-y-6">
+        
+        <div id="island-banner" class="rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-4 bg-emerald-700">
+          <div>
+            <button onclick="switchView('dashboard')" class="text-xs font-bold text-white/80 hover:text-white mb-1 inline-flex items-center gap-1">
+              ← Retour à la carte des 6 îles
+            </button>
+            <h2 id="island-title" class="text-2xl sm:text-3xl font-bold flex items-center gap-2">🌴 La Jungle des Mots</h2>
+            <p id="island-subtitle" class="text-white/90 text-xs sm:text-sm">Grammaire et Orthographe • 12 étapes progressives</p>
+          </div>
+          <div class="flex items-center gap-3 bg-black/20 px-4 py-2.5 rounded-2xl border border-white/20">
+            <div class="text-right">
+              <span class="block text-[11px] uppercase font-bold text-white/80">Avancement de l'île</span>
+              <span id="island-step-counter" class="text-lg font-display font-bold text-amber-300">Étape 1 / 12</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frise visuelle des 12 étapes -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-sand-200">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Chemin de l'expédition (cliquer sur une étape débloquée pour la revoir)</span>
+            <span class="text-xs font-bold text-amber-700">🎁 Coffres Reliques aux étapes 4, 8 et 12</span>
+          </div>
+          <div id="island-steps-track" class="grid grid-cols-6 sm:grid-cols-12 gap-2"></div>
+        </div>
+
+        <!-- Zone du défi actif -->
+        <div id="challenge-workspace" class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-slate-100 space-y-5"></div>
+
+      </section>
+
+      <!-- VUE 2 : SALLE DES RELIQUES, GRAND COFFRE & BOUTIQUE D'ÉQUIPEMENT -->
+      <section id="view-treasure" class="tab-panel hidden space-y-6">
+        
+        <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white rounded-3xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <button onclick="switchView('dashboard')" class="text-xs font-bold text-amber-100 hover:text-white mb-1">← Retour à la carte</button>
+            <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-2">💎 Salle des Trésors & Boutique</h2>
+            <p class="text-amber-100 text-sm">Tes reliques sont gagnées en franchissant les étapes 4, 8 et 12 de chaque île !</p>
+          </div>
+          <div class="bg-white/20 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/30 text-center">
+            <span class="block text-xs font-bold uppercase text-amber-100">Bourse d'explorateur</span>
+            <span class="text-2xl font-display font-bold">🪙 <span id="treasure-coins-display">0</span> pièces</span>
+          </div>
+        </div>
+
+        <!-- GRAND COFFRE DE LA 6e -->
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border-4 border-amber-400 shadow-xl space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-0.5 rounded-full uppercase">Quête Principale</span>
+              <h3 class="text-2xl font-display font-bold text-amber-300">👑 Le Grand Coffre Légendaire de la 6e</h3>
+              <p class="text-sm text-slate-300">
+                Atteins l'<strong>Étape 8</strong> sur chacune des 6 îles pour découvrir les <strong>6 chiffres secrets</strong> du cadenas !
+              </p>
+            </div>
+            <div id="grand-chest-visual" class="text-6xl text-center animate-float">🔒</div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" id="grand-chest-digits"></div>
+
+          <div id="grand-chest-action-area" class="pt-2 text-center"></div>
+        </div>
+
+        <!-- COLLECTION DES 18 RELIQUES -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-sand-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-bold text-ocean-950">🏺 Collection des 18 Reliques des Îles</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Chaque île renferme 3 reliques uniques (Étape 4 : Bronze, Étape 8 : Argent, Étape 12 : Or).</p>
+            </div>
+            <span id="relics-progress-pill" class="bg-purple-100 text-purple-800 font-extrabold text-xs px-3 py-1.5 rounded-full">0 / 18 découvertes</span>
+          </div>
+          <div id="relics-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- BOUTIQUE D'ÉQUIPEMENT -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-sand-200 space-y-4">
+          <div>
+            <h3 class="text-xl font-bold text-ocean-950">🎒 Boutique de l'Explorateur (Dépense tes pièces d'or)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Achète des équipements d'aventure avec les pièces gagnées en réussissant les défis pour monter en grade !</p>
+          </div>
+          <div id="shop-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+      </section>
+
+      <!-- VUE 3 : PASSEPORT OFFICIEL DE LA 6e -->
+      <section id="view-passport" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+          <button onclick="switchView('dashboard')" class="text-sm font-bold text-ocean-700 hover:underline">← Retour à la carte</button>
+          <button onclick="window.print()" class="bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold px-5 py-2.5 rounded-2xl shadow-md flex items-center gap-2 transition transform hover:scale-105">
+            🖨️ Imprimer mon Passeport 6e
+          </button>
+        </div>
+
+        <div id="printable-passport" class="bg-gradient-to-br from-sand-50 via-white to-amber-50 rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-amber-400 relative overflow-hidden max-w-4xl mx-auto">
+          <div class="text-center space-y-2 border-b-2 border-dashed border-amber-300 pb-6">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-ocean-800 border-4 border-amber-400 shadow-md mx-auto text-4xl" id="passport-avatar-display">
+              🧭
+            </div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-ocean-700">Académie des Explorateurs • Programme CM2</p>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-amber-600">PASSEPORT OFFICIEL DE LA 6e</h2>
+            <p class="text-sm text-slate-600">Délivré à l'explorateur(trice) :</p>
+            <div class="py-1">
+              <span id="passport-holder-name" class="inline-block text-2xl sm:text-4xl font-display font-bold text-ocean-950 border-b-4 border-amber-400 px-8 pb-1">
+                Jeune Explorateur
+              </span>
+            </div>
+            <p class="text-xs font-extrabold uppercase text-amber-700" id="passport-rank-display">Grade : Mousse débutant</p>
+          </div>
+
+          <div class="py-6">
+            <h3 class="text-center text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-4">
+              Validation des 6 Domaines Scolaires (72 Défis)
+            </h3>
+            <div id="passport-islands-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t-2 border-dashed border-amber-300">
+            <div class="text-center sm:text-left">
+              <span class="text-xs font-bold uppercase text-slate-500">Bilan de l'expédition</span>
+              <p class="text-lg font-display font-bold text-ocean-900">
+                ✅ <span id="passport-steps-done">0</span>/72 étapes • 🏺 <span id="passport-relics-done">0</span>/18 reliques
+              </p>
+            </div>
+            <div id="official-stamp" class="px-5 py-2.5 rounded-2xl border-4 border-slate-300 text-slate-500 font-display font-bold text-sm uppercase tracking-wider transform -rotate-2">
+              Expédition en cours...
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="bg-white/80 border-t border-sand-200 py-4 px-4 mt-10 no-print">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>🧭 <strong>Cap sur la 6e !</strong> — 6 Îles, 72 Défis uniques & 18 Reliques • Sauvegarde automatique.</p>
+        <button onclick="openResetModal()" class="text-slate-400 hover:text-red-600 underline transition">
+          Réinitialiser ma progression
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODALE RÉCOMPENSE RELIQUE / COFFRE -->
+  <div id="reward-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border-4 border-amber-400 text-center space-y-4 transform transition-all">
+      <div id="reward-modal-icon" class="text-6xl animate-bounce mx-auto">🏺</div>
+      <span id="reward-modal-tag" class="inline-block bg-amber-400 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">
+        Trésor débloqué !
+      </span>
+      <h3 id="reward-modal-title" class="text-2xl font-display font-bold text-ocean-950">Relique découverte !</h3>
+      <p id="reward-modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div id="reward-modal-extra" class="hidden bg-slate-900 text-amber-300 font-display font-bold text-lg py-2.5 px-4 rounded-2xl border-2 border-amber-400"></div>
+      <button onclick="closeRewardModal()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold shadow-md transition active:scale-95">
+        Continuer l'aventure ! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- MODALE CONFIRMATION RESET -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-2 border-amber-300 text-center space-y-4">
+      <div class="text-4xl">🔄</div>
+      <h3 class="text-xl font-display font-bold text-slate-800">Recommencer à zéro ?</h3>
+      <p class="text-sm text-slate-600">Toutes les étapes, pièces d'or, reliques et équipements seront effacés.</p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">Annuler</button>
+        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 font-bold text-white shadow">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BASE DE DONNÉES PÉDAGOGIQUE (6 ÎLES × 12 DÉFIS = 72 DÉFIS UNIQUES)    -->
+  <!-- ===================================================================== -->
+  <script>
+    const ISLANDS = [
+      {
+        id: 0,
+        name: "La Jungle des Mots",
+        subject: "Français • Grammaire & Orthographe",
+        icon: "🌴",
+        color: "emerald",
+        bannerBg: "bg-emerald-700",
+        secretDigit: "7",
+        relics: [
+          { step: 4, icon: "🪶", name: "Plume du Toucan", desc: "Récompense de l'étape 4 : maîtrise des homophones grammaticaux !" },
+          { step: 8, icon: "📜", name: "Parchemin de Molière", desc: "Récompense de l'étape 8 : expert des accords dans le groupe nominal !" },
+          { step: 12, icon: "👑", name: "Couronne des Lettres", desc: "Récompense finale de l'île : champion d'orthographe et grammaire !" }
+        ],
+        challenges: [
+          {
+            memo: "<strong>CES</strong> = ceux-là (on les montre du doigt). <strong>SES</strong> = les siens (ils lui appartiennent).",
+            q: "Complète : « L'explorateur a rangé _____ jumelles dans son sac à dos. »",
+            options: ["ses", "ces", "c'est"],
+            ans: "ses"
+          },
+          {
+            memo: "<strong>A</strong> (sans accent) peut être remplacé par <em>avait</em>. <strong>À</strong> (avec accent) est une préposition.",
+            q: "Complète : « Le perroquet Jack _____ trouvé la carte cachée sous un rocher. »",
+            options: ["a", "à", "as"],
+            ans: "a"
+          },
+          {
+            memo: "<strong>SON</strong> = le sien (déterminant). <strong>SONT</strong> = verbe être (remplaçable par <em>étaient</em>).",
+            q: "Complète : « Les singes _____ perchés tout en haut des palmiers. »",
+            options: ["sont", "son", "s'ont"],
+            ans: "sont"
+          },
+          {
+            memo: "<strong>OU</strong> = choix (remplaçable par <em>ou bien</em>). <strong>OÙ</strong> = indique un lieu ou un moment.",
+            q: "Complète : « Sais-tu _____ se cache l'entrée secrète du temple ? »",
+            options: ["où", "ou", "hou"],
+            ans: "où"
+          },
+          {
+            memo: "Dans le groupe nominal, l'adjectif s'accorde en genre (féminin/masculin) et en nombre (singulier/pluriel) avec le nom.",
+            q: "Choisis la bonne orthographe : « Nous avons découvert de _____ cascades. »",
+            options: ["merveilleuses", "merveilleuse", "merveilleux"],
+            ans: "merveilleuses"
+          },
+          {
+            memo: "Les noms en <strong>-ou</strong> prennent un <strong>-s</strong> au pluriel, sauf 7 exceptions en <strong>-x</strong> : <em>bijou, caillou, chou, genou, hibou, joujou, pou</em>.",
+            q: "Quel est le pluriel correct du mot « caillou » ?",
+            options: ["des cailloux", "des caillous", "des caillou"],
+            ans: "des cailloux"
+          },
+          {
+            memo: "Devant les lettres <strong>m, b, p</strong>, le <em>n</em> devient presque toujours un <strong>m</strong> (règle du M-B-P).",
+            q: "Quel mot est correctement orthographié ?",
+            options: ["une boussole imperturbable", "une boussole inperturbable", "une boussole inperturbalbe"],
+            ans: "une boussole imperturbable"
+          },
+          {
+            memo: "Pour trouver le <strong>sujet</strong> du verbe, on pose la question : <em>« Qui est-ce qui + verbe ? »</em>",
+            q: "Quel est le sujet dans : « Sur la plage dorée avancent deux tortues géantes. » ?",
+            options: ["deux tortues géantes", "la plage dorée", "avancent"],
+            ans: "deux tortues géantes"
+          },
+          {
+            memo: "Le <strong>COD</strong> (Complément d'Objet Direct) répond à la question <em>« sujet + verbe + quoi / qui ? »</em> sans préposition.",
+            q: "Dans « Léo observe les étoiles avec sa longue-vue », quel est le COD ?",
+            options: ["les étoiles", "sa longue-vue", "Léo"],
+            ans: "les étoiles"
+          },
+          {
+            memo: "<strong>ON</strong> = pronom personnel (remplaçable par <em>il</em>). <strong>ONT</strong> = verbe avoir (remplaçable par <em>avaient</em>).",
+            q: "Complète : « Les aventuriers _____ franchi la rivière avant la nuit. »",
+            options: ["ont", "on", "on n'"],
+            ans: "ont"
+          },
+          {
+            memo: "Un adverbe en <strong>-ment</strong> formé sur un adjectif féminin garde le <em>e</em> du féminin (ex : <em>douce → doucement</em>).",
+            q: "Comment écrit-on l'adverbe formé sur l'adjectif « rapide » ?",
+            options: ["rapidement", "rapidamment", "rapidemment"],
+            ans: "rapidement"
+          },
+          {
+            memo: "<strong>LEUR</strong> devant un verbe est un pronom invariable (jamais de -s). <strong>LEUR / LEURS</strong> devant un nom s'accorde.",
+            q: "Complète : « Le capitaine _____ donne les consignes de sécurité. »",
+            options: ["leur", "leurs", "l'heure"],
+            ans: "leur"
+          }
+        ]
+      },
+      {
+        id: 1,
+        name: "L'Archipel des Temps",
+        subject: "Français • Conjugaison CM2",
+        icon: "⛵",
+        color: "cyan",
+        bannerBg: "bg-cyan-700",
+        secretDigit: "4",
+        relics: [
+          { step: 4, icon: "⚓", name: "Ancre du Présent", desc: "Récompense de l'étape 4 : terminaisons du présent maîtrisées !" },
+          { step: 8, icon: "⏳", name: "Sablier des Temps", desc: "Récompense de l'étape 8 : imparfait, futur et passé simple domptés !" },
+          { step: 12, icon: "🔱", name: "Trident de Poséidon", desc: "Récompense finale de l'île : maître absolu de la conjugaison !" }
+        ],
+        challenges: [
+          {
+            memo: "Au présent de l'indicatif, avec <strong>tu</strong>, les verbes du 1er groupe (-er) prennent toujours <strong>-es</strong>.",
+            q: "Conjugue au présent : « Tu (naviguer) __________ vers l'île du Nord. »",
+            options: ["navigues", "navigue", "naviguent"],
+            ans: "navigues"
+          },
+          {
+            memo: "Au présent, les verbes comme <em>prendre, apprendre, comprendre</em> gardent leur <strong>d</strong> avec <em>je, tu, il</em> (je prends, il prend).",
+            q: "Conjugue au présent : « Le mousse (prendre) __________ la barre du navire. »",
+            options: ["prend", "prends", "prent"],
+            ans: "prend"
+          },
+          {
+            memo: "À l'<strong>imparfait</strong>, les terminaisons sont toujours les mêmes pour tous les verbes : <em>-ais, -ais, -ait, -ions, -iez, -aient</em>.",
+            q: "Conjugue à l'imparfait : « Autrefois, les pirates (chercher) __________ des trésors. »",
+            options: ["cherchaient", "cherchait", "chercheront"],
+            ans: "cherchaient"
+          },
+          {
+            memo: "À l'imparfait avec <strong>nous</strong>, les verbes en <em>-ier</em> ou <em>-yer</em> prennent un <strong>i</strong> après le y ou le i (ex : nous criions).",
+            q: "Conjugue à l'imparfait : « Chaque matin, nous (observer) __________ l'horizon. »",
+            options: ["observions", "observons", "observerions"],
+            ans: "observions"
+          },
+          {
+            memo: "Au <strong>futur simple</strong>, on garde l'infinitif complet + <em>-ai, -as, -a, -ons, -ez, -ont</em> (même si on n'entend pas le <em>e</em> !).",
+            q: "Conjugue au futur : « Demain, tu (crier) __________ de joie en voyant le trésor ! »",
+            options: ["crieras", "criras", "criera"],
+            ans: "crieras"
+          },
+          {
+            memo: "Au futur, le verbe <strong>aller</strong> a un radical irrégulier : <strong>ir-</strong> (j'irai, nous irons).",
+            q: "Conjugue au futur : « L'été prochain, nous (aller) __________ en 6e ! »",
+            options: ["irons", "allerons", "allons"],
+            ans: "irons"
+          },
+          {
+            memo: "Au futur, le verbe <strong>voir</strong> double son <strong>r</strong> : je verrai, ils verront.",
+            q: "Conjugue au futur : « Bientôt, ils (voir) __________ le sommet du volcan. »",
+            options: ["verront", "voiront", "veront"],
+            ans: "verront"
+          },
+          {
+            memo: "Avec l'auxiliaire <strong>ÊTRE</strong> au passé composé, le participe passé s'accorde avec le sujet.",
+            q: "Complète : « Les exploratrices sont __________ à l'aube. »",
+            options: ["parties", "partit", "partis"],
+            ans: "parties"
+          },
+          {
+            memo: "Avec l'auxiliaire <strong>AVOIR</strong> au passé composé, le participe passé ne s'accorde jamais avec le sujet.",
+            q: "Complète : « Elles ont __________ des fruits exotiques. »",
+            options: ["mangé", "mangées", "manger"],
+            ans: "mangé"
+          },
+          {
+            memo: "Au <strong>passé simple</strong>, à la 3e personne du singulier (il/elle), les verbes en -er prennent <strong>-a</strong>.",
+            q: "Conjugue au passé simple : « Soudain, le perroquet (pousser) __________ un cri aigu. »",
+            options: ["poussa", "poussait", "poussat"],
+            ans: "poussa"
+          },
+          {
+            memo: "Au <strong>passé simple</strong> à la 3e personne du pluriel (ils/elles), les verbes en -er prennent <strong>-èrent</strong>.",
+            q: "Conjugue au passé simple : « Les marins (accoster) __________ sur la plage déserte. »",
+            options: ["accostèrent", "accostaient", "accostèrents"],
+            ans: "accostèrent"
+          },
+          {
+            memo: "À l'<strong>impératif présent</strong> (ordre/conseil), avec « tu », les verbes en -er ne prennent <strong>pas de -s</strong> (ex : Regarde !).",
+            q: "Choisis la forme correcte à l'impératif : « __________ bien la carte avant de partir ! »",
+            options: ["Observe", "Observes", "Observer"],
+            ans: "Observe"
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "Le Temple des Chiffres",
+        subject: "Mathématiques • Calcul, Fractions & Décimaux",
+        icon: "🏛️",
+        color: "amber",
+        bannerBg: "bg-amber-600",
+        secretDigit: "9",
+        relics: [
+          { step: 4, icon: "🐸", name: "Statuette de la Virgule", desc: "Récompense de l'étape 4 : maître des sauts ×10, ×100, ×1 000 !" },
+          { step: 8, icon: "⚖️", name: "Balance des Fractions", desc: "Récompense de l'étape 8 : expert des fractions et décimaux !" },
+          { step: 12, icon: "🌞", name: "Disque Solaire d'Or", desc: "Récompense finale de l'île : génie du calcul mental !" }
+        ],
+        challenges: [
+          {
+            memo: "Pour multiplier par <strong>10, 100 ou 1 000</strong>, la virgule-grenouille saute vers la <strong>droite</strong> d'autant de rangs qu'il y a de zéros.",
+            q: "Calcule : 6,48 × 10 = ?",
+            options: ["64,8", "648", "0,648"],
+            ans: "64,8"
+          },
+          {
+            memo: "0,75 × 100 : on décale la virgule de <strong>2 rangs vers la droite</strong>.",
+            q: "Calcule : 0,75 × 100 = ?",
+            options: ["75", "7,5", "750"],
+            ans: "75"
+          },
+          {
+            memo: "Pour diviser par <strong>10</strong>, la virgule saute d'un rang vers la <strong>gauche</strong> (le nombre devient 10 fois plus petit).",
+            q: "Calcule : 43,5 ÷ 10 = ?",
+            options: ["4,35", "435", "0,435"],
+            ans: "4,35"
+          },
+          {
+            memo: "Une demi-unité (<strong>1/2</strong>), c'est la moitié de 1, soit <strong>0,5</strong>.",
+            q: "Quel nombre décimal est égal à la fraction 1/2 ?",
+            options: ["0,5", "0,2", "1,2"],
+            ans: "0,5"
+          },
+          {
+            memo: "Un quart (<strong>1/4</strong>) vaut <strong>0,25</strong>. Donc trois quarts (<strong>3/4</strong>) valent 3 × 0,25 = <strong>0,75</strong>.",
+            q: "Quel nombre décimal est égal à la fraction 3/4 ?",
+            options: ["0,75", "0,34", "3,4"],
+            ans: "0,75"
+          },
+          {
+            memo: "Pour comparer deux nombres décimaux, compare d'abord la partie entière, puis les dixièmes, puis les centièmes (4,3 = 4,30).",
+            q: "Quel est le plus grand nombre parmi ces trois propositions ?",
+            options: ["4,3", "4,29", "4,099"],
+            ans: "4,3"
+          },
+          {
+            memo: "1 unité = 10 dixièmes (10/10). Donc <strong>23/10</strong> = 20/10 + 3/10 = <strong>2,3</strong>.",
+            q: "Écris la fraction décimale 23/10 sous forme de nombre à virgule :",
+            options: ["2,3", "0,23", "23,10"],
+            ans: "2,3"
+          },
+          {
+            memo: "Un million s'écrit avec <strong>6 zéros</strong> (1 000 000).",
+            q: "Comment s'écrit en chiffres : « trois millions quarante mille » ?",
+            options: ["3 040 000", "3 400 000", "30 040 000"],
+            ans: "3 040 000"
+          },
+          {
+            memo: "Calcul astucieux : 25 × 4 = 100 ! Utilise ce repère pour calculer plus vite.",
+            q: "Calcule mentalement : 25 × 12 = ?",
+            options: ["300", "250", "325"],
+            ans: "300"
+          },
+          {
+            memo: "Un nombre est divisible par <strong>5</strong> s'il se termine par <strong>0 ou 5</strong>. Il est divisible par <strong>3</strong> si la somme de ses chiffres est dans la table de 3.",
+            q: "Lequel de ces nombres est à la fois multiple de 5 et de 3 ?",
+            options: ["45", "35", "50"],
+            ans: "45"
+          },
+          {
+            memo: "Prendre <strong>50 %</strong> d'un nombre, c'est prendre sa <strong>moitié</strong> (diviser par 2).",
+            q: "Un coffre contient 84 pièces d'or. Léo en prend 50 %. Combien prend-il de pièces ?",
+            options: ["42 pièces", "21 pièces", "50 pièces"],
+            ans: "42 pièces"
+          },
+          {
+            memo: "Dans une division euclidienne : Dividende = (Diviseur × Quotient) + Reste (avec Reste < Diviseur).",
+            q: "Si on partage équitablement 38 pièces entre 5 pirates, combien reste-t-il de pièces ?",
+            options: ["3 pièces", "7 pièces", "2 pièces"],
+            ans: "3 pièces"
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "La Cité des Géomètres",
+        subject: "Mathématiques • Géométrie & Mesures",
+        icon: "📐",
+        color: "indigo",
+        bannerBg: "bg-indigo-700",
+        secretDigit: "2",
+        relics: [
+          { step: 4, icon: "📏", name: "Règle d'Euclide", desc: "Récompense de l'étape 4 : maître des conversions de longueurs !" },
+          { step: 8, icon: "🧭", name: "Compas d'Argent", desc: "Récompense de l'étape 8 : expert des périmètres, aires et angles !" },
+          { step: 12, icon: "💎", name: "Cube de Cristal Pur", desc: "Récompense finale de l'île : architecte suprême de la 6e !" }
+        ],
+        challenges: [
+          {
+            memo: "<strong>1 km = 1 000 m</strong>. Pour passer des kilomètres aux mètres, on multiplie par 1 000.",
+            q: "Convertis en mètres : 3,5 km = ?",
+            options: ["3 500 m", "350 m", "35 000 m"],
+            ans: "3 500 m"
+          },
+          {
+            memo: "<strong>1 kg = 1 000 g</strong>. Donc 250 g = un quart de kilogramme (0,25 kg).",
+            q: "Combien y a-t-il de grammes dans 2,4 kg ?",
+            options: ["2 400 g", "240 g", "24 000 g"],
+            ans: "2 400 g"
+          },
+          {
+            memo: "<strong>1 heure = 60 minutes</strong>. Donc 1 h 30 min = 60 + 30 = 90 minutes.",
+            q: "L'expédition dure 2 heures et 15 minutes. Combien cela fait-il de minutes au total ?",
+            options: ["135 minutes", "215 minutes", "125 minutes"],
+            ans: "135 minutes"
+          },
+          {
+            memo: "Le <strong>périmètre</strong> d'un rectangle est le tour complet : <strong>(Longueur + largeur) × 2</strong>.",
+            q: "Quel est le périmètre d'un temple rectangulaire de 12 m de long et 8 m de large ?",
+            options: ["40 m", "20 m", "96 m"],
+            ans: "40 m"
+          },
+          {
+            memo: "L'<strong>aire</strong> d'un rectangle mesure sa surface intérieure : <strong>Longueur × largeur</strong> (en m²).",
+            q: "Quelle est l'aire d'une salle rectangulaire de 9 m sur 6 m ?",
+            options: ["54 m²", "30 m²", "15 m²"],
+            ans: "54 m²"
+          },
+          {
+            memo: "Un carré possède <strong>4 côtés égaux</strong>. Périmètre = côté × 4.",
+            q: "Le périmètre d'une dalle carrée mesure 36 cm. Quelle est la longueur d'un côté ?",
+            options: ["9 cm", "6 cm", "18 cm"],
+            ans: "9 cm"
+          },
+          {
+            memo: "Deux droites <strong>perpendiculaires</strong> se coupent en formant un <strong>angle droit</strong> (90°). Deux droites <strong>parallèles</strong> ne se coupent jamais.",
+            q: "Comment appelle-t-on deux droites qui gardent toujours le même écartement sans jamais se croiser ?",
+            options: ["Des droites parallèles", "Des droites perpendiculaires", "Des droites sécantes"],
+            ans: "Des droites parallèles"
+          },
+          {
+            memo: "Un angle plus petit qu'un angle droit est un angle <strong>aigu</strong>. Plus grand qu'un angle droit, c'est un angle <strong>obtus</strong>.",
+            q: "Comment s'appelle un angle plus petit qu'un angle droit ?",
+            options: ["Un angle aigu", "Un angle obtus", "Un angle plat"],
+            ans: "Un angle aigu"
+          },
+          {
+            memo: "Un triangle qui possède <strong>3 côtés de même longueur</strong> est un triangle <strong>équilatéral</strong> (2 côtés égaux = isocèle).",
+            q: "Comment nomme-t-on un triangle ayant ses 3 côtés égaux ?",
+            options: ["Un triangle équilatéral", "Un triangle isocèle", "Un triangle rectangle"],
+            ans: "Un triangle équilatéral"
+          },
+          {
+            memo: "Dans un cercle, le <strong>diamètre</strong> est égal au <strong>double du rayon</strong> (Diamètre = 2 × Rayon).",
+            q: "Un cercle a un rayon de 4,5 cm. Quelle est la longueur de son diamètre ?",
+            options: ["9 cm", "2,25 cm", "4,5 cm"],
+            ans: "9 cm"
+          },
+          {
+            memo: "Un <strong>cube</strong> possède 6 faces carrées, 8 sommets et <strong>12 arêtes</strong>.",
+            q: "Combien d'arêtes possède un cube ?",
+            options: ["12 arêtes", "6 arêtes", "8 arêtes"],
+            ans: "12 arêtes"
+          },
+          {
+            memo: "<strong>1 Litre = 100 cL = 1 000 mL</strong>. Une bouteille de 1,5 L contient donc 150 cL.",
+            q: "Combien de verres de 25 cL peut-on remplir avec une gourde de 1 Litre ?",
+            options: ["4 verres", "2 verres", "5 verres"],
+            ans: "4 verres"
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: "Le Labo & Le Temps",
+        subject: "Sciences, Histoire & Géographie",
+        icon: "🔬",
+        color: "sky",
+        bannerBg: "bg-sky-700",
+        secretDigit: "5",
+        relics: [
+          { step: 4, icon: "🔭", name: "Lunette de Galilée", desc: "Récompense de l'étape 4 : explorateur du Système solaire et du vivant !" },
+          { step: 8, icon: "🏰", name: "Sceau des Rois", desc: "Récompense de l'étape 8 : voyageur aguerri de l'Histoire de France !" },
+          { step: 12, icon: "🌍", name: "Globe Céleste", desc: "Récompense finale de l'île : grand savant et géographe !" }
+        ],
+        challenges: [
+          {
+            memo: "La Terre tourne <strong>sur elle-même en 24 heures</strong> (jour/nuit) et autour du Soleil en <strong>365 jours et 6 heures</strong> (les saisons).",
+            q: "Combien de temps met la Terre pour faire un tour complet autour du Soleil ?",
+            options: ["365 jours et 6 heures", "24 heures", "30 jours"],
+            ans: "365 jours et 6 heures"
+          },
+          {
+            memo: "Au niveau de la mer, l'eau pure gèle à <strong>0 °C</strong> (solidification) et bout à <strong>100 °C</strong> (vaporisation).",
+            q: "À quelle température l'eau liquide se met-elle à bouillir au niveau de la mer ?",
+            options: ["100 °C", "0 °C", "50 °C"],
+            ans: "100 °C"
+          },
+          {
+            memo: "La chauve-souris possède des poils, met bas des petits vivants et les allaite : c'est un <strong>mammifère</strong> !",
+            q: "À quelle famille animale appartient la chauve-souris ?",
+            options: ["Les mammifères", "Les oiseaux", "Les reptiles"],
+            ans: "Les mammifères"
+          },
+          {
+            memo: "Les plantes vertes fabriquent leur matière grâce à la lumière, à l'eau et au dioxyde de carbone : c'est la <strong>photosynthèse</strong>.",
+            q: "De quel gaz les plantes vertes ont-elles besoin le jour pour réaliser la photosynthèse ?",
+            options: ["Le dioxyde de carbone (CO2)", "L'hélium", "Le butane"],
+            ans: "Le dioxyde de carbone (CO2)"
+          },
+          {
+            memo: "Les 8 planètes du Système solaire dans l'ordre : <em>Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune</em>.",
+            q: "Quelle est la plus grosse planète de notre Système solaire ?",
+            options: ["Jupiter", "Mars", "Saturne"],
+            ans: "Jupiter"
+          },
+          {
+            memo: "En <strong>800</strong>, Charlemagne est sacré empereur à Rome : c'est l'un des grands repères du <strong>Moyen Âge</strong>.",
+            q: "En quelle année Charlemagne a-t-il été sacré empereur ?",
+            options: ["800", "1492", "1789"],
+            ans: "800"
+          },
+          {
+            memo: "En <strong>1492</strong>, Christophe Colomb traverse l'océan Atlantique et atteint l'Amérique (fin du Moyen Âge, début des Temps modernes).",
+            q: "Quel navigateur atteint le continent américain en 1492 ?",
+            options: ["Christophe Colomb", "Vercingétorix", "Louis XIV"],
+            ans: "Christophe Colomb"
+          },
+          {
+            memo: "La <strong>Révolution française</strong> débute en <strong>1789</strong> avec la prise de la Bastille le 14 juillet et la Déclaration des droits de l'homme.",
+            q: "Quel événement célèbre a eu lieu le 14 juillet 1789 ?",
+            options: ["La prise de la Bastille", "Le sacre de Napoléon", "La fin de la guerre 14-18"],
+            ans: "La prise de la Bastille"
+          },
+          {
+            memo: "La Première Guerre mondiale a duré de <strong>1914 à 1918</strong> (armistice signé le 11 novembre 1918).",
+            q: "En quelle année s'est terminée la Première Guerre mondiale ?",
+            options: ["1918", "1914", "1945"],
+            ans: "1918"
+          },
+          {
+            memo: "Les 4 grands fleuves de France : la <strong>Seine</strong> (Paris), la <strong>Loire</strong> (le plus long), la <strong>Garonne</strong> et le <strong>Rhône</strong>.",
+            q: "Quel fleuve traverse la ville de Paris ?",
+            options: ["La Seine", "La Loire", "Le Rhône"],
+            ans: "La Seine"
+          },
+          {
+            memo: "Les <strong>Pyrénées</strong> forment une frontière naturelle au sud-ouest entre la France et l'Espagne.",
+            q: "Quelle chaîne de montagnes sépare la France de l'Espagne ?",
+            options: ["Les Pyrénées", "Les Alpes", "Le Jura"],
+            ans: "Les Pyrénées"
+          },
+          {
+            memo: "L'Union européenne compte 27 pays membres. La France en est l'un des pays fondateurs.",
+            q: "Quelle est la monnaie commune utilisée par la France et 19 autres pays européens ?",
+            options: ["L'euro (€)", "Le franc", "La livre sterling"],
+            ans: "L'euro (€)"
+          }
+        ]
+      },
+      {
+        id: 5,
+        name: "L'Île Mystérieuse",
+        subject: "Anglais, Logique & Citoyenneté (EMC)",
+        icon: "🏝️",
+        color: "purple",
+        bannerBg: "bg-purple-700",
+        secretDigit: "8",
+        relics: [
+          { step: 4, icon: "🇬🇧", name: "Boussole Bilingue", desc: "Récompense de l'étape 4 : prêt à voyager et parler anglais !" },
+          { step: 8, icon: "🧩", name: "Sphinx de Jade", desc: "Récompense de l'étape 8 : cerveau d'acier pour les énigmes logiques !" },
+          { step: 12, icon: "🏆", name: "Trophée de la 6e", desc: "Récompense finale de l'île : explorateur accompli et citoyen éclairé !" }
+        ],
+        challenges: [
+          {
+            memo: "En anglais, <em>sun</em> = le soleil, donc <strong>sunny</strong> = ensoleillé ! (<em>rainy</em> = pluvieux, <em>windy</em> = venteux).",
+            q: "Que signifie l'expression anglaise : « Today, it is sunny! » ?",
+            options: ["Aujourd'hui, il fait beau (ensoleillé) !", "Aujourd'hui, il pleut !", "Aujourd'hui, il neige !"],
+            ans: "Aujourd'hui, il fait beau (ensoleillé) !"
+          },
+          {
+            memo: "Vocabulaire d'orientation : <strong>Turn left</strong> = Tourne à gauche | <strong>Turn right</strong> = Tourne à droite.",
+            q: "Comment dit-on « Tourne à gauche » en anglais ?",
+            options: ["Turn left", "Turn right", "Go straight"],
+            ans: "Turn left"
+          },
+          {
+            memo: "Les animaux en anglais : <em>turtle</em> = tortue, <em>shark</em> = requin, <em>monkey</em> = singe.",
+            q: "Quel animal marin est désigné par le mot anglais « a turtle » ?",
+            options: ["Une tortue", "Un dauphin", "Un requin"],
+            ans: "Une tortue"
+          },
+          {
+            memo: "En anglais, <em>twenty</em> = 20, <em>thirty</em> = 30, <em>forty</em> = 40, <em>fifty</em> = 50.",
+            q: "Quel nombre correspond à « thirty-five » ?",
+            options: ["35", "25", "53"],
+            ans: "35"
+          },
+          {
+            memo: "Observe la règle de la suite numérique : 2 → 4 → 8 → 16 (on multiplie par 2 à chaque étape).",
+            q: "Quel nombre complète cette suite logique : 2 — 4 — 8 — 16 — ?",
+            options: ["32", "24", "20"],
+            ans: "32"
+          },
+          {
+            memo: "Observe l'écart entre chaque nombre : 100 → 91 → 82 → 73 (on retire 9 à chaque saut).",
+            q: "Quel nombre complète cette suite logique : 100 — 91 — 82 — 73 — ?",
+            options: ["64", "65", "63"],
+            ans: "64"
+          },
+          {
+            memo: "Procède par élimination : barre les possibilités impossibles pour isoler la seule solution vraie.",
+            q: "Trois coffres (Rouge, Bleu, Vert) sont devant toi. Le trésor n'est pas dans le Rouge, et le Bleu est vide. Où est le trésor ?",
+            options: ["Dans le coffre Vert", "Dans le coffre Rouge", "Dans le coffre Bleu"],
+            ans: "Dans le coffre Vert"
+          },
+          {
+            memo: "Attention au piège de vitesse ! Si tout le monde court en même temps, doubler le 2e te place à sa position.",
+            q: "Dans une course, tu doubles le 2e coureur juste avant la ligne d'arrivée. À quelle place termines-tu ?",
+            options: ["2e", "1er", "3e"],
+            ans: "2e"
+          },
+          {
+            memo: "La devise de la République française inscrite sur les mairies et les écoles est : <strong>Liberté, Égalité, Fraternité</strong>.",
+            q: "Quelle est la devise officielle de la République française ?",
+            options: ["Liberté, Égalité, Fraternité", "Union, Force, Courage", "Travail, Famille, Patrie"],
+            ans: "Liberté, Égalité, Fraternité"
+          },
+          {
+            memo: "Les symboles de la République française : le drapeau tricolore, <em>La Marseillaise</em>, Marianne, le coq et le 14 juillet.",
+            q: "Comment s'appelle l'hymne national français ?",
+            options: ["La Marseillaise", "Le Chant du Départ", "L'Ode à la Joie"],
+            ans: "La Marseillaise"
+          },
+          {
+            memo: "Sur internet, un mot de passe doit rester <strong>secret</strong> et ne jamais être partagé à des inconnus.",
+            q: "Quel est le bon réflexe de sécurité numérique ?",
+            options: ["Garder mes mots de passe secrets et demander à un adulte en cas de doute", "Donner mon adresse à un inconnu sur un jeu", "Cliquer sur toutes les publicités qui clignotent"],
+            ans: "Garder mes mots de passe secrets et demander à un adulte en cas de doute"
+          },
+          {
+            memo: "Dernière énigme du gardien : relis bien tous les mots de la question sans te précipiter !",
+            q: "Un berger a 17 moutons. Tous meurent sauf 9. Combien lui reste-t-il de moutons vivants ?",
+            options: ["9 moutons", "8 moutons", "17 moutons"],
+            ans: "9 moutons"
+          }
+        ]
+      }
+    ];
+
+    const SHOP_ITEMS = [
+      { id: "hat", icon: "🤠", name: "Chapeau d'Aventurier", price: 60, desc: "Protège du soleil tropical sur toutes les îles." },
+      { id: "spyglass", icon: "🔭", name: "Longue-Vue en Laiton", price: 120, desc: "Permet de repérer les coffres à l'horizon." },
+      { id: "jacket", icon: "🧥", name: "Veste de Capitaine", price: 200, desc: "Tenue officielle des grands explorateurs." },
+      { id: "ship", icon: "⛵", name: "Galion d'Or", price: 320, desc: "Le navire le plus rapide de tout l'archipel !" }
+    ];
+
+    const RANKS = [
+      { minSteps: 0, label: "Mousse débutant" },
+      { minSteps: 12, label: "Matelot curieux" },
+      { minSteps: 24, label: "Navigateur agile" },
+      { minSteps: 40, label: "Capitaine d'expédition" },
+      { minSteps: 56, label: "Maître des Îles" },
+      { minSteps: 72, label: "Légende de la 6e" }
+    ];
+
+    // --- 2. ÉTAT & SAUVEGARDE ---
+    const STORAGE_KEY = 'cap_sur_la_6e_treasure_v2';
+
+    const defaultState = {
+      explorerName: '',
+      avatar: '🧭',
+      soundEnabled: true,
+      coins: 0,
+      completedSteps: [0, 0, 0, 0, 0, 0],
+      ownedItems: [],
+      grandChestOpened: false
+    };
+
+    let appState = loadState();
+    let currentIslandId = 0;
+    let activeStepIndex = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            completedSteps: Array.isArray(parsed.completedSteps) && parsed.completedSteps.length === 6
+              ? parsed.completedSteps
+              : [0, 0, 0, 0, 0, 0],
+            ownedItems: Array.isArray(parsed.ownedItems) ? parsed.ownedItems : []
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateAllUI();
+    }
+
+    // --- 3. GESTION DE L'ÉCRAN D'ACCUEIL ---
+    function selectWelcomeAvatar(emoji, btn) {
+      playTone('click');
+      appState.avatar = emoji;
+      document.querySelectorAll('.w-avatar-btn').forEach(b => {
+        b.classList.remove('border-amber-400', 'bg-amber-100');
+        b.classList.add('border-slate-200', 'bg-slate-50');
+      });
+      if (btn) {
+        btn.classList.remove('border-slate-200', 'bg-slate-50');
+        btn.classList.add('border-amber-400', 'bg-amber-100');
+      }
+      saveState();
+    }
+
+    function enterAdventure() {
+      const welcomeInput = document.getElementById('welcome-name-input');
+      if (welcomeInput && welcomeInput.value.trim()) {
+        appState.explorerName = welcomeInput.value.trim();
+      }
+      saveState();
+      playTone('success');
+      launchConfetti(45);
+
+      document.getElementById('welcome-screen').classList.add('hidden');
+      const shell = document.getElementById('main-app-shell');
+      shell.classList.remove('hidden');
+      shell.classList.add('flex');
+      switchView('dashboard');
+    }
+
+    function showWelcomeScreen() {
+      playTone('click');
+      document.getElementById('main-app-shell').classList.add('hidden');
+      document.getElementById('main-app-shell').classList.remove('flex');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+      updateAllUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 4. SYNTHÉTISEUR AUDIO WEB AUDIO API ---
+    let audioCtx = null;
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } else if (type === 'treasure') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.1);
+          osc.frequency.setValueAtTime(659.25, now + 0.2);
+          osc.frequency.setValueAtTime(880, now + 0.32);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+          osc.start(now);
+          osc.stop(now + 0.65);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      if (appState.soundEnabled) playTone('click');
+    }
+
+    // --- 5. CONFETTIS ---
+    const canvas = document.getElementById('confetti-canvas');
+    const ctxCanvas = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function launchConfetti(count = 60) {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#facc15', '#38bdf8', '#f97316', '#10b981', '#a855f7'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 80,
+          w: 7 + Math.random() * 6,
+          h: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2.5 + Math.random() * 3.8,
+          vx: (Math.random() - 0.5) * 4,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctxCanvas.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        ctxCanvas.save();
+        ctxCanvas.translate(p.x, p.y);
+        ctxCanvas.rotate((p.rot * Math.PI) / 180);
+        ctxCanvas.fillStyle = p.color;
+        ctxCanvas.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctxCanvas.restore();
+      });
+      particles = particles.filter(p => p.y < canvas.height + 20);
+      if (particles.length > 0) animId = requestAnimationFrame(animateConfetti);
+      else animId = null;
+    }
+
+    // --- 6. NAVIGATION ---
+    function switchView(viewName) {
+      playTone('click');
+      document.getElementById('view-dashboard').classList.add('hidden');
+      document.getElementById('view-island').classList.add('hidden');
+      document.getElementById('view-treasure').classList.add('hidden');
+      document.getElementById('view-passport').classList.add('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-ocean-950', 'shadow');
+        if (!btn.id.includes('treasure') && !btn.id.includes('passport')) {
+          btn.classList.add('text-sky-100');
+        }
+      });
+
+      const activeBtn = document.getElementById('nav-' + viewName);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-amber-400', 'text-ocean-950', 'shadow');
+        activeBtn.classList.remove('text-sky-100');
+      }
+
+      if (viewName.startsWith('island-')) {
+        const idx = parseInt(viewName.split('-')[1], 10);
+        openIsland(idx);
+      } else {
+        document.getElementById('view-' + viewName).classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 7. PARCOURS PROGRESSIF D'UNE ÎLE ---
+    function openIsland(islandIdx, stepToView = null) {
+      currentIslandId = islandIdx;
+      const island = ISLANDS[islandIdx];
+      const unlockedCount = appState.completedSteps[islandIdx];
+      activeStepIndex = stepToView !== null ? stepToView : Math.min(unlockedCount, 11);
+
+      document.getElementById('view-island').classList.remove('hidden');
+
+      const banner = document.getElementById('island-banner');
+      banner.className = `rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-4 ${island.bannerBg}`;
+      document.getElementById('island-title').innerHTML = `${island.icon} ${island.name}`;
+      document.getElementById('island-subtitle').textContent = `${island.subject} • 12 étapes progressives`;
+      document.getElementById('island-step-counter').textContent = unlockedCount >= 12
+        ? 'Île terminée (12/12) !'
+        : `Étape ${unlockedCount + 1} / 12`;
+
+      renderIslandTrack();
+      renderChallengeWorkspace();
+    }
+
+    function renderIslandTrack() {
+      const track = document.getElementById('island-steps-track');
+      const unlockedCount = appState.completedSteps[currentIslandId];
+      track.innerHTML = '';
+
+      for (let i = 0; i < 12; i++) {
+        const stepNum = i + 1;
+        const isDone = i < unlockedCount;
+        const isCurrent = i === unlockedCount;
+        const isLocked = i > unlockedCount;
+        const isMilestone = (stepNum === 4 || stepNum === 8 || stepNum === 12);
+        const isSelected = i === activeStepIndex;
+
+        const btn = document.createElement('button');
+        btn.disabled = isLocked;
+        btn.onclick = () => {
+          playTone('click');
+          activeStepIndex = i;
+          renderIslandTrack();
+          renderChallengeWorkspace();
+        };
+
+        let classes = 'h-11 rounded-xl font-display font-bold text-xs sm:text-sm flex flex-col items-center justify-center border-2 transition ';
+        if (isDone) {
+          classes += 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600 ';
+        } else if (isCurrent) {
+          classes += 'bg-amber-400 text-ocean-950 border-amber-600 animate-pulse ';
+        } else {
+          classes += 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed ';
+        }
+        if (isSelected) classes += 'ring-4 ring-sky-400 scale-105 ';
+
+        btn.className = classes;
+        btn.innerHTML = `<span>${isLocked ? '🔒' : stepNum}</span>${isMilestone ? '<span class="text-[10px] leading-none">🎁</span>' : ''}`;
+        track.appendChild(btn);
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderChallengeWorkspace() {
+      const workspace = document.getElementById('challenge-workspace');
+      const island = ISLANDS[currentIslandId];
+      const unlockedCount = appState.completedSteps[currentIslandId];
+      const challenge = island.challenges[activeStepIndex];
+      const stepNum = activeStepIndex + 1;
+      const isAlreadyCompleted = activeStepIndex < unlockedCount;
+      const isMilestone = (stepNum === 4 || stepNum === 8 || stepNum === 12);
+
+      const shuffledOptions = shuffleArray(challenge.options);
+
+      workspace.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2">
+            <span class="bg-ocean-900 text-amber-300 font-display font-bold px-3.5 py-1 rounded-xl text-sm">
+              Étape ${stepNum} / 12
+            </span>
+            ${isMilestone ? '<span class="bg-amber-100 text-amber-800 border border-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">🎁 Étape Coffre-Relique !</span>' : ''}
+          </div>
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full ${isAlreadyCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
+            ${isAlreadyCompleted ? '✅ Déjà validée (Mode révision)' : 'Récompense : +15 🪙'}
+          </span>
+        </div>
+
+        <div class="bg-amber-50 border-l-8 border-amber-400 rounded-2xl p-4 flex items-start gap-3">
+          <span class="text-2xl">🦜</span>
+          <div class="text-xs sm:text-sm text-amber-950">
+            <span class="font-display font-bold text-amber-800 block mb-0.5">Astuce Mémo de Jack :</span>
+            ${challenge.memo}
+          </div>
+        </div>
+
+        <div class="py-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">${challenge.q}</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="options-grid">
+          ${shuffledOptions.map(opt => `
+            <button 
+              onclick="submitStepAnswer(this, '${opt.replace(/'/g, "\\'")}')"
+              class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-sky-400 hover:bg-sky-50 font-bold text-sm sm:text-base text-slate-800 transition text-center shadow-sm active:scale-95"
+            >
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="step-feedback" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+      `;
+    }
+
+    function submitStepAnswer(btn, chosenOption) {
+      const island = ISLANDS[currentIslandId];
+      const challenge = island.challenges[activeStepIndex];
+      const unlockedCount = appState.completedSteps[currentIslandId];
+      const isFirstTime = activeStepIndex === unlockedCount;
+      const stepNum = activeStepIndex + 1;
+      const feedbackEl = document.getElementById('step-feedback');
+
+      if (chosenOption === challenge.ans) {
+        btn.classList.remove('border-slate-200', 'bg-slate-50', 'hover:border-sky-400');
+        btn.classList.add('border-emerald-500', 'bg-emerald-500', 'text-white');
+
+        document.querySelectorAll('#options-grid button').forEach(b => b.disabled = true);
+
+        if (isFirstTime) {
+          appState.completedSteps[currentIslandId] = unlockedCount + 1;
+          appState.coins += 15;
+
+          const relic = island.relics.find(r => r.step === stepNum);
+          if (relic) {
+            playTone('treasure');
+            launchConfetti(110);
+            const extraText = stepNum === 8
+              ? `🔐 Chiffre secret débloqué pour le Grand Coffre : ${island.secretDigit}`
+              : null;
+            openRewardModal(relic.icon, `Relique de l'Étape ${stepNum} !`, relic.name, relic.desc, extraText);
+          } else {
+            playTone('success');
+            launchConfetti(45);
+          }
+          saveState();
+        } else {
+          playTone('success');
+        }
+
+        const hasNextStep = activeStepIndex < 11;
+        feedbackEl.className = 'p-4 rounded-2xl text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 flex flex-wrap items-center justify-between gap-3';
+        feedbackEl.innerHTML = `
+          <span>🎉 Bravo ! Bonne réponse ${isFirstTime ? '(+15 🪙 ajoutées à ta bourse !)' : ''}.</span>
+          ${hasNextStep
+            ? `<button onclick="openIsland(${currentIslandId}, ${activeStepIndex + 1})" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-extrabold shadow transition">Étape suivante (${stepNum + 1}/12) →</button>`
+            : `<button onclick="switchView('dashboard')" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl font-extrabold shadow transition">Île terminée ! Retour à la carte 🗺️</button>`
+          }
+        `;
+        feedbackEl.classList.remove('hidden');
+        renderIslandTrack();
+      } else {
+        playTone('error');
+        btn.classList.add('border-red-500', 'bg-red-100', 'text-red-900', 'shake-box');
+        btn.disabled = true;
+        feedbackEl.className = 'p-4 rounded-2xl text-sm font-bold bg-red-100 text-red-900 border border-red-300';
+        feedbackEl.innerHTML = `🤔 Pas tout à fait ! Relis bien <strong>l'Astuce Mémo de Jack</strong> ci-dessus et essaie une autre réponse.`;
+        feedbackEl.classList.remove('hidden');
+      }
+    }
+
+    // --- 8. MODALE RÉCOMPENSE ---
+    function openRewardModal(icon, tag, title, desc, extraText = null) {
+      document.getElementById('reward-modal-icon').textContent = icon;
+      document.getElementById('reward-modal-tag').textContent = tag;
+      document.getElementById('reward-modal-title').textContent = title;
+      document.getElementById('reward-modal-desc').textContent = desc;
+      const extraEl = document.getElementById('reward-modal-extra');
+      if (extraText) {
+        extraEl.textContent = extraText;
+        extraEl.classList.remove('hidden');
+      } else {
+        extraEl.classList.add('hidden');
+      }
+      const m = document.getElementById('reward-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeRewardModal() {
+      const m = document.getElementById('reward-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // --- 9. BOUTIQUE & GRAND COFFRE ---
+    function buyShopItem(itemId) {
+      const item = SHOP_ITEMS.find(i => i.id === itemId);
+      if (!item || appState.ownedItems.includes(itemId)) return;
+      if (appState.coins < item.price) {
+        playTone('error');
+        return;
+      }
+      appState.coins -= item.price;
+      appState.ownedItems.push(itemId);
+      playTone('treasure');
+      launchConfetti(70);
+      saveState();
+      openRewardModal(item.icon, "Équipement acheté !", item.name, item.desc);
+    }
+
+    function unlockGrandChest() {
+      const allDigitsFound = appState.completedSteps.every(s => s >= 8);
+      if (!allDigitsFound || appState.grandChestOpened) return;
+      appState.grandChestOpened = true;
+      appState.coins += 100;
+      playTone('treasure');
+      launchConfetti(150);
+      saveState();
+      openRewardModal(
+        "👑",
+        "VICTOIRE FINALE !",
+        "Le Grand Coffre de la 6e est ouvert !",
+        "Tu as réuni les 6 chiffres secrets des îles et remporté +100 pièces d'or bonus ! Ton Passeport Officiel de la 6e est maintenant prêt.",
+        "Code Maître validé : 7 - 4 - 9 - 2 - 5 - 8"
+      );
+    }
+
+    // --- 10. MISE À JOUR COMPLÈTE DE L'INTERFACE ---
+    function getExplorerRank(totalSteps) {
+      let current = RANKS[0].label;
+      RANKS.forEach(r => {
+        if (totalSteps >= r.minSteps) current = r.label;
+      });
+      return current;
+    }
+
+    function updateAllUI() {
+      const totalSteps = appState.completedSteps.reduce((a, b) => a + b, 0);
+      const percent = Math.round((totalSteps / 72) * 100);
+      const rankLabel = getExplorerRank(totalSteps);
+      const displayName = appState.explorerName.trim() || 'Jeune Explorateur';
+
+      // Mise à jour de l'écran d'accueil
+      const welcomeInput = document.getElementById('welcome-name-input');
+      if (welcomeInput && document.activeElement !== welcomeInput) {
+        welcomeInput.value = appState.explorerName;
+      }
+      document.getElementById('welcome-sound-icon').textContent = appState.soundEnabled ? '🔊' : '🔇';
+
+      document.querySelectorAll('.w-avatar-btn').forEach(b => {
+        if (b.dataset.av === appState.avatar) {
+          b.classList.remove('border-slate-200', 'bg-slate-50');
+          b.classList.add('border-amber-400', 'bg-amber-100');
+        } else {
+          b.classList.remove('border-amber-400', 'bg-amber-100');
+          b.classList.add('border-slate-200', 'bg-slate-50');
+        }
+      });
+
+      const enterBtnText = document.getElementById('enter-btn-text');
+      const resumeHint = document.getElementById('welcome-resume-hint');
+      if (totalSteps > 0) {
+        enterBtnText.textContent = `🧭 Continuer l'expédition (${percent}%) →`;
+        resumeHint.textContent = `Progression sauvegardée : ${totalSteps}/72 étapes • ${appState.coins} 🪙 en bourse`;
+        resumeHint.classList.remove('hidden');
+      } else {
+        enterBtnText.textContent = `🚀 Démarrer l'expédition !`;
+        resumeHint.classList.add('hidden');
+      }
+
+      // Mise à jour de l'en-tête principal
+      const nameInput = document.getElementById('explorer-name-input');
+      if (nameInput && document.activeElement !== nameInput) {
+        nameInput.value = appState.explorerName;
+      }
+      document.getElementById('welcome-explorer-name').textContent = displayName;
+      document.getElementById('passport-holder-name').textContent = displayName;
+      document.getElementById('header-avatar').textContent = appState.avatar;
+      document.getElementById('passport-avatar-display').textContent = appState.avatar;
+      document.getElementById('sound-icon').textContent = appState.soundEnabled ? '🔊' : '🔇';
+
+      document.getElementById('header-coins').textContent = appState.coins;
+      document.getElementById('treasure-coins-display').textContent = appState.coins;
+      document.getElementById('header-rank-badge').textContent = rankLabel;
+      document.getElementById('dash-rank-pill').textContent = `Grade : ${rankLabel}`;
+      document.getElementById('passport-rank-display').textContent = `Grade obtenu : ${rankLabel}`;
+
+      // Reliques & Code Maître
+      let relicsUnlocked = 0;
+      let digitsUnlocked = 0;
+      appState.completedSteps.forEach(done => {
+        if (done >= 4) relicsUnlocked++;
+        if (done >= 8) { relicsUnlocked++; digitsUnlocked++; }
+        if (done >= 12) relicsUnlocked++;
+      });
+
+      document.getElementById('header-relics-count').textContent = `${relicsUnlocked}/18`;
+      document.getElementById('relics-progress-pill').textContent = `${relicsUnlocked} / 18 découvertes`;
+      document.getElementById('global-progress-text').textContent = `${totalSteps} / 72 étapes (${percent}%)`;
+      document.getElementById('master-code-count').textContent = `${digitsUnlocked} / 6 chiffres`;
+
+      // Slots Code Maître sur Dashboard
+      const codeSlots = document.getElementById('master-code-slots');
+      codeSlots.innerHTML = ISLANDS.map((isl, idx) => {
+        const unlocked = appState.completedSteps[idx] >= 8;
+        return `
+          <div class="h-11 rounded-xl border-2 ${unlocked ? 'border-amber-400 bg-amber-400/20 text-amber-300' : 'border-slate-700 bg-slate-800 text-slate-500'} flex flex-col items-center justify-center font-display font-bold">
+            <span class="text-base leading-none">${unlocked ? isl.secretDigit : '?'}</span>
+            <span class="text-[9px] uppercase">Île ${idx + 1}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Grille des 6 Îles sur Dashboard
+      const islandsGrid = document.getElementById('islands-grid');
+      islandsGrid.innerHTML = ISLANDS.map((isl, idx) => {
+        const done = appState.completedSteps[idx];
+        const pct = Math.round((done / 12) * 100);
+        const navDone = document.getElementById(`nav-done-${idx}`);
+        if (navDone) navDone.classList.toggle('hidden', done < 12);
+
+        return `
+          <div onclick="switchView('island-${idx}')" class="group cursor-pointer bg-white rounded-3xl p-5 shadow-md hover:shadow-xl border-2 border-slate-100 hover:border-amber-400 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-sky-50 text-2xl flex items-center justify-center shadow-inner group-hover:scale-110 transition">
+                  ${isl.icon}
+                </div>
+                <div class="flex gap-1">
+                  ${isl.relics.map(r => `
+                    <span title="${r.name} (Étape ${r.step})" class="w-7 h-7 rounded-lg flex items-center justify-center text-sm border ${done >= r.step ? 'bg-amber-100 border-amber-400' : 'bg-slate-100 border-slate-200 opacity-40 grayscale'}">
+                      ${r.icon}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+              <span class="block text-[11px] font-extrabold uppercase tracking-wider text-ocean-600 mt-3">Île ${idx + 1}</span>
+              <h3 class="text-lg font-bold text-slate-800 group-hover:text-ocean-700">${isl.name}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${isl.subject}</p>
+            </div>
+
+            <div class="mt-4 space-y-1.5">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-600">${done >= 12 ? '✅ Île complétée !' : `Étape ${done + 1} / 12`}</span>
+                <span class="text-amber-600 group-hover:translate-x-1 transition">${done >= 12 ? 'Revoir →' : 'Continuer →'}</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Vue Trésors : Grand Coffre
+      const grandDigits = document.getElementById('grand-chest-digits');
+      grandDigits.innerHTML = ISLANDS.map((isl, idx) => {
+        const unlocked = appState.completedSteps[idx] >= 8;
+        return `
+          <div class="p-3 rounded-2xl border-2 ${unlocked ? 'border-amber-400 bg-amber-400/10' : 'border-slate-700 bg-slate-800/60'} text-center">
+            <span class="block text-[10px] text-slate-400 uppercase font-bold">Île ${idx + 1} (Étape 8)</span>
+            <span class="block font-display font-bold text-2xl my-1 ${unlocked ? 'text-amber-300' : 'text-slate-600'}">
+              ${unlocked ? isl.secretDigit : '🔒'}
+            </span>
+            <span class="block text-[11px] text-slate-300 truncate">${isl.name}</span>
+          </div>
+        `;
+      }).join('');
+
+      const chestAction = document.getElementById('grand-chest-action-area');
+      const chestVisual = document.getElementById('grand-chest-visual');
+      if (appState.grandChestOpened) {
+        chestVisual.textContent = '👑';
+        chestAction.innerHTML = `<span class="inline-block bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-extrabold px-5 py-2.5 rounded-2xl text-sm">✅ Grand Coffre ouvert ! (+100 🪙 remportées)</span>`;
+      } else if (digitsUnlocked === 6) {
+        chestVisual.textContent = '🎁';
+        chestAction.innerHTML = `<button onclick="unlockGrandChest()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold px-8 py-3.5 rounded-2xl text-lg shadow-lg animate-bounce">🔓 Ouvrir le Grand Coffre de la 6e (+100 🪙) !</button>`;
+      } else {
+        chestVisual.textContent = '🔒';
+        chestAction.innerHTML = `<p class="text-xs text-slate-400">Il te manque encore <strong>${6 - digitsUnlocked} chiffre(s) secret(s)</strong> (atteins l'étape 8 sur chaque île).</p>`;
+      }
+
+      // Galerie des 18 Reliques
+      const relicsGrid = document.getElementById('relics-gallery-grid');
+      relicsGrid.innerHTML = ISLANDS.map((isl, iIdx) => {
+        const done = appState.completedSteps[iIdx];
+        return isl.relics.map(r => {
+          const unlocked = done >= r.step;
+          return `
+            <div class="p-4 rounded-2xl border-2 ${unlocked ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-slate-50 opacity-60'} flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${unlocked ? 'bg-amber-200 shadow-inner' : 'bg-slate-200 grayscale'}">
+                ${unlocked ? r.icon : '🔒'}
+              </div>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase text-ocean-700">${isl.name} • Étape ${r.step}</span>
+                <h4 class="font-display font-bold text-sm text-slate-800">${unlocked ? r.name : 'Relique verrouillée'}</h4>
+                <p class="text-xs text-slate-500">${unlocked ? r.desc : `Atteins l'étape ${r.step} de cette île pour la débloquer.`}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }).join('');
+
+      // Boutique
+      const shopGrid = document.getElementById('shop-items-grid');
+      shopGrid.innerHTML = SHOP_ITEMS.map(item => {
+        const owned = appState.ownedItems.includes(item.id);
+        const canAfford = appState.coins >= item.price;
+        return `
+          <div class="p-4 rounded-2xl border-2 ${owned ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'} flex flex-col justify-between gap-3">
+            <div class="text-center space-y-1">
+              <div class="text-4xl">${item.icon}</div>
+              <h4 class="font-display font-bold text-base text-slate-800">${item.name}</h4>
+              <p class="text-xs text-slate-500">${item.desc}</p>
+            </div>
+            ${owned
+              ? `<span class="w-full py-2 rounded-xl bg-emerald-500 text-white text-xs font-extrabold text-center">✓ Équipé</span>`
+              : `<button onclick="buyShopItem('${item.id}')" ${!canAfford ? 'disabled' : ''} class="w-full py-2 rounded-xl font-extrabold text-xs transition ${canAfford ? 'bg-amber-400 hover:bg-amber-500 text-ocean-950 shadow' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">Acheter • 🪙 ${item.price}</button>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      // Passeport 6e
+      document.getElementById('passport-steps-done').textContent = totalSteps;
+      document.getElementById('passport-relics-done').textContent = relicsUnlocked;
+      const passGrid = document.getElementById('passport-islands-grid');
+      passGrid.innerHTML = ISLANDS.map((isl, idx) => {
+        const done = appState.completedSteps[idx];
+        const complete = done >= 12;
+        return `
+          <div class="p-3 rounded-2xl border-2 ${complete ? 'border-emerald-400 bg-emerald-50' : 'border-slate-200 bg-slate-50'} text-center">
+            <div class="text-2xl">${isl.icon}</div>
+            <p class="font-display font-bold text-xs text-slate-800 mt-1">${isl.name}</p>
+            <p class="text-[11px] font-bold ${complete ? 'text-emerald-700' : 'text-slate-500'}">${done} / 12 étapes</p>
+          </div>
+        `;
+      }).join('');
+
+      const stamp = document.getElementById('official-stamp');
+      if (totalSteps === 72) {
+        stamp.textContent = '✅ VALIDÉ AVEC FÉLICITATIONS !';
+        stamp.className = 'px-5 py-2.5 rounded-2xl border-4 border-emerald-600 bg-emerald-50 text-emerald-700 font-display font-bold text-sm uppercase tracking-wider transform -rotate-3 shadow';
+      } else {
+        stamp.textContent = `${percent}% DE L'EXPÉDITION VALIDÉ`;
+        stamp.className = 'px-5 py-2.5 rounded-2xl border-4 border-slate-300 text-slate-500 font-display font-bold text-sm uppercase tracking-wider transform -rotate-2';
+      }
+    }
+
+    // --- 11. MODALE RESET & INITIALISATION ---
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(defaultState));
+      closeResetModal();
+      location.reload();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const nameInput = document.getElementById('explorer-name-input');
+      nameInput.addEventListener('input', (e) => {
+        appState.explorerName = e.target.value;
+        saveState();
+      });
+
+      const welcomeInput = document.getElementById('welcome-name-input');
+      welcomeInput.addEventListener('input', (e) => {
+        appState.explorerName = e.target.value;
+        saveState();
+      });
+      welcomeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') enterAdventure();
+      });
+
+      updateAllUI();
+    });
+  </script>
+<script>(function(){try{var q=location.search;if(q.indexOf("nostat=1")>-1)localStorage.setItem("nostat","1");if(q.indexOf("nostat=0")>-1)localStorage.removeItem("nostat");if(localStorage.getItem("nostat")||navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;var d=new FormData();d.append("p",location.pathname);d.append("r",document.referrer);navigator.sendBeacon("/t.php",d)}catch(e){}})()</script>
+</body>
+</html>
