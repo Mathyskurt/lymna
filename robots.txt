@@ -1,0 +1,26 @@
+User-agent: *
+
+Allow: /
+
+Disallow: /rdv-data/
+Disallow: /chat-data/
+Disallow: /sec-data/
+Disallow: /rdv.php
+Disallow: /chat.php
+Disallow: /contact.php
+Disallow: /actu-auto.php
+Disallow: /t.php
+Disallow: /stats.php
+Disallow: /stats-data/
+Disallow: /paddle-data/
+Disallow: /stripe-webhook.php
+Disallow: /stripe-public.php
+Disallow: /retract-data/
+Disallow: /retractation.php
+Disallow: /auto-centre.php
+Disallow: /admin-acces.php
+Disallow: /veille-lib.php
+Disallow: /le-riff/
+
+Sitemap: https://lymna.fr/sitemap.xml
+Sitemap: https://lymna.fr/sitemap-actus.php
